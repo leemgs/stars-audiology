@@ -28,7 +28,7 @@ function check(slide){ /* layout self-check hook (no-op in standalone build) */ 
 let s=pptx.addSlide();
 s.background = { color: C.light };
 s.addText('STARS', {x:0.7,y:0.75,w:7,h:0.7,fontSize:44,bold:true,color:C.navy,margin:0});
-s.addText('Perceived stress tracks the tinnitus symptom more than the audiometric threshold — a survey-weighted KNHANES study', {x:0.75,y:1.62,w:7.2,h:0.95,fontSize:18,color:C.dark,bold:false,breakLine:false,margin:0.02});
+s.addText('Perceived Stress, Tinnitus, and Audiometric Hearing Loss in Korean Adults Aged 40–69: A Survey-Weighted Cross-Sectional Analysis of KNHANES', {x:0.75,y:1.55,w:7.2,h:1.1,fontSize:16,color:C.dark,bold:false,breakLine:false,margin:0.02});
 pill(s,'AJA research article',0.75,2.9,1.85,C.blue);
 pill(s,'KNHANES + NHANES',2.75,2.9,1.85,C.teal);
 pill(s,'Primary results reported',4.75,2.9,2.05,C.teal);

@@ -38,7 +38,7 @@ function check(slide){ /* layout self-check hook (no-op in standalone build) */ 
 let s=pptx.addSlide();
 s.background = { color: C.light };
 s.addText('STARS', {x:0.7,y:0.75,w:7,h:0.7,fontSize:44,bold:true,color:C.navy,margin:0});
-s.addText('인지된 스트레스는 청력 역치보다 이명 증상과 더 연관 — 복합표본 가중 KNHANES 연구', {x:0.75,y:1.62,w:7.2,h:0.95,fontSize:18,color:C.dark,bold:false,breakLine:false,margin:0.02});
+s.addText('한국 성인(40–69세)의 인지된 스트레스, 이명, 청력 손실: KNHANES 복합표본 가중 횡단 분석', {x:0.75,y:1.55,w:7.2,h:1.1,fontSize:16,color:C.dark,bold:false,breakLine:false,margin:0.02});
 pill(s,'AJA 연구논문',0.75,2.9,1.6,C.blue);
 pill(s,'KNHANES + NHANES',2.5,2.9,1.85,C.teal);
 pill(s,'주 결과 보고됨',4.5,2.9,1.6,C.teal);
