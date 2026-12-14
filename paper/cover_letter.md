@@ -16,7 +16,7 @@ American Speech-Language-Hearing Association
 
 Dear Editor,
 
-I am pleased to submit my manuscript, **STARS** (**S**tress, **T**innitus, and **A**udiometric **R**esearch **S**tudy), for consideration in the *American Journal of Audiology*. I propose it as a **Research Article (survey-weighted public-data analysis) reported against a prespecified analysis plan**, and I would welcome your guidance on the most appropriate article category.
+I am pleased to submit my manuscript, **STARS** (**S**tress, **T**innitus, and **A**udiometric **R**esearch **S**tudy), for consideration in the *American Journal of Audiology*. I propose it as a **Research Article (survey-weighted public-data analysis) with a planned primary contrast**, and I would welcome your guidance on the most appropriate article category.
 
 **What the manuscript is.** STARS reports a survey-weighted, reproducible analysis of the associations among perceived stress, tinnitus, and hearing outcomes in adults, built around one planned primary contrast and a plan for prospective follow-on components. The study was not externally registered. The primary contrast and a minimal sufficient adjustment set (from a causal DAG) were the planned analysis; several sensitivity analyses (a fully adjusted model, false-discovery-rate control, and conductive-ear exclusion by tympanometry) were added after the primary estimates were available and are labeled exploratory in the manuscript. The work is accompanied by fully open, reproducible code that regenerates every number, and its repository history records when each analysis was added.
 

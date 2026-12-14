@@ -30,7 +30,7 @@ below.
 
 | Item | Status | Notes |
 |------|--------|-------|
-| Title page with full title, running head, all authors + affiliations | ✅ | In `main.tex`; running head "STARS / Stress, Tinnitus, and Hearing Outcomes". |
+| Title page with full title, running head, all authors + affiliations | ✅ | In `main.tex`; running head "Perceived Stress, Tinnitus, and Audiometric Thresholds". |
 | **Masked ("blinded") manuscript** for review | ✅ | A standalone `title_page.tex` plus the `\ifblind` toggle suppresses the author block, corresponding-author/CRediT identities, and repository URLs. The current body has no unguarded author or institutional identifiers and no identity-revealing self-citations. Re-run the masking audit after revisions. |
 | Double-spaced, 12 pt | ✅ | `\doublespacing`, `12pt` class option. |
 | Continuous line numbers | ✅ | `lineno` package active. |
