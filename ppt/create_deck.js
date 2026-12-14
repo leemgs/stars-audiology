@@ -2,10 +2,10 @@ const pptxgen = require('pptxgenjs');
 
 const pptx = new pptxgen();
 pptx.layout = 'LAYOUT_WIDE';
-pptx.author = 'Geunsik Lim and Hyun Jo';
+pptx.author = 'Geunsik Lim';
 pptx.subject = 'STARS AJA study';
 pptx.title = 'STARS';
-pptx.company = 'Sungkyunkwan University / Ajou University';
+pptx.company = 'Sungkyunkwan University';
 pptx.lang = 'en-US';
 pptx.theme = {
   headFontFace: 'Aptos Display',
@@ -38,14 +38,14 @@ s.addShape(pptx.ShapeType.ellipse,{x:8.25,y:4.15,w:1.55,h:1.55,fill:{color:C.ora
 s.addText('Audiology', {x:8.47,y:1.52,w:1.12,h:0.2,fontSize:12,bold:true,color:C.white,align:'center',margin:0});
 s.addText('Open\nScience', {x:10.47,y:3.05,w:1.0,h:0.3,fontSize:11,bold:true,color:C.white,align:'center',margin:0});
 s.addText('Clinical\nSafety', {x:8.47,y:4.65,w:1.1,h:0.3,fontSize:11,bold:true,color:C.white,align:'center',margin:0});
-s.addText('Geunsik Lim · Hyun Jo\nv1.0 · August 2026', {x:0.75,y:6.55,w:6,h:0.5,fontSize:12,color:C.gray,margin:0});
+s.addText('Geunsik Lim\nv1.0 · August 2026', {x:0.75,y:6.55,w:6,h:0.5,fontSize:12,color:C.gray,margin:0});
 check(s);
 }
 
 // 2
 {
 let s=pptx.addSlide(); title(s,'Core research question','Association, not unsupported causation'); footer(s);
-s.addText('Is perceived stress associated with the tinnitus symptom more than with the audiometric threshold? A prespecified, survey-weighted public-data test.', {x:0.8,y:1.25,w:11.6,h:0.8,fontSize:23,bold:true,color:C.navy,margin:0.03,fit:'shrink'});
+s.addText('Is perceived stress associated with the tinnitus symptom more than with the audiometric threshold? A survey-weighted public-data analysis with a planned primary contrast.', {x:0.8,y:1.25,w:11.6,h:0.8,fontSize:23,bold:true,color:C.navy,margin:0.03,fit:'shrink'});
 const xs=[1.0,4.6,8.2]; const labels=['Stress-related exposure','Tinnitus / hearing outcomes','Clinical actionability']; const desc=['perceived stress, work variables, sleep, noise','audiometry, tinnitus, hearing difficulty, asymmetry','referral safety, rehabilitation, follow-up']; const colors=[C.orange,C.blue,C.teal];
 for(let i=0;i<3;i++){ s.addShape(pptx.ShapeType.roundRect,{x:xs[i],y:2.65,w:3.0,h:1.45,rectRadius:0.08,fill:{color:colors[i],transparency:5},line:{color:colors[i]}}); s.addText(labels[i],{x:xs[i]+0.2,y:2.95,w:2.6,h:0.32,fontSize:17,bold:true,color:C.white,align:'center',margin:0}); s.addText(desc[i],{x:xs[i]+0.25,y:3.33,w:2.5,h:0.45,fontSize:10.5,color:C.white,align:'center',margin:0.02}); }
 s.addShape(pptx.ShapeType.line,{x:4.0,y:3.35,w:0.55,h:0,line:{color:C.gray,pt:2,beginArrowType:'none',endArrowType:'triangle'}});
@@ -68,8 +68,8 @@ s.addText('OR 1.18',{x:7.15,y:1.95,w:3.0,h:0.6,fontSize:40,bold:true,color:C.ora
 s.addText('(0.99–1.41, p=0.07, ns)',{x:7.15,y:2.7,w:5.1,h:0.28,fontSize:14,color:C.dark,margin:0});
 s.addText('the audiometric threshold — attenuated',{x:7.15,y:3.0,w:5.1,h:0.25,fontSize:13,italic:true,color:C.gray,margin:0});
 s.addShape(pptx.ShapeType.roundRect,{x:0.85,y:3.65,w:11.65,h:0.6,rectRadius:0.06,fill:{color:C.teal,transparency:8},line:{color:C.teal}});
-s.addText('Symptom-versus-threshold dissociation (hypothesis H1): stress tracks tinnitus, not the threshold, once occupational noise and age are adjusted.',{x:1.05,y:3.76,w:11.25,h:0.4,fontSize:15,bold:true,color:C.white,align:'center',margin:0});
-s.addText('Robust: the tinnitus association persists after adjusting for depressed mood (1.29) and hearing loss (1.44), and for non-bothersome tinnitus (1.24) — evidence against pure reverse causation.',{x:0.95,y:4.5,w:11.5,h:0.55,fontSize:13.5,color:C.dark,align:'center',margin:0.02});
+s.addText('Planned contrast (H1): stress is more strongly associated with tinnitus than with the threshold — descriptive, ORs not formally compared.',{x:1.05,y:3.76,w:11.25,h:0.4,fontSize:13.5,bold:true,color:C.white,align:'center',margin:0});
+s.addText('Robust: the tinnitus association persists after adjusting for depressed mood (1.29) and hearing loss (1.44), and for non-bothersome tinnitus (1.24) — bounds, but does not exclude, reverse causation.',{x:0.95,y:4.5,w:11.5,h:0.55,fontSize:13.5,color:C.dark,align:'center',margin:0.02});
 const pv=[['Tinnitus','21.1%'],['Hearing loss','15.4%'],['High stress','24.3%']];
 for(let i=0;i<3;i++){ const x=2.0+i*3.1; s.addShape(pptx.ShapeType.roundRect,{x,y:5.25,w:2.7,h:0.85,rectRadius:0.06,fill:{color:C.light},line:{color:'D1D5DB'}}); s.addText(pv[i][1],{x,y:5.36,w:2.7,h:0.4,fontSize:22,bold:true,color:C.navy,align:'center',margin:0}); s.addText('prevalence: '+pv[i][0],{x,y:5.8,w:2.7,h:0.22,fontSize:11,color:C.gray,align:'center',margin:0}); }
 check(s);
@@ -78,7 +78,7 @@ check(s);
 //3
 {
 let s=pptx.addSlide(); title(s,'Dataset decision','KNHANES = primary development cohort (has a stress item); NHANES = supporting'); footer(s);
-const data=[['KNHANES','Primary development','Korean population, prior tinnitus/hearing research, audiometry and health covariates'],['NHANES','External validation','Public CDC files, audiometry, noise exposure, cross-national robustness'],['OHHR / OpenNeuro','Secondary methods','Useful for audiology or neurophysiology substudy, not main stress-outcome analysis']];
+const data=[['KNHANES','Primary development','Korean population, prior tinnitus/hearing research, audiometry and health covariates'],['NHANES','Supporting (directional)','Public CDC files, audiometry, noise exposure, cross-national robustness'],['OHHR / OpenNeuro','Secondary methods','Useful for audiology or neurophysiology substudy, not main stress-outcome analysis']];
 for(let i=0;i<data.length;i++){
  const y=1.25+i*1.25;
  s.addShape(pptx.ShapeType.roundRect,{x:0.8,y,w:11.7,h:0.95,rectRadius:0.04,fill:{color:i===0?'EEF6FF':i===1?'F0FBF3':'FFF7ED'},line:{color:'D1D5DB'}});
@@ -93,7 +93,7 @@ check(s);
 //4
 {
 let s=pptx.addSlide(); title(s,'Analysis pipeline','From public data to clinical extension'); footer(s);
-const steps=[['1','Download','KNHANES via KDCA; NHANES via CDC'],['2','Harmonize','Map stress, noise, tinnitus, audiometry'],['3','Estimate','Survey-weighted association models'],['4','Validate','Train on KNHANES, test on NHANES'],['5','Extend','Ajou clinical data + clinician-verified LLM extraction']];
+const steps=[['1','Download','KNHANES via KDCA; NHANES via CDC'],['2','Harmonize','Map stress, noise, tinnitus, audiometry'],['3','Estimate','Survey-weighted association models'],['4','Validate (prospective)','Train on KNHANES, test on NHANES'],['5','Extend','Prospective clinical-site data + clinician-verified LLM extraction']];
 for(let i=0;i<steps.length;i++){
  const y=1.25+i*0.95;
  s.addShape(pptx.ShapeType.ellipse,{x:0.9,y:y,w:0.55,h:0.55,fill:{color:C.blue},line:{color:C.blue}});
@@ -124,7 +124,7 @@ check(s);
 //6
 {
 let s=pptx.addSlide(); title(s,'Expected contributions','Higher credibility, robustness, and usefulness for the audiology community'); footer(s);
-const cards=[['1 · Primary finding','Symptom-vs-threshold dissociation for perceived stress (tinnitus OR 1.42; threshold ns); no causal claim'],['2 · Open reproducible scaffold','Mappings, unit-tested design-based estimators, model cards, safety tests — every number regenerable'],['3 · Cross-national validation (prospective)','KNHANES→NHANES: calibration, recalibration, common support, fairness'],['4 · Governed, safe AI (prospective)','Clinician-verified extraction + deterministic red-flag override']];
+const cards=[['1 · Primary finding','Perceived stress is more strongly associated with tinnitus (OR 1.42) than with the threshold (OR 1.18, p=0.07); descriptive; no causal claim'],['2 · Open reproducible scaffold','Mappings, unit-tested design-based estimators, model cards, safety tests — every number regenerable'],['3 · Cross-national validation (prospective)','KNHANES→NHANES: calibration, recalibration, common support, fairness'],['4 · Governed, safe AI (prospective)','Clinician-verified extraction + deterministic red-flag override']];
 for(let i=0;i<cards.length;i++){
  const x=i%2===0?0.9:6.8; const y=i<2?1.35:4.0;
  s.addShape(pptx.ShapeType.roundRect,{x,y,w:5.1,h:1.65,rectRadius:0.07,fill:{color:'FFFFFF'},line:{color:'D1D5DB',pt:1}});
@@ -148,7 +148,7 @@ check(s);
 
 //7b Aims and hypotheses
 {
-let s=pptx.addSlide(); title(s,'Aims and prespecified hypotheses','Falsifiable claims frozen before analysis'); footer(s);
+let s=pptx.addSlide(); title(s,'Aims and planned hypotheses','Falsifiable claims stated in the analysis plan (not externally registered)'); footer(s);
 const aims=[
  ['H1','Association — SUPPORTED','Perceived stress is associated with tinnitus after adjustment (OR 1.42); the stress–threshold association attenuates to non-significance (OR 1.18) once age and noise are controlled.'],
  ['H2','Transportability (prospective)','KNHANES models retain discrimination in NHANES; calibration is restored by recalibration (tinnitus > hearing-loss model).'],
@@ -169,7 +169,7 @@ check(s);
 {
 let s=pptx.addSlide(); title(s,'Rigor, reporting, and the treatment window','What makes the framework credible and safe'); footer(s);
 const cards=[
- ['Prespecified & DAG-based','Fixed cycles, ages, endpoints, metrics; minimal sufficient adjustment set; mediators (mood/sleep) modeled separately.'],
+ ['Planned & DAG-based','Fixed cycles, ages, endpoints, metrics; minimal sufficient adjustment set; mediators (mood/sleep) modeled separately.'],
  ['Beyond AUROC','Calibration-in-the-large & slope (pre/post recalibration), common support, decision curves; SHAP caveated.'],
  ['Research-use only + fairness','Declared model intended use (not screening/diagnosis); subgroups incl. SES & race/ethnicity.'],
  ['Golden-window safety','Deterministic red-flag override; dual-expert vignettes, sensitivity with 95% CI — finite-set 1.0 ≠ zero-miss guarantee.']
@@ -190,7 +190,7 @@ let s=pptx.addSlide(); s.background={color:C.navy};
 s.addText('STARS', {x:0.85,y:0.9,w:6.5,h:0.55,fontSize:38,bold:true,color:C.white,margin:0});
 s.addText('Open, reproducible audiology research for tinnitus, hearing loss, stress-related exposures, and safe AI-assisted clinical learning.', {x:0.9,y:1.75,w:10.8,h:0.9,fontSize:24,color:C.white,bold:false,margin:0.02});
 s.addText('Now: the primary KNHANES finding is reported and fully reproducible. Next: AJA submission; prospective cross-national validation, AI extraction, and clinical extension.', {x:0.9,y:4.85,w:11.4,h:0.6,fontSize:17,bold:true,color:'DDEEFF',margin:0});
-s.addText('Geunsik Lim · leemgs@g.skku.edu\nHyun Jo · joehyun@ajou.ac.kr', {x:0.9,y:6.15,w:6,h:0.45,fontSize:13,color:'DDEEFF',margin:0});
+s.addText('Geunsik Lim · leemgs@g.skku.edu', {x:0.9,y:6.15,w:6,h:0.45,fontSize:13,color:'DDEEFF',margin:0});
 check(s);
 }
 
