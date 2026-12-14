@@ -15,7 +15,7 @@ online submission system, use **APA 7th-edition** style, and undergo
 ## 0. Article type — decide first (⚠️ highest-priority item)
 
 The manuscript is now framed as a **Research Article (survey-weighted public-data
-analysis) reported against a prespecified analysis plan**, leading with the
+analysis) with a planned primary contrast (not externally registered)**, leading with the
 primary KNHANES symptom-versus-threshold finding; the cross-national validation
 and AI/safety components are clearly demoted to a **prospective companion**
 (design only, no results). Before formatting anything else, confirm with the

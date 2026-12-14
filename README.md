@@ -27,16 +27,16 @@ unrelated to hearing thresholds: the primary hearing-loss estimate was weak and
 imprecise, and it strengthened after excluding middle-ear pathology.
 
 ### Core contributions
-1. **A prespecified, survey-weighted, reproducible result** — stress ↔ tinnitus
+1. **A survey-weighted, reproducible result with a planned primary contrast** — stress ↔ tinnitus
    **OR 1.42** (95% CI 1.26–1.60, *p*<0.001) vs. stress ↔ better-ear hearing loss
    **OR 1.18** (0.99–1.41, *p*=0.07 after adjustment); after excluding middle-ear
    pathology using bilateral tympanometry, the hearing-loss estimate was
-   **OR 1.29** (1.07–1.55). NHANES gives directional consistency under a distinct
+   **OR 1.29** (1.07–1.55; exploratory, added after the primary estimates). NHANES gives directional consistency under a distinct
    distress proxy, not external validation of perceived stress.
 2. **An open, reproducible analysis scaffold** — harmonized variable mappings,
    design-based estimators (domain estimation, conservative single-PSU handling),
    model cards, and a synthetic-data path, so every number can be regenerated.
-3. **A prespecified prospective cross-national validation plan** that is clearly
+3. **A planned prospective cross-national validation plan** that is clearly
    separated from the completed analyses. The clinician-governed extraction and
    referral-safety evaluation is reported independently, with results, in Paper B.
 
@@ -52,7 +52,7 @@ imprecise, and it strengthened after excluding middle-ear pathology.
 
 ### Submission-ready artifacts
 
-- `paper/main.tex` contains the focused AJA Research Article (26 pages, ~4,200-word
+- `paper/main.tex` contains the focused AJA Research Article (28 pages, ~4,700-word
   body, 3 main tables, 2 figures) with a structured **Purpose / Method / Results /
   Conclusions** abstract of ~200 words and six keywords.
 - `paper/title_page.tex` is the non-anonymized title page; the `\ifblind` toggle
@@ -107,14 +107,14 @@ recall depends on the _extraction_ step rather than the rule layer**.
 ### Submission-ready artifacts
 
 - `paper02/main.tex` — JAMIA *Research and Applications* format: 14 pages,
-  ~3,100-word body (limit ~4,000), **4 tables + 1 figure** (limits 4 / 6),
+  ~3,200-word body (limit ~4,000), **4 tables + 1 figure** (limits 4 / 6),
   structured abstract (<250 words), Vancouver-numbered references.
 - `paper02/supplement.tex` — online-only supplement (Supplementary Table S1: the
   full operational rule specification), kept out of the 4-table main count.
 - `paper02/cover_letter.md`, `paper02/SUBMISSION_CHECKLIST.md`,
   `paper02/checklists/TRIPOD-AI_checklist.md`, and `paper02/CONTRIBUTION_AUDIT.md`
   (claim boundary: what is and is not supported).
-- 10 references, each verified against Crossref (DOI) or its source page, and each
+- 12 references, each verified against Crossref (DOI) or its source page, and each
   cited in the text.
 
 ---
@@ -179,7 +179,7 @@ cd paper && pdflatex "\def\BLIND{}\input{main.tex}"
 ```
 
 **Pre-submission status (last full rebuild):** all PDFs compile with no overfull
-boxes and no undefined references; Paper A 26 pp (AJA suggested limit 40 pp),
+boxes and no undefined references; Paper A 28 pp (AJA suggested limit 40 pp),
 Paper B 14 pp (JAMIA body limit ~4,000 words); every table and figure fits within
 the text width. Journal limits are taken from the AJA author instructions
 (v3.5) and third-party summaries of JAMIA's *Research and Applications* rules —

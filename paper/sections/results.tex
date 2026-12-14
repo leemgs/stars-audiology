@@ -20,10 +20,13 @@ perceived stress.
 stress, occupational noise, age, sex), high perceived stress was associated with
 \emph{tinnitus} (OR 1.42, 1.26--1.60) but only weakly and non-significantly with
 \emph{better-ear hearing loss} (OR 1.18, 0.99--1.41), where occupational noise (OR
-1.72, 1.44--2.06) and age (OR 1.13 per year) dominated. This is the prespecified
-symptom-versus-threshold dissociation (H1): perceived stress tracks the tinnitus
-\emph{symptom} ($p<0.001$) but attenuates against the audiometric \emph{threshold}
-($p=0.07$) once occupational noise and age are accounted for.
+1.72, 1.44--2.06) and age (OR 1.13 per year) dominated. This is the planned primary
+symptom-versus-threshold contrast (H1): perceived stress is associated with the
+tinnitus \emph{symptom} ($p<0.001$) and more weakly, and less precisely, with the
+audiometric \emph{threshold} ($p=0.07$) once occupational noise and age are
+accounted for. The two odds ratios come from separate models and their confidence
+intervals overlap; no formal test of their difference was performed, so the
+contrast is descriptive.
 
 \paragraph{Sensitivity analyses.} The stress--tinnitus association survived
 adjustment for the mediator depressed mood (OR 1.29, 1.13--1.47) and for
@@ -31,18 +34,26 @@ audiometric hearing loss itself (OR 1.44, 1.27--1.64), so it is not an artifact 
 under-adjustment for the strongest tinnitus correlate
 (Table~\ref{tab:results_knhanes_extended}). It persisted for \emph{non-bothersome}
 tinnitus versus none (OR 1.24, 1.05--1.45) and was strongest for bothersome
-tinnitus (OR 1.79, 1.46--2.21); across seven secondary contrasts we control the
-false-discovery rate (Benjamini--Hochberg), and these remain significant
-($q<0.02$). The dissociation is \emph{relative, not absolute}: perceived stress
-was weakly associated with the \emph{worse-ear} threshold (OR 1.15, 1.00--1.31;
-does not survive FDR, $q\approx0.07$) but not with the high-frequency definition
-(OR 1.07, 0.93--1.23). Because the KNHANES examination provides air-conduction
+tinnitus (OR 1.79, 1.45--2.21). Across eight secondary contrasts we controlled the
+false-discovery rate (Benjamini--Hochberg); the five tinnitus contrasts remain
+significant ($q<0.02$). The contrast is \emph{relative, not absolute}: perceived
+stress was weakly associated with the \emph{worse-ear} threshold (OR 1.15,
+1.00--1.31; does not survive FDR, $q=0.06$) but not with the high-frequency
+definition (OR 1.07, 0.93--1.23) or the mediator-adjusted threshold model
+($q=0.32$). Adjusting for depressed mood attenuated the stress log-odds for
+tinnitus by about 28\% (exploratory difference method; no formal mediation
+claim). Because the KNHANES examination provides air-conduction
 thresholds and tympanometry but not bone conduction, we excluded middle-ear
 pathology using normal bilateral tympanometry: the stress--threshold association
-then \emph{strengthened} to significance (OR 1.29, 1.07--1.55) while the tinnitus
-association was essentially unchanged (OR 1.42, 1.25--1.62), indicating the
-full-sample null was partly a conductive-contamination artifact and that the
-contrast is one of \emph{degree}.
+then \emph{strengthened} to significance (OR 1.29, 1.07--1.55; $N=8{,}217$ versus
+9{,}176) while the tinnitus association was essentially unchanged (OR 1.42,
+1.25--1.62). This analysis was added after the primary estimates were available
+and restricts the sample on a post-baseline-defined criterion, so it is
+exploratory; it was not in the FDR family above, and adding both conductive-exclusion contrasts to that family (computed from the reported $p$-values) gives $q=0.014$ for
+hearing loss. The shift is compatible with conductive misclassification
+attenuating the full-sample estimate, but it does not establish this. Notably, the
+two odds ratios in the restricted sample (1.29 versus 1.42) are similar in size,
+so the contrast is one of \emph{degree}, and a small one.
 \IfFileExists{tables/table_extended_knhanes.tex}{\input{tables/table_extended_knhanes}}{}
 
 The employed-restricted (healthy-worker) contrast, the KNHANES$\rightarrow$NHANES

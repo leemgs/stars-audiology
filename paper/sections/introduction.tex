@@ -26,13 +26,13 @@ measured ``occupational stress.'' It is labeled \emph{perceived stress}, with
 \emph{work-related factors} (occupation, employment, and where available hours and
 shift work) modeled as distinct covariates.
 
-\subsection{A survey-weighted study reported against a prespecified plan}
+\subsection{A survey-weighted study with a planned primary contrast}
 This is a survey-weighted study whose \emph{primary} hypothesis test---the
 perceived-stress analysis in KNHANES---is reported in full
-(Section~\ref{sec:results}), with supporting NHANES analyses. To limit analyst
-degrees of freedom, the design, variable definitions, cycles, adjustment sets, and
-evaluation plan were fixed \emph{before} analysis, and committed code and outputs
-make every value reproducible. Three further components---cross-national
+(Section~\ref{sec:results}), with supporting NHANES analyses. The primary
+contrast and adjustment set were planned; the study was not externally registered,
+and sensitivity analyses added later are labeled exploratory. Committed code and
+outputs make every value reproducible. Three further components---cross-national
 validation, clinician-verified AI extraction, and a clinical extension---are
 \emph{prospective} (design only) and kept subordinate to the empirical finding.
 
@@ -59,12 +59,12 @@ pipeline (code, data dictionary, model cards, prompts).
 \end{enumerate}
 
 \subsection{Contributions}
-Primary: a survey-weighted, public-data result showing that perceived stress
-dissociates the tinnitus \emph{symptom} from the audiometric \emph{threshold},
+Primary: a survey-weighted, public-data result showing that perceived stress is
+associated more strongly with the tinnitus \emph{symptom} than with the audiometric \emph{threshold},
 reported without unsupported causal claims and reproducible end-to-end. Secondary:
 an open, reproducible scaffold (harmonized mappings, design-based estimators,
 model cards, safety tests) that lets others regenerate every number and add local
-cohorts. The remaining components---a prespecified KNHANES$\rightarrow$NHANES
+cohorts. The remaining components---a planned KNHANES$\rightarrow$NHANES
 external-validation plan and a clinically governed AI/referral-safety component in
 which a deterministic red-flag layer overrides probabilistic predictions---are
 prospective (design only); any prediction model is a research risk-stratification
