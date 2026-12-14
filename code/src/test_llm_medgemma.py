@@ -103,6 +103,77 @@ def test_extractor_runs_over_whole_benchmark():
         assert all(isinstance(v, bool) for v in feats.values())
 
 
+def test_run_metadata_is_complete_and_json_safe():
+    from run_llm_eval import collect_run_metadata
+    meta = collect_run_metadata()
+    for key in ("timestamp_utc", "python", "platform", "packages", "gpu",
+                "code_git", "model_load"):
+        assert key in meta
+    for pkg in ("torch", "transformers", "accelerate", "huggingface_hub"):
+        assert pkg in meta["packages"]        # None when not installed, never missing
+    assert "commit" in meta["code_git"] and "dirty" in meta["code_git"]
+    text = json.dumps(meta)                   # must serialize without torch present
+    assert "hf_" not in text                  # no token-shaped strings
+
+
+def test_runner_writes_run_metadata(tmp_path=None):
+    import tempfile
+    from pathlib import Path
+    from unittest import mock
+    import run_llm_eval
+    with tempfile.TemporaryDirectory() as d:
+        out, tex = Path(d) / "o.json", Path(d) / "t.tex"
+        argv = ["run_llm_eval.py", "--extractor", "rule_v1", "--out", str(out),
+                "--latex", str(tex)]
+        with mock.patch("sys.argv", argv):
+            run_llm_eval.main()
+        res = json.loads(out.read_text(encoding="utf-8"))
+    assert "run_metadata" in res and "packages" in res["run_metadata"]
+    assert res["extractors"]["rule_v1"]["status"] == "ok"
+
+
+def test_load_records_revision_and_resolved_commit_without_token():
+    # Fake torch/transformers so the real load_medgemma code path runs offline.
+    import sys
+    import types
+    import llm_medgemma
+
+    seen = {}
+
+    class _Cfg:
+        _commit_hash = "abc123deadbeef"
+
+    class _Model:
+        config = _Cfg()
+
+    def fake_pipeline(task, **kw):
+        seen.update(kw)
+        pipe = lambda *a, **k: [{"generated_text": "{}"}]   # noqa: E731
+        pipe.model = _Model()
+        return pipe
+
+    fake_torch = types.SimpleNamespace(bfloat16="bf16")
+    fake_tf = types.SimpleNamespace(pipeline=fake_pipeline)
+    saved = {k: sys.modules.get(k) for k in ("torch", "transformers")}
+    sys.modules["torch"], sys.modules["transformers"] = fake_torch, fake_tf
+    llm_medgemma.LOAD_INFO.clear()
+    try:
+        llm_medgemma.load_medgemma("org/model", hf_token="hf_SECRET", revision="v1")
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                sys.modules.pop(k, None)
+            else:
+                sys.modules[k] = v
+    info = llm_medgemma.get_load_info()["org/model"]
+    llm_medgemma.LOAD_INFO.clear()
+    assert seen["revision"] == "v1"
+    assert info["requested_revision"] == "v1"
+    assert info["resolved_commit_hash"] == "abc123deadbeef"
+    assert info["do_sample"] is False
+    assert "hf_SECRET" not in json.dumps(info)
+
+
 def _run_all():
     import inspect
     mod = globals()

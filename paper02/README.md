@@ -73,6 +73,14 @@ The registered checkpoints are `Qwen/Qwen2.5-0.5B-Instruct` and
 manuscript results unless the weights are actually run; this avoids filling a
 comparison table with inferred or invented values.
 
+Each run now stores a `run_metadata` block in the output JSON (library versions,
+GPU, resolved checkpoint commit, decoding settings, code commit; never the token).
+The reported MedGemma result (14/18) predates this record, so a rerun is a
+*replication*: write it to a different `--out` path (for example
+`--out ../paper02/outputs/llm_extractor_eval_rerun.json`), optionally pin the
+weights with `--revision <commit>`, and compare it with the reported numbers
+instead of overwriting them.
+
 No local GPU? Open the turnkey **free-GPU notebook**
 [`code/notebooks/medgemma_eval_colab.ipynb`](../code/notebooks/medgemma_eval_colab.ipynb)
 (Colab/Kaggle free-tier T4 is enough for the 4B model).

@@ -31,7 +31,11 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import platform
+import subprocess
 import sys
+from datetime import datetime, timezone
+from importlib import metadata as importlib_metadata
 from pathlib import Path
 
 from redflag_benchmark import TEXT_CASES, EXTRACTORS
@@ -57,7 +61,76 @@ def _json_safe(value):
     return value
 
 
-def _resolve_extractors(names, model_id, hf_token, include_scripted):
+_TRACKED_PACKAGES = ("torch", "transformers", "accelerate", "huggingface_hub",
+                     "tokenizers", "safetensors", "numpy")
+
+
+def _package_versions():
+    """Installed versions of the packages that can change LLM output (None if absent)."""
+    out = {}
+    for pkg in _TRACKED_PACKAGES:
+        try:
+            out[pkg] = importlib_metadata.version(pkg)
+        except importlib_metadata.PackageNotFoundError:
+            out[pkg] = None
+    return out
+
+
+def _gpu_info():
+    """CUDA/GPU description, or {'cuda_available': False/None} if torch is absent."""
+    try:
+        import torch
+    except Exception:
+        return {"cuda_available": None, "note": "torch not importable"}
+    info = {"cuda_available": bool(torch.cuda.is_available()),
+            "torch_cuda_version": getattr(torch.version, "cuda", None)}
+    if info["cuda_available"]:
+        props = torch.cuda.get_device_properties(0)
+        info.update({
+            "device_name": props.name,
+            "compute_capability": f"{props.major}.{props.minor}",
+            "total_memory_gb": round(props.total_memory / 1024 ** 3, 1),
+            "device_count": torch.cuda.device_count()})
+    return info
+
+
+def _git_info():
+    """Commit and dirty flag of the code that produced the run (None if not a git checkout)."""
+    here = Path(__file__).resolve().parent
+
+    def run(*cmd):
+        return subprocess.run(["git", *cmd], cwd=here, capture_output=True,
+                              text=True, timeout=10, check=True).stdout.strip()
+    try:
+        return {"commit": run("rev-parse", "HEAD"),
+                "dirty": bool(run("status", "--porcelain", "--", "."))}
+    except Exception:
+        return {"commit": None, "dirty": None}
+
+
+def collect_run_metadata():
+    """Environment record stored in the output JSON so a run can be reproduced.
+
+    Never contains the Hugging Face token. ``model_load`` is filled only for
+    models that were actually loaded in this process (see llm_medgemma.LOAD_INFO).
+    """
+    try:
+        from llm_medgemma import get_load_info
+        model_load = get_load_info()
+    except Exception:
+        model_load = {}
+    return {
+        "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "packages": _package_versions(),
+        "gpu": _gpu_info(),
+        "code_git": _git_info(),
+        "model_load": model_load,
+    }
+
+
+def _resolve_extractors(names, model_id, hf_token, include_scripted, revision=None):
     """Return {display_name: callable}, skipping unavailable ones with a reason.
 
     Also returns a dict of skip reasons so the output JSON records *why* an
@@ -78,7 +151,9 @@ def _resolve_extractors(names, model_id, hf_token, include_scripted):
             selected_model = model_id if name == "medgemma" else MODEL_REGISTRY[name]
             try:
                 from llm_medgemma import build_hf_text_extractor
-                resolved[name] = build_hf_text_extractor(selected_model, hf_token=hf_token)
+                extra = {"revision": revision} if (revision and name == "medgemma") else {}
+                resolved[name] = build_hf_text_extractor(
+                    selected_model, hf_token=hf_token, **extra)
             except ImportError:
                 skipped[name] = (
                     "transformers/torch not installed in this environment; "
@@ -167,6 +242,9 @@ def main():
                     help="comma-separated: rule_v1,rule_v2,medgemma,qwen,smollm,scripted")
     ap.add_argument("--model", default="google/medgemma-4b-it")
     ap.add_argument("--hf-token", default=None)
+    ap.add_argument("--revision", default=None,
+                    help="optional Hugging Face commit hash/tag to pin the medgemma "
+                         "checkpoint (the resolved commit is recorded either way)")
     ap.add_argument("--include-scripted", action="store_true",
                     help="include the no-model scripted stand-in (self-test only)")
     ap.add_argument("--out", default="../paper02/outputs/llm_extractor_eval.json")
@@ -175,7 +253,7 @@ def main():
 
     names = [n.strip() for n in args.extractor.split(",") if n.strip()]
     resolved, skipped = _resolve_extractors(
-        names, args.model, args.hf_token, args.include_scripted)
+        names, args.model, args.hf_token, args.include_scripted, args.revision)
 
     extractors_out = {}
     for name, fn in resolved.items():
@@ -186,6 +264,7 @@ def main():
 
     res = {"n_docs": len(TEXT_CASES), "model": args.model,
            "model_registry": MODEL_REGISTRY,
+           "run_metadata": collect_run_metadata(),
            "extractors": extractors_out}
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

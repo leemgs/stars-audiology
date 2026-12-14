@@ -42,6 +42,16 @@ DEFAULT_MODEL = "google/medgemma-4b-it"
 
 Generate = Callable[[str], str]
 
+# Provenance of every model load in this process, keyed by model id. Populated by
+# ``load_medgemma`` so an evaluation run can record *exactly* which checkpoint
+# revision, task, dtype, and decoding settings produced its numbers.
+LOAD_INFO: Dict[str, Dict[str, object]] = {}
+
+
+def get_load_info() -> Dict[str, Dict[str, object]]:
+    """Return a copy of the provenance recorded for each loaded model."""
+    return {k: dict(v) for k, v in LOAD_INFO.items()}
+
 
 # --------------------------------------------------------------------------- #
 # Robust JSON extraction: real LLMs wrap JSON in code fences or prose. We strip
@@ -121,7 +131,8 @@ def load_medgemma(model_id: str = DEFAULT_MODEL,
                   max_new_tokens: int = 256,
                   device: Optional[str] = None,
                   dtype: str = "bfloat16",
-                  hf_token: Optional[str] = None) -> Generate:
+                  hf_token: Optional[str] = None,
+                  revision: Optional[str] = None) -> Generate:
     """Load a MedGemma model and return a deterministic ``generate(prompt) -> str``.
 
     Uses the ``transformers`` ``pipeline`` API so a single code path covers both
@@ -134,6 +145,10 @@ def load_medgemma(model_id: str = DEFAULT_MODEL,
 
     The prompt is text-only (schema-constrained field extraction), so no image is
     ever passed even for the multimodal checkpoints.
+
+    ``revision`` optionally pins a Hugging Face commit hash/tag/branch so a rerun
+    uses exactly the same weights. Whatever is loaded, its resolved commit hash
+    and the decoding settings are recorded in ``LOAD_INFO`` (never the token).
     """
     import os
 
@@ -148,10 +163,11 @@ def load_medgemma(model_id: str = DEFAULT_MODEL,
     pipe = None
     task_used = None
     last_err: Optional[Exception] = None
+    extra = {"revision": revision} if revision else {}
     for task in ("image-text-to-text", "text-generation"):
         try:
             pipe = pipeline(task, model=model_id, torch_dtype=torch_dtype,
-                            device_map=device_map, token=token)
+                            device_map=device_map, token=token, **extra)
             task_used = task
             break
         except Exception as exc:  # wrong task for this checkpoint, or load error
@@ -160,6 +176,20 @@ def load_medgemma(model_id: str = DEFAULT_MODEL,
     if pipe is None:
         raise OSError(f"could not load {model_id} as image-text-to-text or "
                       f"text-generation: {last_err}")
+
+    model_cfg = getattr(getattr(pipe, "model", None), "config", None)
+    LOAD_INFO[model_id] = {
+        "model_id": model_id,
+        "requested_revision": revision,
+        # transformers records the snapshot commit it actually loaded here
+        "resolved_commit_hash": getattr(model_cfg, "_commit_hash", None),
+        "pipeline_task": task_used,
+        "model_class": type(getattr(pipe, "model", None)).__name__,
+        "requested_dtype": dtype,
+        "device_map": str(device_map),
+        "max_new_tokens": max_new_tokens,
+        "do_sample": False,
+    }
 
     def _last_content(out) -> str:
         gen = out[0]["generated_text"]
