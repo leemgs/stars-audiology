@@ -4,8 +4,8 @@
 Time-Critical Otologic Symptoms: An Open Benchmark Evaluation.**
 
 This is the **companion paper** to the STARS survey study in [`../paper/`](../paper).
-STARS reports the empirical finding (perceived stress tracks the tinnitus symptom
-more than the audiometric threshold) and specifies a prospective AI/safety
+STARS reports the empirical finding (in a cross-sectional analysis, perceived stress
+was associated more strongly with the tinnitus symptom than with the audiometric threshold) and specifies a prospective AI/safety
 component; **this paper develops that safety/extraction component with real
 results** on an open benchmark, and targets the *Journal of the American Medical
 Informatics Association* (JAMIA) — a SCIE-indexed venue that is free to publish in

@@ -12,7 +12,7 @@ To the Editor-in-Chief
 *American Journal of Audiology* (AJA)
 American Speech-Language-Hearing Association
 
-**Re: Submission of “Perceived Stress Tracks the Tinnitus Symptom More Than the Audiometric Threshold: A Survey-Weighted KNHANES Study (STARS).”**
+**Re: Submission of “Perceived Stress, Tinnitus, and Audiometric Hearing Loss in Korean Adults Aged 40–69: A Survey-Weighted Cross-Sectional Analysis of KNHANES (STARS).”**
 
 Dear Editor,
 
