@@ -1,8 +1,7 @@
 # paper02 — SAFE-EAR (companion paper B)
 
-**A Deterministic, Guideline-Derived Referral-Safety Layer over Open Medical-LLM
-Extraction for Time-Critical Otologic Symptoms — An Open Benchmark and
-Reproducible Evaluation.**
+**A Deterministic Referral-Safety Contract for Medical-LLM Extraction of
+Time-Critical Otologic Symptoms: An Open Benchmark Evaluation.**
 
 This is the **companion paper** to the STARS survey study in [`../paper/`](../paper).
 STARS reports the empirical finding (perceived stress tracks the tinnitus symptom
@@ -91,6 +90,8 @@ cd paper02 && bash build.sh      # tectonic or pdflatex; writes main.pdf
 | File | What |
 |------|------|
 | `main.tex` | Self-contained manuscript (inline bibliography) |
+| `supplement.tex` | Online-only supplement (Supplementary Table S1: operational rule specification) |
+| `cover_letter.md` | Cover letter for JAMIA |
 | `CONTRIBUTION_AUDIT.md` | Evidence/claim boundary and prioritized next validation study |
 | `SUBMISSION_CHECKLIST.md` | Final portal checks and scientific risks that still require new data |
 | `tables/`  | Auto-generated result tables (`\input` by `main.tex`) |
