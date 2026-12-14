@@ -102,9 +102,7 @@ The architectural invariant is \emph{monotone override}: if any $r_j(E(t))=1$, t
 \end{figure}
 
 \subsection{Guideline-informed operational rules}
-Seven operational triggers were informed by the SSNHL and tinnitus guidelines \cite{chandrasekhar2019ssnhl,tunkel2014cpg}: (1) sudden hearing loss; (2) rapidly progressive loss; (3) unilateral sudden symptom; (4) acute aural fullness with a sudden drop; (5) single-sided tinnitus \emph{with} audiometric asymmetry; (6) vertigo; and (7) a focal neurologic sign (Table~\ref{tab:rule_traceability}). The decision is a logical OR; the tinnitus/asymmetry rule requires both indicators. These are conservative benchmark operationalizations, not verbatim key action statements, and the prototype's ``urgent'' output has not been validated against clinician disposition or outcomes. Determinism makes implementation behavior auditable; it does not establish clinical completeness or appropriateness.
-
-\input{tables/table_rule_traceability}
+Seven operational triggers were informed by the SSNHL and tinnitus guidelines \cite{chandrasekhar2019ssnhl,tunkel2014cpg}: (1) sudden hearing loss; (2) rapidly progressive loss; (3) unilateral sudden symptom; (4) acute aural fullness with a sudden drop; (5) single-sided tinnitus \emph{with} audiometric asymmetry; (6) vertigo; and (7) a focal neurologic sign (the full rule specification and clinical rationale are given in Supplementary Table~S1). The decision is a logical OR; the tinnitus/asymmetry rule requires both indicators. These are conservative benchmark operationalizations, not verbatim key action statements, and the prototype's ``urgent'' output has not been validated against clinician disposition or outcomes. Determinism makes implementation behavior auditable; it does not establish clinical completeness or appropriateness.
 
 \subsection{Intended use and governance requirements}
 The evaluated system is a research prototype, not a diagnostic or autonomous triage device. The extractor is prompted to return a fixed typed schema rather than a disposition, and the rule layer operates only on that schema. The present benchmark contains no clinicians or workflow evaluation; therefore clinician verification, provenance capture, monitoring, escalation on parse failure, and prospective audit are \emph{requirements for future evaluation}, not components validated here. A finite-set sensitivity of 1.00 does not imply zero deployment misses.
@@ -172,6 +170,8 @@ A deterministic, guideline-informed layer can enforce a narrow but valuable inva
 \noindent\textbf{Author Contributions (CRediT):} Geunsik Lim---Conceptualization, Methodology, Software, Formal analysis, Writing (original draft and editing), and Visualization. The author read and approved the manuscript.
 
 \noindent\textbf{Data and Code Availability:} The benchmark, deterministic rules, extractors, evaluation harness, tests, generated tables, and executable notebook are available at \url{https://github.com/leemgs/stars-audiology}. Model-license acceptance and compatible compute are required to rerun MedGemma. No patient data are used or redistributed.
+
+\noindent\textbf{Supplementary Material:} An online-only supplement (Supplementary Table~S1) provides the full operational rule specification and clinical rationale.
 
 \noindent\textbf{Ethics:} This computational study used no human-subjects data; all cases are author-curated or synthetic. Prospective evaluation on clinical notes will proceed only with the required institutional review and data governance.
 
