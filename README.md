@@ -52,15 +52,19 @@ imprecise, and it strengthened after excluding middle-ear pathology.
 
 ### Submission-ready artifacts
 
-- `paper/main.tex` contains the focused AJA Research Article and a structured
-  abstract of approximately 240 words with six keywords.
+- `paper/main.tex` contains the focused AJA Research Article (26 pages, ~4,200-word
+  body, 3 main tables, 2 figures) with a structured **Purpose / Method / Results /
+  Conclusions** abstract of ~200 words and six keywords.
 - `paper/title_page.tex` is the non-anonymized title page; the `\ifblind` toggle
   in `paper/main.tex` suppresses author, affiliation, contribution, and repository
-  identifiers for masked review.
+  identifiers for masked review. Its title matches the manuscript title.
 - `paper/cover_letter.md` has the submission date and ORCID filled in, while
   `paper/SUBMISSION_CHECKLIST.md` records the remaining portal/editorial actions.
-- `paper/supplement.tex` and `paper/checklists/` contain the supplementary methods
-  and reporting checklists intended for upload with the manuscript.
+- `paper/supplement.tex` (4 pages; Supplementary Methods S1–S2, Tables S1–S3) and
+  `paper/checklists/` (STROBE) contain the supplementary methods and reporting
+  checklist intended for upload with the manuscript.
+- 13 references, each verified against Crossref (DOI) or its source page, and each
+  cited in the text.
 
 ---
 
@@ -69,32 +73,49 @@ imprecise, and it strengthened after excluding middle-ear pathology.
 ### Core idea
 When an LLM assists otology documentation/triage, a low model score must **never**
 suppress referral for a time-critical emergency such as **sudden sensorineural
-hearing loss (SSNHL)**. The safe design is not a better classifier but a
-**non-overridable floor**: a **deterministic, guideline-derived red-flag layer**
-placed *last* that overrides any probabilistic output. Crucially, the paper then
-measures — honestly — that **end-to-end safety is bounded by the _extraction_
-step, not the rule layer**.
+hearing loss (SSNHL)**. The paper frames a **deterministic, guideline-informed
+red-flag layer**, placed *last*, as a testable **safety contract**: once an
+affirmative red-flag feature reaches the layer, no downstream model score can
+reverse the urgent disposition. The contract carries an explicit assumption — the
+extractor must surface the feature — and the paper measures how much **end-to-end
+recall depends on the _extraction_ step rather than the rule layer**.
 
 ### Core contributions
-1. **A deterministic red-flag safety layer** (7 rules from the SSNHL and tinnitus
-   guidelines) that overrides model output; on correctly-extracted features it has
-   **100% rule coverage** (recall 19/19, 0% over-referral) — a guarantee achieved
-   without a model.
+1. **A contract-based decomposition** of referral safety into a verifiable
+   deterministic invariant (7 guideline-informed rules; unit-tested) and a
+   measurable extraction assumption. On correctly-extracted structured features
+   the layer covers the encoded benchmark taxonomy (sensitivity 19/19, specificity
+   15/15) — a statement about *benchmark coverage*, not complete clinical safety.
 2. **An open 71-case benchmark + two-level evaluation** (34 structured, 37
-   free-text; **no patient data**) that separates *rule coverage* from *end-to-end*
-   performance, isolating where risk actually arises.
-3. **A real open-medical-LLM (MedGemma) result that resolves the circularity
-   concern.** Scored through the *same* harness/adapter as the rule-based
-   references, end-to-end red-flag recall spans **naive 56% → MedGemma-4b-it 78%
-   (14/18; specificity 100%) → tuned 100%** on identical cases. Because MedGemma
-   never authored the benchmark nor saw its cue lists, **78% is an
-   extractor-independent measurement** — evidence the benchmark is neither
-   saturated (a capable open medical LLM still misses 4/18) nor gamed (the tuned
-   100% reflects benchmark-specific tuning). The honest off-the-shelf expectation
-   (~78%) is why **mandatory clinician verification is load-bearing**.
+   free-text; author-curated/synthetic, **no patient data**) that separates *rule
+   coverage* from *end-to-end* performance, localizing where residual risk arises.
+3. **An authorship-independent stress test with a real open medical LLM
+   (MedGemma).** Scored through the *same* harness/adapter as the rule-based
+   references, end-to-end red-flag recall is **naive 56% (10/18) → MedGemma-4b-it
+   78% (14/18; specificity 100%) → in-sample tuned 100% (18/18)** on identical
+   cases. MedGemma did not author the benchmark or see its cue lists, which
+   reduces implementation circularity — but cases, labels, schema, and adapter
+   remain author-defined, so this is **not external validation**, and with only 18
+   urgent notes it is a descriptive comparison, **not a model ranking**.
 4. **Fully reproducible open release** — rules, benchmark, schema-to-feature
    adapter, metrics, the MedGemma runner, and a **free-GPU notebook** that
-   reproduces the MedGemma row.
+   reproduces the MedGemma row. The 4/18 MedGemma misses motivate (but do not
+   validate) mandatory clinician verification; the decisive next study is a locked,
+   prospective pilot on adjudicated, deidentified real notes
+   (`paper02/CONTRIBUTION_AUDIT.md`).
+
+### Submission-ready artifacts
+
+- `paper02/main.tex` — JAMIA *Research and Applications* format: 14 pages,
+  ~3,100-word body (limit ~4,000), **4 tables + 1 figure** (limits 4 / 6),
+  structured abstract (<250 words), Vancouver-numbered references.
+- `paper02/supplement.tex` — online-only supplement (Supplementary Table S1: the
+  full operational rule specification), kept out of the 4-table main count.
+- `paper02/cover_letter.md`, `paper02/SUBMISSION_CHECKLIST.md`,
+  `paper02/checklists/TRIPOD-AI_checklist.md`, and `paper02/CONTRIBUTION_AUDIT.md`
+  (claim boundary: what is and is not supported).
+- 10 references, each verified against Crossref (DOI) or its source page, and each
+  cited in the text.
 
 ---
 
@@ -104,17 +125,17 @@ step, not the rule layer**.
 |---|---|---|
 | **Question** | Is perceived stress associated with the tinnitus *symptom* vs. the audiometric *threshold*? | Can a deterministic safety layer keep LLM-assisted otology triage safe, and what bounds it? |
 | **Type** | Empirical epidemiology (observational, cross-sectional) | Patient-safety engineering + open benchmark (methods) |
-| **Data** | Real public survey microdata (KNHANES/NHANES, adults 40–69) | 71-case referral benchmark, expert-authored/synthetic — **no patient data** |
+| **Data** | Real public survey microdata (KNHANES/NHANES, adults 40–69) | 71-case referral benchmark, author-curated/synthetic — **no patient data** |
 | **Method** | Survey-weighted, design-based regression | Guideline-derived deterministic red-flag rules + extraction + one evaluation harness |
-| **Headline result** | Stress → **tinnitus OR 1.42** vs. **better-ear hearing loss OR 1.18**: a contrast of degree, with the threshold result sensitive to middle-ear exclusion | Rule coverage **100%**; end-to-end recall **naive 56% → MedGemma 78% → tuned 100%** → **extraction is the safety bottleneck** |
-| **Role of AI** | None in the empirical result; prospective cross-national validation is separated from completed analyses | AI/LLM extraction **is the subject**; a real MedGemma eval is executed and **addresses benchmark circularity** |
-| **Claim discipline** | Association, **not** causation or prevention | A finite-set 100% is a *target*, not a deployment guarantee |
+| **Headline result** | Stress → **tinnitus OR 1.42** vs. **better-ear hearing loss OR 1.18**: a contrast of degree, with the threshold result sensitive to middle-ear exclusion | Structured rule coverage 19/19 (spec. 15/15); end-to-end recall **naive 56% → MedGemma 78% → in-sample tuned 100%** → **residual risk sits in extraction** |
+| **Role of AI** | None in the empirical result; prospective cross-national validation is separated from completed analyses | AI/LLM extraction **is the subject**; a real MedGemma eval is executed as an **authorship-independent stress test** (not external validation) |
+| **Claim discipline** | Association, **not** causation or prevention | Benchmark 100% is in-sample, **not** a deployment guarantee; 18 urgent notes support no model ranking |
 | **Target venue** | *American Journal of Audiology* (SCIE) | *Journal of the American Medical Informatics Association*, JAMIA (SCIE) |
 
 **In one line:** *Paper A* reports that perceived stress is associated more
 strongly with the tinnitus **symptom** than with better-ear hearing loss, without
 claiming causation or absence of a threshold association; *Paper B* builds and
-stress-tests a **safety layer** for the rare, dangerous acute case hidden among
+evaluates a **safety contract** for the rare, dangerous acute case hidden among
 common benign "stress-related" tinnitus presentations.
 
 ## How the two papers relate
@@ -125,9 +146,9 @@ common benign "stress-related" tinnitus presentations.
   cannot justify dismissing measured, acute, or asymmetric hearing loss as
   "just stress."
 - **Paper B supplies the safeguard.** It is the executed, results-bearing version
-  of STARS's prospective safety component: a deterministic red-flag floor + honest
-  measurement showing extraction (not the rules) is the bottleneck, so
-  human-in-the-loop verification is required.
+  of STARS's prospective safety component: a deterministic red-flag floor + a
+  measurement showing that residual risk lies in extraction (not the rules), which
+  motivates human-in-the-loop verification in a future clinical workflow study.
 
 They are **complementary, not overlapping**: Paper A is *why it matters*, Paper B
 is *how to make it safe*.
@@ -138,7 +159,28 @@ is *how to make it safe*.
 
 | Folder | What it contains |
 |--------|------------------|
-| `paper/`   | **Paper A (STARS)** — LaTeX manuscript (sections, bibliography, tables, TikZ figures), standalone title page, cover letter, and the compiled PDF: the empirical stress–tinnitus–threshold survey study. |
-| `paper02/` | **Paper B (SAFE-EAR)** — LaTeX manuscript, auto-generated result tables, result JSONs, and compiled PDF: the deterministic referral-safety layer, open benchmark, and the executed MedGemma evaluation. |
+| `paper/`   | **Paper A (STARS)** — LaTeX manuscript (sections, bibliography, tables, TikZ figures), standalone title page, supplement, STROBE checklist, cover letter, submission checklist, and compiled PDFs: the empirical stress–tinnitus–threshold survey study. |
+| `paper02/` | **Paper B (SAFE-EAR)** — LaTeX manuscript, online supplement, auto-generated result tables, result JSONs, TRIPOD+AI checklist, cover letter, submission checklist, contribution audit, and compiled PDFs: the deterministic referral-safety layer, open benchmark, and the executed MedGemma evaluation. |
 | `code/`    | Reproducible pipeline shared by both papers: survey-weighted KNHANES/NHANES analysis (Paper A) and the red-flag safety layer, open benchmark, extractors, MedGemma runner, and evaluation harness (Paper B), with tests. See `code/notebooks/` for the free-GPU MedGemma reproduction notebook. |
 | `ppt/`     | English and Korean presentation decks (`pptxgenjs` source scripts + built `.pptx`). |
+
+---
+
+## Building the manuscripts
+
+Requires a TeX Live installation (`pdflatex`, `bibtex`). Each folder has a
+`build.sh`; to build by hand:
+
+```bash
+cd paper   && pdflatex main.tex && pdflatex main.tex && pdflatex main.tex   # Paper A (+ supplement.tex, title_page.tex)
+cd paper02 && pdflatex main.tex && pdflatex main.tex && pdflatex main.tex   # Paper B (+ supplement.tex)
+# Masked-review build of Paper A (suppresses author/affiliation/repository):
+cd paper && pdflatex "\def\BLIND{}\input{main.tex}"
+```
+
+**Pre-submission status (last full rebuild):** all PDFs compile with no overfull
+boxes and no undefined references; Paper A 26 pp (AJA suggested limit 40 pp),
+Paper B 14 pp (JAMIA body limit ~4,000 words); every table and figure fits within
+the text width. Journal limits are taken from the AJA author instructions
+(v3.5) and third-party summaries of JAMIA's *Research and Applications* rules —
+re-check JAMIA's current instructions at submission time.
