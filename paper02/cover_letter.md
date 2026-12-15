@@ -1,6 +1,6 @@
 # Cover Letter (Draft)
 
-**August 29, 2026**
+**December 15, 2026**
 
 To the Editor-in-Chief  
 *Journal of the American Medical Informatics Association*

@@ -6,7 +6,7 @@
 
 ---
 
-**August 21, 2026**
+**December 15, 2026**
 
 To the Editor-in-Chief
 *American Journal of Audiology* (AJA)

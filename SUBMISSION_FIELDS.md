@@ -4,13 +4,12 @@ Plain-text values for the online submission forms of both manuscripts. Text is
 copied from the current LaTeX sources; if a manuscript changes, update this file.
 Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
 
-> **Check before pasting:** (1) the date line in both cover letters
-> (`paper/cover_letter.md`, `paper02/cover_letter.md`) still reads August 2026;
-> (2) JAMIA's official author guidelines could not be opened from this
-> environment (HTTP 403), so confirm limits (word count, tables/figures,
-> abstract length, title length) on the journal site; (3) the AJA masked-review
-> procedure requires the **blinded** build and the separate title page, see the
-> file list for Paper A.
+> **Check before pasting:** (1) the cover-letter date lines read December 15, 2026;
+> change them if you submit on a different day; (2) JAMIA's official author
+> guidelines could not be opened from this environment (HTTP 403), so confirm
+> limits (word count, tables/figures, abstract length, title length) on the
+> journal site; (3) the AJA masked-review procedure requires the **blinded**
+> build and the separate title page, see the file list for Paper A.
 
 ---
 
@@ -62,7 +61,7 @@ Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
 | Title page (not anonymized) | `paper/title_page.pdf` | Upload separately. |
 | Supplementary material | `paper/supplement.pdf` | Methods S1–S2, Tables S1–S3. |
 | Reporting checklist | `paper/checklists/STROBE_checklist.md` | Convert to PDF or paste into the form if required. |
-| Cover letter | `paper/cover_letter.md` | Update the date line first. |
+| Cover letter | `paper/cover_letter.md` | Dated December 15, 2026. |
 
 ---
 
@@ -114,7 +113,7 @@ Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
 | Manuscript | `paper02/main.pdf` | Check whether JAMIA requires an anonymized manuscript; this build shows the author block. |
 | Supplementary material | `paper02/supplement.pdf` | Supplementary Table S1. |
 | Reporting checklist | `paper02/checklists/TRIPOD-AI_checklist.md` | Convert to PDF or paste into the form if required. |
-| Cover letter | `paper02/cover_letter.md` | Update the date line first. |
+| Cover letter | `paper02/cover_letter.md` | Dated December 15, 2026. |
 
 ### Known open limitation to keep in the letter and portal answers
 
