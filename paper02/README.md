@@ -104,3 +104,11 @@ cd paper02 && bash build.sh      # tectonic or pdflatex; writes main.pdf
 | `SUBMISSION_CHECKLIST.md` | Final portal checks and scientific risks that still require new data |
 | `tables/`  | Auto-generated result tables (`\input` by `main.tex`) |
 | `outputs/` | Result JSONs produced by the evaluation scripts |
+
+## Masked (anonymized) build
+
+`paper02/main_blinded.pdf` is built with the `\BLIND` toggle (author block,
+corresponding-author and CRediT lines, repository URL and the companion-study name
+are withheld). Rebuild after any edit with
+`cd paper02 && pdflatex "\def\BLIND{}\input{main.tex}"` (three passes). Upload it
+only if the journal requests an anonymized manuscript; `main.pdf` is the normal build.

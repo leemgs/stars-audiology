@@ -110,7 +110,7 @@ Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
 
 | Role | File | Note |
 |---|---|---|
-| Manuscript | `paper02/main.pdf` | Check whether JAMIA requires an anonymized manuscript; this build shows the author block. |
+| Manuscript | `paper02/main.pdf` (with author details) or `paper02/main_blinded.pdf` (masked) | Use the masked file only if JAMIA asks for an anonymized manuscript; check the journal site. The masked build (14 pp) replaces the author block, corresponding-author/CRediT lines and the repository URL with "withheld" placeholders, drops the "(STARS)" companion-study name, has empty PDF Author/Title, and contains no identifying links. Rebuild with `cd paper02 && pdflatex "\def\BLIND{}\input{main.tex}"` (3 passes) after any edit. |
 | Supplementary material | `paper02/supplement.pdf` | Supplementary Table S1. |
 | Reporting checklist | `paper02/checklists/TRIPOD-AI_checklist.md` | Convert to PDF or paste into the form if required. |
 | Cover letter | `paper02/cover_letter.md` | Dated December 15, 2026. |
