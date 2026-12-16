@@ -37,6 +37,11 @@ a genuinely strong paper here; most items are about *bounding the claim* and
 
 The remainder of this file is the original review, kept verbatim for provenance.
 
+> **Update 17 Dec 2026.** A further pre-submission audit — AJA official
+guideline/charge/page-limit verification (with source URLs) and the remaining
+reviewer-perspective gaps fixed in this revision — is recorded in
+`AJA_GUIDELINE_VERIFICATION.md` §4.
+
 ---
 
 ## What is already strong (keep and foreground)

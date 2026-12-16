@@ -1,4 +1,4 @@
-\begin{figure}[htbp]
+\begin{figure}[p]
 \centering
 \begin{tikzpicture}[
   node distance=10mm and 14mm,
@@ -11,8 +11,8 @@
   arr/.style={-{Latex[length=2.5mm]}, thick}
 ]
 \node[data] (knhanes) {\textbf{Stage 1}\\KNHANES\\development};
-\node[data, right=of knhanes] (nhanes) {\textbf{Stage 2}\\NHANES\\external validation};
-\node[data, right=of nhanes] (clinic) {\textbf{Stage 3}\\Hospital-based\\clinical cohort};
+\node[data, right=of knhanes] (nhanes) {\textbf{Stage 2}\\NHANES\\supporting analysis\\(validation target)};
+\node[data, right=of nhanes] (clinic) {\textbf{Stage 3}\\Hospital-based\\clinical cohort\\\emph{(prospective)}};
 
 \node[ai, below=of knhanes] (harm) {Harmonized\\feature schema};
 \node[ai, below=of nhanes] (model) {Interpretable +\\boosted models\\(calibrated)};
@@ -35,11 +35,11 @@
 \draw[arr] (llm) -- (explain);
 \draw[arr] (redflag.west) -- ++(-1.2,0) |- (explain.east);
 \end{tikzpicture}
-\caption{STARS conceptual framework. Public survey data (blue) feed a harmonized schema and calibrated, interpretable models (green); an open medical language model performs schema-constrained extraction in the clinical extension. A deterministic red-flag safety layer (red) can override probabilistic output to force urgent referral, so a low predicted risk never suppresses time-critical SSNHL care. Outputs (orange) are associations and guideline-linked explanations, not diagnoses.}
+\caption{STARS conceptual framework. Stage 1 (KNHANES) supports the primary weighted association analysis reported here; Stage 2 (NHANES) provides the supporting directional analyses reported here under a PHQ-9 proxy, and the formal cross-national external validation, calibrated models, and Stage 3 clinical/AI components shown in green and red are prospective (design only; developed, with results, in the companion \sfe{}paper). Public survey data (blue) feed a harmonized schema and calibrated, interpretable models (green); an open medical language model performs schema-constrained extraction in the clinical extension. A deterministic red-flag safety layer (red) can override probabilistic output to force urgent referral, so a low predicted risk never suppresses time-critical SSNHL care. Outputs (orange) are associations and guideline-linked explanations, not diagnoses.}
 \label{fig:framework}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 \centering
 \begin{tikzpicture}[
   every node/.style={font=\small},
@@ -52,17 +52,17 @@
   a/.style={-{Latex[length=2mm]}, thick},
   amed/.style={-{Latex[length=2mm]}, thick, densely dashed}
 ]
-\node[expo] (stress) at (0,0) {Perceived stress /\\work-related factors};
+\node[expo] (stress) at (0,0) {Perceived stress\\(\emph{exposure})};
 \node[outv] (outc) at (7.2,0) {Tinnitus \&\\hearing outcomes};
-\node[med] (dep) at (3.6,-1.9) {Depressed mood, sleep\\(\emph{mediators})};
-\node[conf] (conf) at (3.6,2.0) {Age, sex, education,\\occupation, noise\\(\emph{confounders})};
+\node[med] (dep) at (3.6,-1.9) {Depressed mood\\(\emph{mediator})};
+\node[conf] (conf) at (3.6,2.0) {Age, sex, occupational noise\\(\emph{minimal sufficient set})};
 
-\draw[a] (stress) -- node[above,font=\scriptsize]{primary (direct)} (outc);
+\draw[a] (stress) -- node[above,font=\scriptsize]{primary contrast} (outc);
 \draw[amed] (stress) -- (dep);
 \draw[amed] (dep) -- (outc);
 \draw[a] (conf) -- (stress);
 \draw[a] (conf) -- (outc);
 \end{tikzpicture}
-\caption{Assumed causal directed acyclic graph (DAG). The minimal sufficient adjustment set (blue confounders) is used in the \emph{primary} analysis. Depressed mood and sleep (green) are treated as \emph{mediators} of the stress$\rightarrow$outcome path (dashed); conditioning on them (extended model) is a mediator-adjusted, potentially overadjusted estimate reported separately. Restricting to employed adults can open a selection/collider path, so all-adult analysis is primary and employed-restricted analysis is secondary.}
+\caption{Assumed causal directed acyclic graph (DAG). The minimal sufficient adjustment set (age, sex, and occupational noise; blue) is used in the \emph{primary} analysis; education, occupation, socioeconomic status, smoking, and cardiometabolic covariates enter only the extended (fully adjusted) sensitivity model and are omitted here for clarity. Depressed mood (green; sleep was not available in KNHANES V) is treated as a \emph{mediator} of the stress$\rightarrow$outcome path (dashed); conditioning on it (extended model) is a mediator-adjusted, potentially overadjusted estimate reported separately. Restricting to employed adults can open a selection/collider path, so all-adult analysis is primary and employed-restricted analysis is secondary.}
 \label{fig:dag}
 \end{figure}
