@@ -11,7 +11,12 @@ results** on an open benchmark, and targets the *Journal of the American Medical
 Informatics Association* (JAMIA) — a SCIE-indexed venue that is free to publish in
 via its standard (non-open-access) route — rather than an audiology journal.
 The manuscript follows JAMIA's *Research and Applications* format (structured
-abstract, ICMJE/Vancouver numbered references).
+abstract, ICMJE/Vancouver numbered references). Its limits were verified against
+the live Instructions to Authors on 2026-12-17: 4,000 words of main text, a
+250-word structured abstract, at most 4 tables and 6 figures, unlimited
+references, double-spaced, and no charge on the standard subscription route
+(open access is optional). See `SUBMISSION_CHECKLIST.md` for the item-by-item
+compliance table and the four title-page fields the author must still fill.
 
 ## What is real here (and what is prospective)
 
@@ -48,7 +53,14 @@ python src/run_extraction_eval.py \
     --latex ../paper02/tables/table_extraction.tex
 python src/test_safety.py            # deterministic-layer unit tests
 python src/test_llm_medgemma.py      # full LLM path, validated without weights
+python src/make_paper_tables.py      # composes the multi-run tables (Table 2,
+                                     # Supplementary Tables S2 and S4)
 ```
+
+`make_paper_tables.py` runs last: it reads the archived result JSONs and composes
+the tables that need more than one run (the three-system by-category table and
+the per-feature and probe tables). It never calls a model, so every cell in those
+tables traces to a stored run.
 
 Reproduce the **MedGemma** row (needs a GPU + accepted MedGemma license + `HF_TOKEN`):
 
@@ -89,16 +101,21 @@ Benchmark and code: `code/src/redflag_benchmark.py`, `safety.py`,
 `llm_extract.py`, `llm_medgemma.py`, `run_redflag_eval.py`,
 `run_extraction_eval.py`, `run_llm_eval.py`.
 
-## Build the PDF
+## Build the PDFs
 
 ```bash
-cd paper02 && bash build.sh      # tectonic or pdflatex; writes main.pdf
+cd paper02 && bash build.sh
 ```
+
+`build.sh` writes `main.pdf` (16 pp), `main_blinded.pdf` (masked) and
+`supplement.pdf` (4 pp), then reports overfull boxes and unresolved references
+for each; it exits non-zero if any are found. With only tectonic available it
+builds `main.pdf` alone.
 
 | File | What |
 |------|------|
 | `main.tex` | Self-contained manuscript (inline bibliography) |
-| `supplement.tex` | Online-only supplement (Supplementary Table S1: operational rule specification) |
+| `supplement.tex` | Online-only supplement: S1 operational rules, S2 per-feature metrics for all three systems, S3 extraction prompt and schema, S4 post hoc historical-context probe |
 | `cover_letter.md` | Cover letter for JAMIA |
 | `CONTRIBUTION_AUDIT.md` | Evidence/claim boundary and prioritized next validation study |
 | `SUBMISSION_CHECKLIST.md` | Final portal checks and scientific risks that still require new data |
@@ -107,8 +124,11 @@ cd paper02 && bash build.sh      # tectonic or pdflatex; writes main.pdf
 
 ## Masked (anonymized) build
 
-`paper02/main_blinded.pdf` is built with the `\BLIND` toggle (author block,
-corresponding-author and CRediT lines, repository URL and the companion-study name
-are withheld). Rebuild after any edit with
-`cd paper02 && pdflatex "\def\BLIND{}\input{main.tex}"` (three passes). Upload it
-only if the journal requests an anonymized manuscript; `main.pdf` is the normal build.
+`paper02/main_blinded.pdf` is built with the `\BLIND` toggle (title-page block,
+author block, corresponding-author and CRediT lines, repository URL and the
+companion-study name are withheld). `build.sh` rebuilds it with
+`pdflatex -jobname=main_blinded "\def\BLIND{}\input{main.tex}"`. JAMIA's
+instructions state no masked-submission requirement, so upload it only if the
+journal or an editor asks; `main.pdf` is the submission build. The masked PDF has
+been scanned for the author name, affiliation, e-mail, ORCID, repository URL and
+companion-study name and contains none of them.

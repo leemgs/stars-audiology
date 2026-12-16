@@ -4,12 +4,15 @@ Plain-text values for the online submission forms of both manuscripts. Text is
 copied from the current LaTeX sources; if a manuscript changes, update this file.
 Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
 
-> **Check before pasting:** (1) the cover-letter date lines read December 15, 2026;
-> change them if you submit on a different day; (2) JAMIA's official author
-> guidelines could not be opened from this environment (HTTP 403), so confirm
-> limits (word count, tables/figures, abstract length, title length) on the
-> journal site; (3) the AJA masked-review procedure requires the **blinded**
-> build and the separate title page, see the file list for Paper A.
+> **Check before pasting:** (1) the cover-letter dates read December 15, 2026
+> (Paper A) and December 17, 2026 (Paper B); change them if you submit on a
+> different day; (2) JAMIA's author guidelines **were** verified on 2026-12-17
+> (https://academic.oup.com/jamia/pages/General_Instructions): Research and
+> Applications allows 4,000 main-text words, a 250-word structured abstract, 4
+> tables, 6 figures, unlimited references, double spacing, and no charge on the
+> standard subscription route. See `paper02/SUBMISSION_CHECKLIST.md`; (3) the AJA
+> masked-review procedure requires the **blinded** build and the separate title
+> page, see the file list for Paper A.
 
 ---
 
@@ -77,10 +80,11 @@ Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
 | Affiliation | Sungkyunkwan University, Republic of Korea |
 | Corresponding e-mail | leemgs@g.skku.edu |
 | ORCID | 0000-0003-1845-7132 |
-| Keywords | clinical NLP; large language models; patient safety; referral triage; reproducibility |
-| Abstract length | 167 words, structured (Objective, Materials and Methods, Results, Discussion, Conclusion); the third-party summaries I found state a 250-word limit |
-| Body length | about 3,200 words; 14 pages |
-| Tables / figures | 4 tables + 1 figure in the manuscript; Supplementary Table S1 (rule specification) is online-only |
+| Keywords (MeSH) | Natural Language Processing; Large Language Models; Patient Safety; Referral and Consultation; Otolaryngology |
+| Abstract length | 174 words, structured (Objective, Materials and Methods, Results, Discussion, Conclusion); JAMIA limit 250 |
+| Body length | 3,493 words of main text (Background through Conclusion, excluding abstract, references, tables, figures, declarations); 16 pages |
+| Tables / figures | 4 tables + 1 figure in the manuscript (JAMIA caps: 4 and 6); Supplementary Tables S1-S4 are online-only |
+| Title page | present, with four bracketed fields still to complete: degree, department, postal address, telephone |
 | Reporting guideline | TRIPOD+AI (checklist `paper02/checklists/TRIPOD-AI_checklist.md`) |
 | Open repository | https://github.com/leemgs/stars-audiology |
 
@@ -102,8 +106,8 @@ Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
 - **Funding:** None.
 - **Conflicts of interest:** None declared.
 - **Ethics:** This computational study used no human-subjects data; all cases are author-curated or synthetic. Prospective evaluation on clinical notes will proceed only with the required institutional review and data governance.
-- **Data and code availability:** The benchmark, deterministic rules, extractors, evaluation harness, tests, generated tables and executable notebook are available at https://github.com/leemgs/stars-audiology. Model-license acceptance and compatible compute are required to rerun MedGemma. No patient data are used or redistributed.
-- **Supplementary material:** An online-only supplement (Supplementary Table S1) gives the full operational rule specification and clinical rationale.
+- **Data Availability Statement:** The benchmark, deterministic rules, extractors, evaluation harness, tests, generated tables and executable notebook are available at https://github.com/leemgs/stars-audiology; the archived result files in `paper02/outputs/` record the run behind every reported number. Model-license acceptance and compatible compute are required to rerun MedGemma. No patient data are used or redistributed.
+- **Supplementary material:** An online-only supplement gives the full operational rule specification (Table S1), per-feature metrics for all three systems (Table S2), the exact extraction prompt and target schema (Table S3), and the post hoc historical-context probe (Table S4). The completed TRIPOD+AI checklist is uploaded alongside it.
 - **AI-use disclosure:** Generative AI tools assisted with drafting and code scaffolding. The author reviewed and is responsible for all content. No generated text was treated as clinical evidence or independent annotation.
 
 ### Files to upload
@@ -111,9 +115,9 @@ Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
 | Role | File | Note |
 |---|---|---|
 | Manuscript | `paper02/main.pdf` (with author details) or `paper02/main_blinded.pdf` (masked) | Use the masked file only if JAMIA asks for an anonymized manuscript; check the journal site. The masked build (14 pp) replaces the author block, corresponding-author/CRediT lines and the repository URL with "withheld" placeholders, drops the "(STARS)" companion-study name, has empty PDF Author/Title, and contains no identifying links. Rebuild with `cd paper02 && pdflatex "\def\BLIND{}\input{main.tex}"` (3 passes) after any edit. |
-| Supplementary material | `paper02/supplement.pdf` | Supplementary Table S1. |
+| Supplementary material | `paper02/supplement.pdf` | Supplementary Tables S1-S4 (4 pp). |
 | Reporting checklist | `paper02/checklists/TRIPOD-AI_checklist.md` | Convert to PDF or paste into the form if required. |
-| Cover letter | `paper02/cover_letter.md` | Dated December 15, 2026. |
+| Cover letter | `paper02/cover_letter.md` | Dated December 17, 2026; discloses the companion manuscript and the standard-licence intent. |
 
 ### Known open limitation to keep in the letter and portal answers
 
