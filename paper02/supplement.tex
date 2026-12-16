@@ -10,6 +10,9 @@
 \usepackage{microtype}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\floatplacement{table}{H}% keep supplementary tables exactly where cited
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{url}
@@ -31,12 +34,83 @@
 \maketitle
 \thispagestyle{empty}
 
-\noindent This online-only supplement provides the full operational
-specification of the deterministic red-flag layer evaluated in the main
-manuscript. The seven encoded triggers are enumerated in the main text
-(Materials and Methods, ``Guideline-informed operational rules''); Supplementary
-Table~S1 gives the complete specification and clinical rationale for each.
+\noindent This online-only supplement documents the operational definitions and
+the artefacts behind the main manuscript. It contains four supplementary
+tables. Table~S1 gives the full specification and clinical rationale of the
+seven deterministic triggers (the main text lists them in Materials and
+Methods, ``Guideline-informed operational rules''). Table~S2 reports per-feature
+precision, recall and F1 for all three extractors, including the ones the main
+text summarises only in aggregate. Table~S3 reproduces the exact extraction
+prompt and target schema used for the open medical LLM. Table~S4 documents a
+post hoc probe of historical-context handling: four author-constructed notes
+that are \emph{not} benchmark cases and enter no reported metric, included so
+that the failure mode described in the main text can be checked directly. No
+patient data appear anywhere in this supplement.
 
 \input{tables/table_rule_traceability}
+
+\clearpage
+\section*{Per-feature extraction metrics}
+Table~S2 gives precision, recall and F1 for each of the eight red-flag features
+and for all three extractors on the 37 free-text notes, including the two rule
+references whose aggregate numbers appear in the main text.
+
+\input{tables/table_per_feature_all}
+
+\clearpage
+\section*{Extraction prompt and target schema}
+
+Table~S3 is the single zero-shot prompt sent to
+\texttt{google/medgemma-4b-it}. It is reproduced verbatim from
+\texttt{code/src/llm\_extract.py} (\texttt{extract\_with\_prompt\_template});
+the two angle-bracketed placeholders are the JSON serialization of the schema
+below and the note text. No examples, cue lists, gold labels, or model-specific
+instructions are added, and no post-processing follows generation beyond
+tolerant JSON parsing with a conservative all-\emph{unknown} fallback that can
+only under-flag. Decoding is greedy (\texttt{do\_sample=False}) with at most 256
+newly generated tokens, one user turn, and no image input even for multimodal
+checkpoints.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{The extraction prompt (verbatim) and the twelve-field target schema.} Line breaks are part of the template; the schema placeholder expands to a single-line JSON object with the keys and permitted values listed below.}
+\label{tab:prompt}
+\small
+\begin{tabular}{@{}p{0.9\textwidth}@{}}
+\toprule
+\multicolumn{1}{@{}l}{\textbf{Prompt template (verbatim)}} \\
+\midrule
+\ttfamily\small You are extracting structured fields for an audiology research study.\\
+\ttfamily\small Do not diagnose. Do not recommend treatment. Return only valid JSON.\\
+\ttfamily\small Schema: \{SCHEMA\_JSON\}\\
+\ttfamily\small Clinical note:\\
+\ttfamily\small \{NOTE\_TEXT\} \\
+\midrule
+\multicolumn{1}{@{}l}{\textbf{Target schema (field: permitted values)}} \\
+\midrule
+\texttt{symptom\_onset\_date}: YYYY-MM-DD or unknown \\
+\texttt{laterality}: left / right / bilateral / unknown \\
+\texttt{course}: sudden / rapidly\_progressive / gradual / fluctuating / unknown \\
+\texttt{tinnitus\_present}: yes / no / unknown \\
+\texttt{hearing\_loss\_reported}: yes / no / unknown \\
+\texttt{audiometric\_asymmetry}: yes / no / unknown \\
+\texttt{ear\_fullness}: yes / no / unknown \\
+\texttt{vertigo}: yes / no / unknown \\
+\texttt{neurologic\_red\_flag}: yes / no / unknown \\
+\texttt{first\_audiogram\_date}: YYYY-MM-DD or unknown \\
+\texttt{treatment\_date}: YYYY-MM-DD or unknown \\
+\texttt{noise\_exposure}: occupational / recreational / none / unknown \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section*{Post hoc probe of historical-context handling}
+Table~S4 lists the four probe notes, the expected disposition of each, and what
+the two rule references actually returned, together with the rules that fired.
+The probe is reported so that the failure mode described in the main text can be
+checked line by line; it changes no benchmark number.
+
+\input{tables/table_probe_historical}
 
 \end{document}
