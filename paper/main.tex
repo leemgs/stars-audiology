@@ -45,6 +45,9 @@
 % and no identity-revealing self-citations; the toggle suppresses repository URLs.
 \newif\ifblind
 \ifdefined\BLIND\blindtrue\else\blindfalse\fi
+% Name of the companion study: shown normally, omitted in the masked build so the
+% text reads "the companion paper" (the trailing space is part of the macro).
+\ifblind\def\sfe{}\else\def\sfe{SAFE-EAR }\fi
 % ---------------------------------------------------------------------------
 
 \title{Perceived Stress, Tinnitus, and Audiometric Hearing Loss in Korean Adults Aged 40--69: A Survey-Weighted Cross-Sectional Analysis of KNHANES}

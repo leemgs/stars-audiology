@@ -57,7 +57,7 @@ Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
 
 | Role | File | Note |
 |---|---|---|
-| Masked manuscript | `paper/main_blinded.pdf` | Blinded build of the current `main.tex` (28 pp): author block, CRediT/corresponding-author lines and repository URL are replaced by "withheld" placeholders; PDF metadata Author/Title are empty; no identifying links. Rebuild with `cd paper && pdflatex "\def\BLIND{}\input{main.tex}"` (3 passes) after any edit. `paper/main.pdf` is the **non-blinded** build; do not upload it to a masked review. |
+| Masked manuscript | `paper/main_blinded.pdf` | Blinded build of the current `main.tex` (27 pp): author block, CRediT/corresponding-author lines and repository URL are replaced by "withheld" placeholders; PDF metadata Author/Title are empty; no identifying links; the companion study is called "the companion paper" (the name SAFE-EAR appears only in the non-blinded build). Rebuild with `cd paper && pdflatex "\def\BLIND{}\input{main.tex}"` (3 passes) after any edit. `paper/main.pdf` is the **non-blinded** build; do not upload it to a masked review. |
 | Title page (not anonymized) | `paper/title_page.pdf` | Upload separately. |
 | Supplementary material | `paper/supplement.pdf` | Methods S1–S2, Tables S1–S3. |
 | Reporting checklist | `paper/checklists/STROBE_checklist.md` | Convert to PDF or paste into the form if required. |
