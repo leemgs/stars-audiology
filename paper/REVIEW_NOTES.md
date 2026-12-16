@@ -15,6 +15,14 @@ Status legend: ✅ verified OK · ⚠️ needs attention · ❌ defect · 🔧 f
 > Paper A is now a purely observational (STROBE) study, and the AI content,
 > benchmark, and TRIPOD+AI checklist live under `../paper02/`.
 
+> **Current-state notice (2026-12-17).** After the two-paper split, Paper A cites
+> **13** references and `sections/references_manual.tex` lists 13 `\bibitem`
+> entries; an automated check confirms exact key equality (13 ↔ 13) and
+> `references.bib` now mirrors the same 13 entries (the five superseded entries
+> for `paper02` were removed). The "17" counts in §1.2 below are historical.
+> For the AJA guideline/fee/page/peer-review audit and the reviewer-perspective
+> fixes made on 17 Dec 2026, see `AJA_GUIDELINE_VERIFICATION.md` §4.
+
 ---
 
 ## §1. Bibliography
