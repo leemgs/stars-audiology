@@ -52,9 +52,9 @@ imprecise, and it strengthened after excluding middle-ear pathology.
 
 ### Submission-ready artifacts
 
-- `paper/main.tex` contains the focused AJA Research Article (28 pages, ~4,700-word
+- `paper/main.tex` contains the focused AJA Research Article (30 pages, ~4,850-word
   body, 3 main tables, 2 figures) with a structured **Purpose / Method / Results /
-  Conclusions** abstract of ~200 words and six keywords.
+  Conclusions** abstract of 234 words and six keywords.
 - `paper/title_page.tex` is the non-anonymized title page; the `\ifblind` toggle
   in `paper/main.tex` suppresses author, affiliation, contribution, and repository
   identifiers for masked review. Its title matches the manuscript title.
@@ -106,11 +106,12 @@ recall depends on the _extraction_ step rather than the rule layer**.
 
 ### Submission-ready artifacts
 
-- `paper02/main.tex` — JAMIA *Research and Applications* format: 14 pages,
-  ~3,200-word body (limit ~4,000), **4 tables + 1 figure** (limits 4 / 6),
-  structured abstract (<250 words), Vancouver-numbered references.
-- `paper02/supplement.tex` — online-only supplement (Supplementary Table S1: the
-  full operational rule specification), kept out of the 4-table main count.
+- `paper02/main.tex` — JAMIA *Research and Applications* format: 16 pages,
+  3,493-word body (limit 4,000), **4 tables + 1 figure** (limits 4 / 6),
+  structured abstract (174 words), Vancouver-numbered references.
+- `paper02/supplement.tex` — online-only supplement (Supplementary Tables S1–S4: the
+  operational rule specification, per-feature metrics, extraction prompt and a post hoc
+  historical-context probe), kept out of the 4-table main count.
 - `paper02/cover_letter.md`, `paper02/SUBMISSION_CHECKLIST.md`,
   `paper02/checklists/TRIPOD-AI_checklist.md`, and `paper02/CONTRIBUTION_AUDIT.md`
   (claim boundary: what is and is not supported).
@@ -179,8 +180,8 @@ cd paper && pdflatex "\def\BLIND{}\input{main.tex}"
 ```
 
 **Pre-submission status (last full rebuild):** all PDFs compile with no overfull
-boxes and no undefined references; Paper A 28 pp (AJA suggested limit 40 pp),
-Paper B 14 pp (JAMIA body limit ~4,000 words); every table and figure fits within
+boxes and no undefined references; Paper A 30 pp (AJA suggested limit 40 pp),
+Paper B 16 pp (JAMIA body limit 4,000 words); every table and figure fits within
 the text width. Journal limits are taken from the AJA author instructions
-(v3.5) and third-party summaries of JAMIA's *Research and Applications* rules —
-re-check JAMIA's current instructions at submission time.
+(v3.5) and the JAMIA General Instructions (checked 2026-12-17); re-check both at
+submission time.

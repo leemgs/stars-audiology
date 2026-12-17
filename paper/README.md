@@ -85,10 +85,18 @@ cd paper
 docker run --rm -v "$PWD":/work -w /work texlive/texlive:latest ./build.sh
 ```
 
-### Masked-review build (ASHA double-anonymized submission)
+### Masked-review build (optional ASHA double-anonymized review)
 
-AJA uses masked peer review, so you submit **two** things: a non-anonymized
-**title page** and an **anonymized manuscript**.
+**ASHA journals use single-anonymized review by default** (the reviewer knows
+the author's name; the author does not know the reviewer's identity). Authors
+may **request double-anonymized review at the time of submission** and must
+contact the journal (`aja@asha.org`) before starting the online submission;
+the author is responsible for removing identifying information from the
+manuscript and its metadata. See ASHA's Anonymized Review Policies page and
+`AJA_GUIDELINE_VERIFICATION.md` §3.
+
+If double-anonymized review is requested, submit **two** things: a
+non-anonymized **title page** and an **anonymized manuscript**.
 
 - **Title page** — compile the standalone `title_page.tex` (authors,
   affiliations, corresponding author, CRediT, ORCID slots, funding, conflicts,
@@ -100,11 +108,12 @@ AJA uses masked peer review, so you submit **two** things: a non-anonymized
   suppresses the author block, the corresponding-author/CRediT identities, and
   the repository URLs:
   ```bash
-  pdflatex -interaction=nonstopmode "\def\BLIND{}\input{main.tex}"
-  bibtex   main
-  pdflatex -interaction=nonstopmode "\def\BLIND{}\input{main.tex}"
-  pdflatex -interaction=nonstopmode "\def\BLIND{}\input{main.tex}"
+  pdflatex -interaction=nonstopmode -jobname=main_blinded "\def\BLIND{}\input{main.tex}"
+  pdflatex -interaction=nonstopmode -jobname=main_blinded "\def\BLIND{}\input{main.tex}"
+  pdflatex -interaction=nonstopmode -jobname=main_blinded "\def\BLIND{}\input{main.tex}"
   ```
+  (`-jobname=main_blinded` writes `main_blinded.pdf` without overwriting
+  `main.pdf`; the manual `thebibliography` needs no bibtex pass.)
   The normal `./build.sh` (no `\def\BLIND{}`) still produces the full,
   non-anonymized PDF — the toggle defaults to off.
 
@@ -113,11 +122,18 @@ AJA uses masked peer review, so you submit **two** things: a non-anonymized
   block, contribution identities, corresponding-author details, and repository
   URL. Re-run the masking audit after any substantive revision.
 
+### Build all Paper A PDFs
+
+```bash
+./build_all.sh   # main.pdf, main_blinded.pdf, supplement.pdf, title_page.pdf
+```
+
 ### Reporting checklists
 
-Filled STROBE and TRIPOD+AI checklists live in `checklists/` and map each item
-to the manuscript section that addresses it. Upload them as supplemental files
-(the Declarations section refers to them).
+The filled STROBE checklist lives in `checklists/STROBE_checklist.md` and maps
+each item to the manuscript section that addresses it. Upload it as
+Supplementary Material (the Declarations section refers to it). The TRIPOD+AI
+checklist belongs to the companion SAFE-EAR paper under `../paper02/`.
 
 ## A note on the bibliography
 
@@ -128,7 +144,7 @@ are hard-coded there, the `bibtex main` step in `build.sh` is effectively a
 no-op — it neither helps nor breaks the build (`build.sh` guards it with
 `|| true`), so you may see a harmless "I found no \bibdata command" message.
 
-`references.bib` holds the same 17 entries in BibTeX form and is kept as the
+`references.bib` holds the same 13 entries in BibTeX form and is kept as the
 machine-readable source of truth, but it is **not** wired into `main.tex`. If
 you prefer BibTeX-driven references (recommended before final submission, since
 AJA uses APA 7th-edition style), switch `main.tex` to use it:
@@ -150,11 +166,13 @@ paper/
 ├── main.tex                 # root document (edit \input order here; \ifblind toggle)
 ├── title_page.tex           # standalone non-anonymized title page (masked submission)
 ├── build.sh                 # 4-pass build + copy to versioned PDF
+├── build_all.sh             # build main + blinded + supplement + title page
 ├── references.bib           # BibTeX source (not currently wired in; see above)
 ├── sections/                # abstract, introduction, methods, results, ...
 │   └── references_manual.tex# the reference list actually rendered
 ├── tables/                  # table_*.tex (all \input from main.tex)
-├── checklists/              # filled STROBE + TRIPOD+AI reporting checklists
+├── checklists/              # filled STROBE reporting checklist
+├── AJA_GUIDELINE_VERIFICATION.md # official AJA rules, fees, reviewer-gap audit
 ├── SUBMISSION_CHECKLIST.md  # AJA submission readiness checklist
 └── REVIEW_NOTES.md          # bibliography + manuscript/code consistency audit
 ```

@@ -2,14 +2,17 @@
 
 Plain-text values for the online submission forms of both manuscripts. Text is
 copied from the current LaTeX sources; if a manuscript changes, update this file.
-Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
+Last synced with `main.tex` of each paper (Paper A 30 pp, Paper B 16 pp; rebuilt 2026-12-17 after merging the AJA/JAMIA guideline polish from `main`).
 
-> **Check before pasting:** (1) the cover-letter date lines read December 15, 2026;
-> change them if you submit on a different day; (2) JAMIA's official author
-> guidelines could not be opened from this environment (HTTP 403), so confirm
-> limits (word count, tables/figures, abstract length, title length) on the
-> journal site; (3) the AJA masked-review procedure requires the **blinded**
-> build and the separate title page, see the file list for Paper A.
+> **Check before pasting:** (1) the cover-letter dates read December 15, 2026
+> (Paper A) and December 17, 2026 (Paper B); change them if you submit on a
+> different day; (2) JAMIA's author guidelines **were** verified on 2026-12-17
+> (https://academic.oup.com/jamia/pages/General_Instructions): Research and
+> Applications allows 4,000 main-text words, a 250-word structured abstract, 4
+> tables, 6 figures, unlimited references, double spacing, and no charge on the
+> standard subscription route. See `paper02/SUBMISSION_CHECKLIST.md`; (3) the AJA
+> masked-review procedure requires the **blinded** build and the separate title
+> page, see the file list for Paper A.
 
 ---
 
@@ -25,14 +28,14 @@ Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
 | Corresponding e-mail | leemgs@g.skku.edu |
 | ORCID | 0000-0003-1845-7132 |
 | Keywords | tinnitus; hearing loss; audiometry; perceived stress; KNHANES; survey-weighted analysis |
-| Abstract length | 239 words, structured (Purpose, Method, Results, Conclusions); AJA range 150–250 |
-| Body length | about 4,700 words; 28 pages including references, tables and figures (AJA suggests 40) |
+| Abstract length | 234 words by the manuscript's count (about 240 if you also count the section headings and numbers differently), structured (Purpose, Method, Results, Conclusions); AJA range 150–250 |
+| Body length | about 4,850 words; 30 pages including references, tables and figures (AJA suggests 40) |
 | Tables / figures | 3 main tables + 3 supplementary tables; 2 figures |
 | Reporting guideline | STROBE (checklist `paper/checklists/STROBE_checklist.md`) |
 | Registration | Not registered |
 | Open repository | https://github.com/leemgs/stars-audiology |
 
-### Abstract (plain text, 239 words)
+### Abstract (plain text, 234 words by the manuscript's count)
 
 **Purpose:** STARS tests, in nationally representative survey data, whether perceived stress is associated more strongly with the tinnitus symptom than with the audiometric threshold. The primary contrast and adjustment set were planned (no external registration). The exposure is perceived stress (a single general item), not occupational stress, and every estimate is an association, not a cause.
 
@@ -57,7 +60,7 @@ Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
 
 | Role | File | Note |
 |---|---|---|
-| Masked manuscript | `paper/main_blinded.pdf` | Blinded build of the current `main.tex` (27 pp): author block, CRediT/corresponding-author lines and repository URL are replaced by "withheld" placeholders; PDF metadata Author/Title are empty; no identifying links; the companion study is called "the companion paper" (the name SAFE-EAR appears only in the non-blinded build). Rebuild with `cd paper && pdflatex "\def\BLIND{}\input{main.tex}"` (3 passes) after any edit. `paper/main.pdf` is the **non-blinded** build; do not upload it to a masked review. |
+| Masked manuscript | `paper/main_blinded.pdf` | Blinded build of the current `main.tex` (30 pp): author block, CRediT/corresponding-author lines and repository URL are replaced by "withheld" placeholders; PDF metadata Author/Title are empty; no identifying links; the companion study is called "the companion paper" (the name SAFE-EAR appears only in the non-blinded build). Rebuild with `cd paper && pdflatex "\def\BLIND{}\input{main.tex}"` (3 passes) after any edit. `paper/main.pdf` is the **non-blinded** build; do not upload it to a masked review. |
 | Title page (not anonymized) | `paper/title_page.pdf` | Upload separately. |
 | Supplementary material | `paper/supplement.pdf` | Methods S1–S2, Tables S1–S3. |
 | Reporting checklist | `paper/checklists/STROBE_checklist.md` | Convert to PDF or paste into the form if required. |
@@ -77,14 +80,15 @@ Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
 | Affiliation | Sungkyunkwan University, Republic of Korea |
 | Corresponding e-mail | leemgs@g.skku.edu |
 | ORCID | 0000-0003-1845-7132 |
-| Keywords | clinical NLP; large language models; patient safety; referral triage; reproducibility |
-| Abstract length | 167 words, structured (Objective, Materials and Methods, Results, Discussion, Conclusion); the third-party summaries I found state a 250-word limit |
-| Body length | about 3,200 words; 14 pages |
-| Tables / figures | 4 tables + 1 figure in the manuscript; Supplementary Table S1 (rule specification) is online-only |
+| Keywords (MeSH) | Natural Language Processing; Large Language Models; Patient Safety; Referral and Consultation; Otolaryngology |
+| Abstract length | 174 words, structured (Objective, Materials and Methods, Results, Discussion, Conclusion); JAMIA limit 250 |
+| Body length | 3,493 words of main text (Background through Conclusion, excluding abstract, references, tables, figures, declarations); 16 pages |
+| Tables / figures | 4 tables + 1 figure in the manuscript (JAMIA caps: 4 and 6); Supplementary Tables S1-S4 are online-only |
+| Title page | present, with four bracketed fields still to complete: degree, department, postal address, telephone |
 | Reporting guideline | TRIPOD+AI (checklist `paper02/checklists/TRIPOD-AI_checklist.md`) |
 | Open repository | https://github.com/leemgs/stars-audiology |
 
-### Abstract (plain text, 167 words)
+### Abstract (plain text, 174 words by the manuscript's count)
 
 **Objective:** To test a contract-based architecture that separates a non-overridable referral rule from the fallible text extraction that feeds it.
 
@@ -102,18 +106,18 @@ Last synced with `main.tex` of each paper (Paper A 28 pp, Paper B 14 pp).
 - **Funding:** None.
 - **Conflicts of interest:** None declared.
 - **Ethics:** This computational study used no human-subjects data; all cases are author-curated or synthetic. Prospective evaluation on clinical notes will proceed only with the required institutional review and data governance.
-- **Data and code availability:** The benchmark, deterministic rules, extractors, evaluation harness, tests, generated tables and executable notebook are available at https://github.com/leemgs/stars-audiology. Model-license acceptance and compatible compute are required to rerun MedGemma. No patient data are used or redistributed.
-- **Supplementary material:** An online-only supplement (Supplementary Table S1) gives the full operational rule specification and clinical rationale.
+- **Data Availability Statement:** The benchmark, deterministic rules, extractors, evaluation harness, tests, generated tables and executable notebook are available at https://github.com/leemgs/stars-audiology; the archived result files in `paper02/outputs/` record the run behind every reported number. Model-license acceptance and compatible compute are required to rerun MedGemma. No patient data are used or redistributed.
+- **Supplementary material:** An online-only supplement gives the full operational rule specification (Table S1), per-feature metrics for all three systems (Table S2), the exact extraction prompt and target schema (Table S3), and the post hoc historical-context probe (Table S4). The completed TRIPOD+AI checklist is uploaded alongside it.
 - **AI-use disclosure:** Generative AI tools assisted with drafting and code scaffolding. The author reviewed and is responsible for all content. No generated text was treated as clinical evidence or independent annotation.
 
 ### Files to upload
 
 | Role | File | Note |
 |---|---|---|
-| Manuscript | `paper02/main.pdf` (with author details) or `paper02/main_blinded.pdf` (masked) | Use the masked file only if JAMIA asks for an anonymized manuscript; check the journal site. The masked build (14 pp) replaces the author block, corresponding-author/CRediT lines and the repository URL with "withheld" placeholders, drops the "(STARS)" companion-study name, has empty PDF Author/Title, and contains no identifying links. Rebuild with `cd paper02 && pdflatex "\def\BLIND{}\input{main.tex}"` (3 passes) after any edit. |
-| Supplementary material | `paper02/supplement.pdf` | Supplementary Table S1. |
+| Manuscript | `paper02/main.pdf` (with author details) or `paper02/main_blinded.pdf` (masked) | Use the masked file only if JAMIA asks for an anonymized manuscript; check the journal site. The masked build (16 pp) replaces the author block, corresponding-author/CRediT lines and the repository URL with "withheld" placeholders, drops the "(STARS)" companion-study name, has empty PDF Author/Title, and contains no identifying links. Rebuild with `cd paper02 && pdflatex "\def\BLIND{}\input{main.tex}"` (3 passes) after any edit. |
+| Supplementary material | `paper02/supplement.pdf` | Supplementary Tables S1-S4 (4 pp). |
 | Reporting checklist | `paper02/checklists/TRIPOD-AI_checklist.md` | Convert to PDF or paste into the form if required. |
-| Cover letter | `paper02/cover_letter.md` | Dated December 15, 2026. |
+| Cover letter | `paper02/cover_letter.md` | Dated December 17, 2026; discloses the companion manuscript and the standard-licence intent. |
 
 ### Known open limitation to keep in the letter and portal answers
 

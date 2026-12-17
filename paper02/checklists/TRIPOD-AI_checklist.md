@@ -16,6 +16,12 @@ rule-based extractors and an executed MedGemma-4B comparison.
 > extraction benchmark, whose evaluation plan is explicit and whose metrics
 > are computed on an open, no-patient-data benchmark.
 
+> **Supplementary material.** The online-only supplement carries the operational
+> rule specification (Table S1), per-feature metrics for all three systems
+> (Table S2), the verbatim extraction prompt and schema (Table S3), and the post
+> hoc historical-context probe (Table S4). This checklist is uploaded alongside it
+> as an online-only file.
+
 > **Governance.** The extractor is a *research* tool with a declared intended
 > use — never a screening, diagnostic, or triage device. A deterministic
 > red-flag layer overrides any probabilistic output and cannot be suppressed by a
@@ -34,21 +40,21 @@ rule-based extractors and an executed MedGemma-4B comparison.
 | 6 | Outcome to be predicted, definition | ◑ | Author-assigned benchmark urgency operationalized from guideline-informed concepts; labels and rule design share authorship and lack clinical adjudication; `../main.tex` §"Guideline-informed operational rules", §"Threats to validity" |
 | 7 | Predictors (extracted features), definition, timing | ✅ | Typed fields + boolean red-flag features from schema-constrained extraction; `../main.tex` §"Three-system extractor comparison"; `../tables/table_extraction.tex` |
 | 8 | Sample size rationale | ◑ | Curated 71-case benchmark; Wilson 95% CIs reported; harness supports arbitrary N; `../main.tex` §"Limitations" |
-| 9 | Missing data handling | ✅ | Complete synthetic cases; extractor handles absent/implicit cues (colloquial/ambiguous categories); `../main.tex` §"Reproducible extraction baseline" |
+| 9 | Missing data handling | ✅ | Complete synthetic cases; extractor handles absent/implicit cues (colloquial/ambiguous categories); `../main.tex` §"Extraction baseline" |
 | 10 | Preprocessing; leakage prevention | ✅ | Deterministic rule-based extraction; gold urgency assigned **independently** of the rule code; `../main.tex` §"Two-level evaluation" |
 | 11 | Model type / architecture and rationale | ✅ | Deterministic rule layer over a schema-constrained extractor (extraction → non-overridable safety floor); `../main.tex` §"System architecture" |
-| 12 | Model-building / rule selection | ✅ **[Prespecified]** | Seven red-flag rules derived from the SSNHL and tinnitus clinical practice guidelines; `../main.tex` §"Guideline-derived red-flag rules" |
+| 12 | Model-building / rule selection | ✅ **[Prespecified]** | Seven red-flag rules derived from the SSNHL and tinnitus clinical practice guidelines; `../main.tex` §"Guideline-informed operational rules" |
 | 13 | Measures of performance | ✅ **[Prespecified]** | Red-flag recall (Wilson 95% CI), specificity, over-referral, per-field precision/recall/F1, urgency-changing error rate, run-to-run consistency; `../main.tex` §"Two-level evaluation" |
-| 14 | Model updating / recalibration | n/a | Deterministic layer has no fitted parameters; the extractor improvement (v1→v2) is documented instead; `../main.tex` §"Reproducible extraction baseline" |
+| 14 | Model updating / recalibration | n/a | Deterministic layer has no fitted parameters; the extractor improvement (v1→v2) is documented instead; `../main.tex` §"Extraction baseline" |
 | 15 | Evaluation of fairness / subgroups | ✅ | Per-note-category performance (typical, negation, colloquial, ambiguous); `../tables/table_redflag_bycat.tex` |
 | 16 | Software, code, packages, versions | ✅ | `../../code/src/redflag_benchmark.py`, `safety.py`, `run_redflag_eval.py`, `run_extraction_eval.py`; `../../code/requirements.txt` (pinned) |
-| 17 | Participant flow | ✅ | 34 structured (19 urgent / 15 benign) + 37 free-text (18 urgent / 19 benign); `../main.tex` §"Open benchmark" |
-| 18 | Model specification (final rules presented) | ✅ | Seven rules fully specified and deterministic/auditable; `../main.tex` §"Guideline-derived red-flag rules" |
-| 19 | Performance results (discrimination, subgroups) | ✅ | Rule coverage 100% recall / 0% over-referral; end-to-end recall 56%→100% across extractors; `../main.tex` §"Results"; `../tables/table_redflag_results.tex`, `../tables/table_extraction_compare.tex`, `../tables/table_extraction.tex` |
+| 17 | Participant flow | ✅ | 34 structured (19 urgent / 15 benign) + 37 free-text (18 urgent / 19 benign); `../main.tex` §"Open benchmark construction" |
+| 18 | Model specification (final rules presented) | ✅ | Seven rules fully specified and deterministic/auditable; `../main.tex` §"Guideline-informed operational rules" |
+| 19 | Performance results (discrimination, subgroups) | ✅ | Rule coverage 100% recall / 0% over-referral; end-to-end recall 56%→100% across extractors; `../main.tex` §"Results"; `../tables/table_redflag_results.tex`, `../tables/table_extraction.tex`, `../tables/table_extraction.tex` |
 | 20 | Model updating results | ✅ | Extractor v1 (56% recall) → v2 (100%) on the benchmark; macro-F1 0.72→0.94; `../main.tex` §"Results" |
 | 21 | Interpretation vs objectives | ✅ | `../main.tex` §"Discussion" |
 | 22 | Limitations | ✅ | `../main.tex` §"Limitations"; finite-set 100% is a target, not a deployment guarantee |
-| 23 | Clinical use / implications / intended use | ✅ | Research tool only; deterministic override + mandatory clinician verification; `../main.tex` §"Governance", §"Discussion" |
+| 23 | Clinical use / implications / intended use | ✅ | Research tool only; deterministic override + mandatory clinician verification; `../main.tex` §"Intended use and governance requirements", §"Discussion" |
 | 24 | Supplementary info / registration / data & code availability | ✅ | `../main.tex` §"Declarations"; open benchmark, rules, extractors, and metrics released |
 | 25 | Funding / conflicts | ✅ | `../main.tex` §"Declarations" |
 | **AI-1** | Explainability / interpretability methods and caveats | ✅ | Deterministic, auditable operational rules with explicit clinical-appropriateness caveat; `../main.tex` §"Guideline-informed operational rules" |
