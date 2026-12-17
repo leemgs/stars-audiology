@@ -84,7 +84,7 @@ Last synced with `main.tex` of each paper (Paper A 30 pp, Paper B 16 pp; rebuilt
 | Abstract length | 174 words, structured (Objective, Materials and Methods, Results, Discussion, Conclusion); JAMIA limit 250 |
 | Body length | 3,493 words of main text (Background through Conclusion, excluding abstract, references, tables, figures, declarations); 16 pages |
 | Tables / figures | 4 tables + 1 figure in the manuscript (JAMIA caps: 4 and 6); Supplementary Tables S1-S4 are online-only |
-| Title page | present, with four bracketed fields still to complete: degree, department, postal address, telephone |
+| Title page | present; degree, department, postal address and telephone completed: Ph.D.; College of Information and Communication Engineering; 2066 Seobu-ro, Jangan-gu, Suwon 16419, Republic of Korea; +82-10-3071-5450 |
 | Reporting guideline | TRIPOD+AI (checklist `paper02/checklists/TRIPOD-AI_checklist.md`) |
 | Open repository | https://github.com/leemgs/stars-audiology |
 

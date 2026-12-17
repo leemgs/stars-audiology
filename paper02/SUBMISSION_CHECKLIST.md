@@ -19,7 +19,7 @@ the submission portal before upload; requirements change.
 | References | unlimited; numbered in order of first citation; 3 authors then "et al."; journal abbreviation italic per Medline; no stop after abbreviation or year; abbreviated page ranges | 14 references, ICMJE/Vancouver numbering, restyled to the JAMIA example format |
 | Formatting | all submissions double-spaced | `\doublespacing`, 11 pt, 1-inch margins |
 | File format | Word document; a compiled PDF is accepted if the source is LaTeX | LaTeX source + PDF |
-| Title page | title; corresponding author's full name, postal address, e-mail and telephone; department, institution, city, country and degree of every author; up to five keywords (MeSH recommended); word count excluding title page, abstract, references, figures and tables | present on page 1; **four bracketed fields still to be completed by the author** (degree, department, postal address, telephone) |
+| Title page | title; corresponding author's full name, postal address, e-mail and telephone; department, institution, city, country and degree of every author; up to five keywords (MeSH recommended); word count excluding title page, abstract, references, figures and tables | present on page 1; all four fields completed: Ph.D.; College of Information and Communication Engineering; 2066 Seobu-ro, Jangan-gu, Suwon 16419, Republic of Korea; +82-10-3071-5450 |
 | Keywords | up to five, MeSH recommended | five MeSH terms |
 | Figures | alt text supplied under each figure caption, preceded by "Alt text:" | supplied for Figure 1 |
 | Data availability | a Data Availability Statement is required; Dryad deposit is free | present as "Data Availability Statement" |
@@ -39,8 +39,10 @@ the submission portal before upload; requirements change.
 
 ## Still to do before upload (author input)
 
-- [ ] Fill the title-page placeholders: `[degree]`, `[department]`,
-      `[postal address]`, `[telephone]`.
+- [x] Fill the title-page placeholders: `[degree]` = Ph.D.; `[department]` =
+      College of Information and Communication Engineering; `[postal address]` =
+      2066 Seobu-ro, Jangan-gu, Suwon 16419, Republic of Korea; `[telephone]` =
+      +82-10-3071-5450.
 - [ ] Re-date the cover letter if it is not sent on 2026-12-17, and confirm the
       companion manuscript's status line.
 - [ ] Decide on the open-access licence: declining it is what keeps publication
