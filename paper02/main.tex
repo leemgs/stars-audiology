@@ -46,8 +46,8 @@
 \ifblind
 \author{\normalsize\textit{[Author names and affiliations withheld for masked review]}}
 \else
-\author[1]{Geunsik Lim}
-\affil[1]{Sungkyunkwan University, Republic of Korea; \texttt{leemgs@g.skku.edu}; ORCID \href{https://orcid.org/0000-0003-1845-7132}{0000-0003-1845-7132}}
+\author[1]{Geunsik Lim, Ph.D.}
+\affil[1]{College of Information and Communication Engineering, Sungkyunkwan University, Suwon, Republic of Korea; \texttt{leemgs@g.skku.edu}; ORCID \href{https://orcid.org/0000-0003-1845-7132}{0000-0003-1845-7132}}
 \fi
 \date{}
 
@@ -62,14 +62,15 @@
 % The bracketed fields were completed for submission on 2026-12-17.
 \ifblind\else
 {\small
-\noindent\textbf{Title page information.} Corresponding author: Geunsik Lim,
-Ph.D., College of Information and Communication Engineering, Sungkyunkwan
-University, 2066 Seobu-ro, Jangan-gu, Suwon 16419, Republic of Korea.
-Telephone: +82-10-3071-5450. E-mail:
-\texttt{leemgs@\allowbreak g.skku.edu}. ORCID:
-\href{https://orcid.org/0000-0003-1845-7132}{0000-0003-1845-7132}.
-All authors and affiliations: Geunsik Lim, Ph.D., College of Information and
-Communication Engineering, Sungkyunkwan University, Suwon, Republic of Korea.\par
+\noindent\textbf{Title page information.} \textbf{Corresponding author:}
+Geunsik Lim, Ph.D. (highest academic degree: Ph.D.). Affiliation: College of
+Information and Communication Engineering, Sungkyunkwan University, 2066
+Seobu-ro, Jangan-gu, Suwon, Gyeonggi-do 16419, Republic of Korea. Telephone:
++82-10-3071-5450. E-mail: \texttt{leemgs@\allowbreak g.skku.edu}. ORCID:
+\href{https://orcid.org/0000-0003-1845-7132}{0000-0003-1845-7132}.\par
+\noindent\textbf{Authors and affiliations:} Geunsik Lim, Ph.D. (sole author;
+highest academic degree: Ph.D.), College of Information and Communication
+Engineering, Sungkyunkwan University, Suwon, Republic of Korea.\par
 \noindent Word count: 3{,}493 (main text from Background and Significance through
 Conclusion, excluding title page, structured abstract, keywords, references,
 tables, figures, and declarations). Structured abstract: 174 words.
@@ -150,7 +151,7 @@ The single author curated all cases from the encoded rule concepts and plausible
 \subsection{Two-level evaluation}
 We evaluate at two levels. \textbf{Rule coverage} applies the deterministic layer to encoded structured features, testing consistency between the benchmark definition and its implementation. \textbf{End-to-end} runs each free-text note through an extractor and then the same safety layer, allowing extraction error to propagate. Red-flag recall (sensitivity) is the primary descriptive metric; we also report specificity and over-referral with 95\% Wilson confidence intervals, plus field-level and note-category performance. No hypothesis test or model-superiority claim was planned because only 18 text cases are urgent. Categories are challenge strata, not demographic or clinical subgroups.
 
-\paragraph{Reporting and disclosure.} Reporting follows TRIPOD+AI \cite{collins2024tripodai}; the completed item-by-item checklist is supplied as an online-only file with the benchmark and marks the items this study cannot satisfy (no patient cohort, no independent adjudication) as prospective. Generative AI tools assisted with drafting and code scaffolding, as disclosed in the Declarations; no generated text was used as data, as a label, or as annotation.
+\paragraph{Reporting and disclosure.} Reporting follows TRIPOD+AI \cite{collins2024tripodai}; the completed item-by-item checklist is supplied as an online-only file with the benchmark and marks the items this study cannot satisfy (no patient cohort, no independent adjudication) as prospective. Generative AI tools assisted with drafting and code scaffolding, as disclosed in the Acknowledgements; no generated text was used as data, as a label, or as annotation.
 
 \subsection{Three-system extractor comparison}
 We compare three deliberately contrasting systems on the same 37 notes: (i) a naive keyword reference (v1), (ii) an improved deterministic reference (v2) adding historical/resolved-context suppression, colloquial and implicit-laterality cues, and keyword co-occurrence, and (iii) the independently developed medical LLM \texttt{google/medgemma-4b-it}. The first two bracket transparent under- and over-tuning behavior; the third tests whether the extraction bottleneck survives a change in model family and authorship. Neither rule system is presented as state of the art, and v2 is explicitly an \emph{in-sample, benchmark-tuned upper reference}, not an external-validation result. The two rule systems differ concretely: v1 matches the eight features against 43 literal cue strings with a five-word negation window, whereas v2 expands the cue lists to 72 literal cue strings (colloquial and implicit-laterality wording such as ``conked out'', ``cut out'', ``plugged'' and ``dizzy'', plus a rule that treats ``sudden(ly)'' co-occurring with any hearing term as a sudden-loss cue) and adds a \emph{document-level} suppression that voids sudden and rapidly-progressive flags whenever any historical or resolved-context cue (``history of'', ``previously'', ``years ago'', ``resolved'', ``recovered'') appears anywhere in the note. v2 was developed by inspecting v1's failures on these 37 notes, with no held-out tuning set; the document-level scope of that suppression produces the failure mode quantified in Results.
@@ -206,11 +207,24 @@ The next decisive study is therefore not another tuned synthetic score but a loc
 \section{Conclusion}
 A deterministic, guideline-informed layer can enforce a narrow but valuable invariant: once an encoded red flag is surfaced, a probabilistic score cannot suppress urgent referral. It cannot guarantee that the extractor surfaces that flag. On identical free-text cases, recall ranged from 56\% to 78\% to 100\% across a naive extractor, MedGemma-4B, and an in-sample tuned reference, respectively. This decomposition---verified rule logic versus measured extraction risk---is the principal contribution. The released contract, benchmark, adapter, metrics, and executable harness make the distinction reproducible and establish a concrete protocol for the required next step: locked evaluation on adjudicated real clinical notes.
 
+\section*{Acknowledgements}
+During the preparation of this manuscript, the author used Claude Code
+(Anthropic), an AI coding assistant running the Claude Sonnet 5.5 model, for
+three purposes: (i) language editing and copy-editing of the manuscript text;
+(ii) LaTeX typesetting, reference formatting, and preparation of the
+manuscript files; and (iii) drafting and scaffolding of the evaluation code,
+unit tests, and documentation. The author directed all use of the tool,
+reviewed and verified all AI-assisted text, code, tables, and results, and
+takes full responsibility for the content of the manuscript and the integrity
+of the work. No AI-generated text was used as data, as a label, or as
+independent annotation. No other individuals or organizations are
+acknowledged.
+
 \section*{Declarations}
 \ifblind
 \noindent\textbf{Corresponding Author:} \emph{[Withheld for masked review.]}
 \else
-\noindent\textbf{Corresponding Author:} Geunsik Lim, Sungkyunkwan University, Republic of Korea; \texttt{leemgs@\allowbreak g.skku.edu}; ORCID \href{https://orcid.org/0000-0003-1845-7132}{0000-0003-1845-7132}.
+\noindent\textbf{Corresponding Author:} Geunsik Lim, Ph.D., College of Information and Communication Engineering, Sungkyunkwan University, Suwon, Republic of Korea; \texttt{leemgs@\allowbreak g.skku.edu}; ORCID \href{https://orcid.org/0000-0003-1845-7132}{0000-0003-1845-7132}.
 \fi
 
 \ifblind
@@ -225,7 +239,7 @@ A deterministic, guideline-informed layer can enforce a narrow but valuable inva
 
 \noindent\textbf{Ethics:} This computational study used no human-subjects data; all cases are author-curated or synthetic. Prospective evaluation on clinical notes will proceed only with the required institutional review and data governance.
 
-\noindent\textbf{AI-Use Disclosure:} Generative AI tools assisted with drafting and code scaffolding. The author reviewed and is responsible for all content. No generated text was treated as clinical evidence or independent annotation.
+\noindent\textbf{AI-Use Disclosure:} During the preparation of this manuscript the author used Claude Code (Anthropic), an AI coding assistant running the Claude Sonnet 5.5 model, for language editing, LaTeX manuscript preparation and formatting, and drafting and scaffolding of the evaluation code, unit tests, and documentation. The author directed the tool's use, reviewed and verified all AI-assisted text, code, tables, and results, and takes full responsibility for the content of the manuscript. No generated text was treated as clinical evidence, as data, as a label, or as independent annotation.
 
 \noindent\textbf{Conflicts of Interest:} None declared.
 

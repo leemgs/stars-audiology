@@ -23,7 +23,7 @@ the submission portal before upload; requirements change.
 | Keywords | up to five, MeSH recommended | five MeSH terms |
 | Figures | alt text supplied under each figure caption, preceded by "Alt text:" | supplied for Figure 1 |
 | Data availability | a Data Availability Statement is required; Dryad deposit is free | present as "Data Availability Statement" |
-| AI use | disclose in the cover letter *and* in Methods or Acknowledgements | disclosed in both |
+| AI use | disclose in the cover letter *and* in Methods or Acknowledgements, with exact tool name/version, how it was used, and the author's role in directing, reviewing and verifying output (editorial request, 2026-12-18) | disclosed in all three: ScholarOne metadata, cover letter, and the Acknowledgements section of `main.tex` (Claude Code, Anthropic; Claude Sonnet 5.5 model) |
 | Cover letter | must flag related papers by the same authors, published or under consideration, and previous reviews | companion STARS manuscript flagged as a separate submission for another journal |
 | Charges | optional open access only: "If you do not select the open access option, your paper will be published with standard subscription-based access and you will not be charged." No page or colour charge is listed on the instructions page. | standard subscription route intended; no charge expected. The licence step after acceptance is where any charge would surface. |
 | Anonymous review | the instructions state no masked-submission requirement | `main.pdf` is the submission build; `main_blinded.pdf` is kept only in case a venue or editor asks for anonymity (verified to contain no author, affiliation, ORCID, repository or companion-study identifiers) |
@@ -33,7 +33,7 @@ the submission portal before upload; requirements change.
 - [x] `paper02/main.pdf` - submission build (16 pp), 0 overfull boxes, 0 unresolved references.
 - [x] `paper02/supplement.pdf` - online-only supplement, Tables S1-S4 (4 pp).
 - [x] `paper02/main_blinded.pdf` - masked build (16 pp), identifier scan clean.
-- [x] `paper02/cover_letter.md` - dated; discloses related manuscript, AI use, and the standard-licence intent.
+- [x] `paper02/cover_letter.md` - dated 2026-12-18; resubmission of `amiajnl-2026-021972` after return for author attention; discloses related manuscript, full AI-use statement, and the standard-licence intent.
 - [x] `paper02/checklists/TRIPOD-AI_checklist.md` - item-by-item reporting checklist; upload as an online-only file.
 - [x]* Generated tables identify their generating script (`run_redflag_eval.py`, `run_extraction_eval.py`, `run_llm_eval.py`, `make_paper_tables.py`).
 

@@ -1,15 +1,32 @@
 # Cover Letter
 
-**December 17, 2026**
+**December 18, 2026**
 
 To the Editor-in-Chief
 *Journal of the American Medical Informatics Association*
 
-**Re: "A Deterministic Referral-Safety Contract for Medical-LLM Extraction of Time-Critical Otologic Symptoms: An Open Benchmark Evaluation"**
+**Re: "A Deterministic Referral-Safety Contract for Medical-LLM Extraction of Time-Critical Otologic Symptoms: An Open Benchmark Evaluation" — Manuscript ID amiajnl-2026-021972 (resubmission after return for author attention)**
 
 Dear Editor,
 
-I submit this manuscript for consideration as a Research and Applications
+I am resubmitting the above manuscript (manuscript ID amiajnl-2026-021972) after
+the editorial office returned it for author attention on 18 December 2026. I
+have addressed each requested point without beginning a new submission:
+
+1. **Title page.** The title page now states the author's highest academic
+   degree (Ph.D.) and identifies the corresponding author with full contact
+   details: name, affiliation, postal address, e-mail address, and telephone
+   number.
+2. **Main manuscript file.** The main manuscript is uploaded as the compiled
+   PDF (`main.pdf`), together with the raw LaTeX source files as supplementary
+   files, as permitted by the editorial office for LaTeX submissions.
+3. **Generative-AI disclosure.** The expanded statement is included in the
+   submission system metadata, in this cover letter, and in the
+   Acknowledgements section of the main manuscript. It states the exact tool
+   and model version, how the tool was used, and my role in directing,
+   reviewing, and verifying the AI-assisted output.
+
+The manuscript is submitted for consideration as a Research and Applications
 article. SAFE-EAR examines a narrow safety-engineering question: how can a
 probabilistic text extractor be composed with a deterministic rule layer so that
 an extracted red flag cannot subsequently be suppressed by a reassuring model
@@ -59,23 +76,26 @@ make the companion manuscript available to the editor on request.
 
 This computational study used no human-subjects data. I am the sole author, have
 approved the manuscript, and accept responsibility for its content. I declare no
-competing interests and no external funding. Generative AI tools assisted with
-drafting and code scaffolding. I reviewed all content and am responsible for it;
-generated text was not treated as clinical evidence, as data, or as independent
-annotation, and the AI use is disclosed in the manuscript. The manuscript is
-original and is not under consideration elsewhere.
+competing interests and no external funding. The manuscript is original and is
+not under consideration elsewhere.
+
+**Generative AI disclosure.** During the preparation of this manuscript I used
+Claude Code (Anthropic), an AI coding assistant running the Claude Sonnet 5.5
+model, for three purposes: (1) language editing and copy-editing of the
+manuscript text; (2) LaTeX typesetting, reference formatting, and preparation of
+the manuscript files; and (3) drafting and scaffolding of the evaluation code,
+unit tests, and documentation. I directed all use of the tool, reviewed and
+verified all AI-assisted text, code, tables, and results, and I take full
+responsibility for the content of the manuscript and the integrity of the work.
+No AI-generated text was used as data, as a label, or as independent annotation.
+The same statement appears in the Acknowledgements section of the manuscript.
 
 Thank you for considering the manuscript.
 
 Sincerely,
 
-**Geunsik Lim**
+**Geunsik Lim, Ph.D.**
+College of Information and Communication Engineering
 Sungkyunkwan University, Republic of Korea
 leemgs@g.skku.edu
 ORCID: [0000-0003-1845-7132](https://orcid.org/0000-0003-1845-7132)
-
----
-
-*(Note to the author, not part of the letter: confirm the date, the companion
-manuscript's status, and whether the standard-licence sentence matches your
-intent before pasting this text into the submission portal.)*
