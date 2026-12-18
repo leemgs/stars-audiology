@@ -132,3 +132,49 @@ Exact text used in the ScholarOne Step 1 "AI Journal Policy" metadata field and 
   - `resubmission-proof-cover-2026-12-18-134021.png`
   - `resubmission-proof-p2-titlepage-2026-12-18-134035.png`
 - Local builds after the edits: `main.pdf` 17 pp, `main_blinded.pdf` 16 pp (identifier scan clean), `supplement.pdf` 4 pp; 0 overfull boxes, 0 unresolved references; `pytest` 22 passed.
+
+---
+
+# Second return for author attention — corresponding-author e-mail mismatch — 2026-12-18
+
+## Editorial request (email, 2026-12-18 18:58 KST)
+- From: Journal of the American Medical Informatics Association <onbehalfof@manuscriptcentral.com>
+- Subject: `amiajnl-2026-021972 has been returned for author attention- Journal of the American Medical Informatics Association -`
+- Gmail message id `1a28897015dd8ea8` (thread `1a2875512f5c8101`; reply-to JAMIAJ.OUP.EA@straive.com)
+- Status: manuscript unsubmitted again; "Please do NOT begin a new submission."
+- Requested action:
+  > Please ensure that the declared corresponding author's email address in the submission system exactly match the corresponding author's email address in the main document file.
+
+## What differed
+- Submission system (ScholarOne account `leemgs`; Author 1 Lim, Geunsik — corresponding author): `leemgs@gmail.com`. The Edit Author dialog shows the e-mail as read-only ("To Edit your personal information, go to your profile"), so the portal e-mail is tied to the account e-mail `leemgs@gmail.com`.
+- Main document (`paper02/main.tex` → `main.pdf`): `leemgs@g.skku.edu` in the byline (`\affil`), in the title-page "Title page information" block, and in the Declarations "Corresponding Author" line; also `paper02/cover_letter.md` signature.
+
+## What changed (repository commit)
+- `d803625` — Paper B: align corresponding-author e-mail with the submission system (leemgs@gmail.com), pushed to `origin/main` (`leemgs/stars-audiology`) with `Signed-off-by: Geunsik Lim <leemgs@gmail.com>`.
+- `paper02/main.tex`: all three e-mail occurrences changed to `leemgs@gmail.com` (removed the `\allowbreak` so the address is no longer split across lines in the title-page block).
+- `paper02/cover_letter.md`: signature e-mail changed to `leemgs@gmail.com`; added item 4 ("Corresponding-author e-mail") to the resubmission response list.
+- `SUBMISSION_FIELDS.md` (Paper B row): corresponding e-mail changed to `leemgs@gmail.com`.
+- Rebuilt with TinyTeX (`/workspace/.TinyTeX/bin/x86_64-linux`): `main.pdf` 17 pp, `main_blinded.pdf` 16 pp, `supplement.pdf` 4 pp; 0 overfull boxes, 0 unresolved references; `pytest` 23 passed.
+- PDF text check: `main.pdf` has `leemgs@gmail.com` 3 times and no `skku.edu` e-mail; `main_blinded.pdf` contains no e-mail.
+
+## Resubmission to the existing record (not a new submission)
+- Continued the returned draft `amiajnl-2026-021972` in ScholarOne (`mc.manuscriptcentral.com/jamia`).
+- Step 2: removed the old `main.pdf` and `main.tex`; uploaded the new `main.pdf` (Main Document, File 1) and new `main.tex` (Supplementary File, File 4); restored the previous file order (1 `main.pdf`, 2 `supplement.pdf`, 3 `TRIPOD-AI_checklist.md`, 4 `main.tex`, 5 `supplement.tex`, 6–12 the seven table `.tex` files).
+- Step 6: replaced the Cover Letter box with the updated 2026-12-18 letter (now includes item 4 on the e-mail alignment and the `leemgs@gmail.com` signature). Fees retained: "I do not agree to pay Open Access fees" (Non-OA, $0).
+- View PDF Proof: ScholarOne proof `draft_Proof_hi.pdf` (22 viewer pages = cover + 17 main + 4 supplement); page 2 (manuscript title page) shows `leemgs@gmail.com` in the byline and title-page block, and page 16 (Declarations) shows the corresponding-author e-mail `leemgs@gmail.com`.
+- Submitted with the Step 7 "Submit" confirmation at 2026-12-18 19:24 KST.
+
+## Confirmation
+- Portal: "Submission Confirmation — Thank you for your submission", Manuscript ID **amiajnl-2026-021972**, Date Submitted 18-Dec-2026; Author Dashboard status "Awaiting Editorial Production Assistant Processing (EPA: Torrez, Natalie)" (Created 17-Dec-2026, Submitted 18-Dec-2026).
+- Confirmation e-mails received 2026-12-18 19:24 KST:
+  - Gmail `1a288ae615e7aa22` ("Dr. Lim: ... has been successfully submitted online ... FEES You have selected: I do not agree to pay Open Access fees")
+  - Gmail `1a288ae60c6030fe` (same thread `1a287741831edde5`)
+  - Feedback survey e-mail: `1a288ae6273573a0`
+- Screenshots / proof pages in this folder:
+  - `emailfix-confirmation-amiajnl-2026-021972-2026-12-18-192421.png`
+  - `emailfix-author-dashboard-amiajnl-2026-021972-2026-12-18-192429.png`
+  - `emailfix-proof-cover-2026-12-18.png` (rendered from downloaded proof)
+  - `emailfix-proof-cover-browser-2026-12-18.png` (browser screenshot)
+  - `emailfix-proof-p2-titlepage-2026-12-18.png`
+  - `emailfix-proof-p16-declarations-2026-12-18.png`
+- Downloaded proof: `downloads/draft_Proof_hi.pdf` (ScholarOne proof, 22 pp).
