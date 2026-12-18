@@ -84,11 +84,12 @@ Claude Code (Anthropic), an AI coding assistant running the Claude Sonnet 5.5
 model, for three purposes: (1) language editing and copy-editing of the
 manuscript text; (2) LaTeX typesetting, reference formatting, and preparation of
 the manuscript files; and (3) drafting and scaffolding of the evaluation code,
-unit tests, and documentation. I directed all use of the tool, reviewed and
-verified all AI-assisted text, code, tables, and results, and I take full
-responsibility for the content of the manuscript and the integrity of the work.
-No AI-generated text was used as data, as a label, or as independent annotation.
-The same statement appears in the Acknowledgements section of the manuscript.
+unit tests, and documentation. I conceived and designed the study, directed all
+use of the tool, reviewed and verified all AI-assisted text, code, tables, and
+results, and I take full responsibility for the content of the manuscript and
+the integrity of the work. No AI-generated text was used as data, as a label, or
+as independent annotation. The same statement appears in the Acknowledgements
+section of the manuscript.
 
 Thank you for considering the manuscript.
 
