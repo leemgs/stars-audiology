@@ -78,7 +78,7 @@ Last synced with `main.tex` of each paper (Paper A 30 pp, Paper B 16 pp; rebuilt
 | Short name of the study | SAFE-EAR |
 | Author | Geunsik Lim (sole author, corresponding author) |
 | Affiliation | Sungkyunkwan University, Republic of Korea |
-| Corresponding e-mail | leemgs@g.skku.edu |
+| Corresponding e-mail | leemgs@gmail.com |
 | ORCID | 0000-0003-1845-7132 |
 | Keywords (MeSH) | Natural Language Processing; Large Language Models; Patient Safety; Referral and Consultation; Otolaryngology |
 | Abstract length | 174 words, structured (Objective, Materials and Methods, Results, Discussion, Conclusion); JAMIA limit 250 |

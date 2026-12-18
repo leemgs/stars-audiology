@@ -25,6 +25,10 @@ have addressed each requested point without beginning a new submission:
    Acknowledgements section of the main manuscript. It states the exact tool
    and model version, how the tool was used, and my role in directing,
    reviewing, and verifying the AI-assisted output.
+4. **Corresponding-author e-mail.** The corresponding author's e-mail address in
+   the main document (byline, title page, and Declarations) now reads
+   leemgs@gmail.com, exactly matching the e-mail address declared for the
+   corresponding author in the submission system.
 
 The manuscript is submitted for consideration as a Research and Applications
 article. SAFE-EAR examines a narrow safety-engineering question: how can a
@@ -98,5 +102,5 @@ Sincerely,
 **Geunsik Lim, Ph.D.**
 College of Information and Communication Engineering
 Sungkyunkwan University, Republic of Korea
-leemgs@g.skku.edu
+leemgs@gmail.com
 ORCID: [0000-0003-1845-7132](https://orcid.org/0000-0003-1845-7132)
