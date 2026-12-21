@@ -26,8 +26,8 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
-\title{Supplementary Materials\\[2pt]\large A Deterministic Referral-Safety Contract for Medical-LLM Extraction of Time-Critical Otologic Symptoms: An Open Benchmark Evaluation}
-\author{}
+\title{\parbox{0.96\textwidth}{\centering\large Supplementary Materials\\[2pt]\normalsize A Deterministic Referral-Safety Contract for Medical-LLM Extraction of Time-Critical Otologic Symptoms: An Open Benchmark Evaluation}}
+\author{\parbox{0.96\textwidth}{\centering Geunsik Lim, Ph.D.\\College of Information and Communication Engineering, Sungkyunkwan University, Suwon, Republic of Korea\\\texttt{leemgs@g.skku.edu}}}
 \date{}
 
 \begin{document}
@@ -35,7 +35,7 @@
 \thispagestyle{empty}
 
 \noindent This online-only supplement documents the operational definitions and
-the artefacts behind the main manuscript. It contains four supplementary
+the artefacts behind the main manuscript. It contains eight supplementary
 tables. Table~S1 gives the full specification and clinical rationale of the
 seven deterministic triggers (the main text lists them in Materials and
 Methods, ``Guideline-informed operational rules''). Table~S2 reports per-feature
@@ -43,9 +43,15 @@ precision, recall and F1 for all three extractors, including the ones the main
 text summarises only in aggregate. Table~S3 reproduces the exact extraction
 prompt and target schema used for the open medical LLM. Table~S4 documents a
 post hoc probe of historical-context handling: four author-constructed notes
-that are \emph{not} benchmark cases and enter no reported metric, included so
-that the failure mode described in the main text can be checked directly. No
-patient data appear anywhere in this supplement.
+that are \emph{not} benchmark cases and enter no reported metric, together with
+the clause-scoped design probe (v2c). Table~S5 gives exact Clopper--Pearson
+intervals alongside the Wilson intervals. Table~S6 reports the
+leave-one-rule-out and combined-rule design ablation. Table~S7 decomposes
+feature-level misses by extractor. Table~S8 gives illustrative prevalence
+arithmetic computed from the measured operating characteristics; it is not a
+prevalence estimate. Completed TRIPOD+AI and TRIPOD-LLM checklists are supplied
+as separate online-only files. No patient data appear anywhere in this
+supplement.
 
 \input{tables/table_rule_traceability}
 
@@ -112,5 +118,38 @@ The probe is reported so that the failure mode described in the main text can be
 checked line by line; it changes no benchmark number.
 
 \input{tables/table_probe_historical}
+
+\clearpage
+\section*{Exact confidence intervals}
+Table~S5 gives exact two-sided Clopper--Pearson 95\% confidence intervals for
+the same proportions whose Wilson score intervals appear in the main tables.
+
+\input{tables/table_ci_exact}
+
+\clearpage
+\section*{Rule and combined-rule ablation}
+Table~S6 reports the leave-one-rule-out ablation of the deterministic layer on
+the structured cases and end-to-end through rule~v1 and v2, and the design
+ablation that replaces the combined tinnitus-with-asymmetry rule by
+single-sided tinnitus alone.
+
+\input{tables/table_rule_ablation}
+
+\clearpage
+\section*{Failure-mode decomposition}
+Table~S7 lists missed feature positives by extractor, derived from the stored
+per-feature recall and support. MedGemma case-level outputs were not archived,
+so its counts are feature-level only.
+
+\input{tables/table_failure_modes}
+
+\clearpage
+\section*{Illustrative prevalence arithmetic}
+Table~S8 computes PPV, NPV, missed urgent presentations and false alarms per
+1,000 presentations from each system's measured sensitivity and specificity at
+hypothetical prevalences. These are arithmetic illustrations, not clinical
+prevalence estimates; the benchmark is deliberately enriched for red flags.
+
+\input{tables/table_prevalence}
 
 \end{document}

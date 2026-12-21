@@ -1,0 +1,1781 @@
+{
+  "generated_by": "code/src/run_supplementary_analysis.py",
+  "benchmark_sha256": "758cd30291ad1d1e38570c06606d60ddcd58a760c509bb103d60e977af65e80b",
+  "exact_ci": {
+    "structured": {
+      "tp": 19,
+      "fp": 0,
+      "tn": 15,
+      "fn": 0,
+      "n_pos": 19,
+      "n_neg": 15,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "sensitivity_wilson": [
+        0.8318156346315496,
+        1.0
+      ],
+      "sensitivity_cp": [
+        0.8235330881930346,
+        1.0
+      ],
+      "specificity_wilson": [
+        0.7961107336956521,
+        1.0
+      ],
+      "specificity_cp": [
+        0.7819806390894659,
+        1.0
+      ]
+    },
+    "end_to_end": {
+      "rule_v1": {
+        "tp": 10,
+        "fp": 2,
+        "tn": 17,
+        "fn": 8,
+        "n_pos": 18,
+        "n_neg": 19,
+        "sensitivity": 0.5555555555555556,
+        "specificity": 0.8947368421052632,
+        "sensitivity_wilson": [
+          0.3371606942825164,
+          0.7544076889861088
+        ],
+        "sensitivity_cp": [
+          0.30757165899875616,
+          0.7846984926127001
+        ],
+        "specificity_wilson": [
+          0.686054495051583,
+          0.9706420586049034
+        ],
+        "specificity_cp": [
+          0.668623335543234,
+          0.9869878356282226
+        ]
+      },
+      "rule_v2": {
+        "tp": 18,
+        "fp": 0,
+        "tn": 19,
+        "fn": 0,
+        "n_pos": 18,
+        "n_neg": 19,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "sensitivity_wilson": [
+          0.8241154494176252,
+          1.0
+        ],
+        "sensitivity_cp": [
+          0.8146980318621477,
+          1.0
+        ],
+        "specificity_wilson": [
+          0.8318156346315496,
+          1.0
+        ],
+        "specificity_cp": [
+          0.8235330881930346,
+          1.0
+        ]
+      },
+      "medgemma": {
+        "tp": 14,
+        "fp": 0,
+        "tn": 19,
+        "fn": 4,
+        "n_pos": 18,
+        "n_neg": 19,
+        "sensitivity": 0.7777777777777778,
+        "specificity": 1.0,
+        "sensitivity_wilson": [
+          0.5478497354769452,
+          0.90999218086618
+        ],
+        "sensitivity_cp": [
+          0.5236272342635198,
+          0.9359079522823335
+        ],
+        "specificity_wilson": [
+          0.8318156346315496,
+          1.0
+        ],
+        "specificity_cp": [
+          0.8235330881930346,
+          1.0
+        ]
+      }
+    },
+    "by_category": {
+      "typical": {
+        "rule_v1": {
+          "hit": 6,
+          "n_pos": 8,
+          "sensitivity_cp": [
+            0.3491442055871758,
+            0.9681459737500557
+          ],
+          "specificity_cp": [
+            0.5407418735600995,
+            1.0
+          ]
+        },
+        "rule_v2": {
+          "hit": 8,
+          "n_pos": 8,
+          "sensitivity_cp": [
+            0.6305833524471807,
+            1.0
+          ],
+          "specificity_cp": [
+            0.5407418735600995,
+            1.0
+          ]
+        },
+        "medgemma": {
+          "hit": 7,
+          "n_pos": 8,
+          "sensitivity_cp": [
+            0.47349032912479344,
+            0.9968402764687481
+          ],
+          "specificity_cp": [
+            null,
+            null
+          ]
+        }
+      },
+      "negation": {
+        "rule_v1": {
+          "hit": 0,
+          "n_pos": 0,
+          "sensitivity_cp": [
+            null,
+            null
+          ],
+          "specificity_cp": [
+            0.5903836027749966,
+            1.0
+          ]
+        },
+        "rule_v2": {
+          "hit": 0,
+          "n_pos": 0,
+          "sensitivity_cp": [
+            null,
+            null
+          ],
+          "specificity_cp": [
+            0.5903836027749966,
+            1.0
+          ]
+        },
+        "medgemma": {
+          "hit": 0,
+          "n_pos": 0,
+          "sensitivity_cp": [
+            null,
+            null
+          ],
+          "specificity_cp": [
+            null,
+            null
+          ]
+        }
+      },
+      "colloquial": {
+        "rule_v1": {
+          "hit": 3,
+          "n_pos": 7,
+          "sensitivity_cp": [
+            0.09898827844250786,
+            0.8159484323599169
+          ],
+          "specificity_cp": [
+            0.15811388300841897,
+            1.0
+          ]
+        },
+        "rule_v2": {
+          "hit": 7,
+          "n_pos": 7,
+          "sensitivity_cp": [
+            0.5903836027749966,
+            1.0
+          ],
+          "specificity_cp": [
+            0.15811388300841897,
+            1.0
+          ]
+        },
+        "medgemma": {
+          "hit": 5,
+          "n_pos": 7,
+          "sensitivity_cp": [
+            0.2904208637373427,
+            0.9633074338239145
+          ],
+          "specificity_cp": [
+            null,
+            null
+          ]
+        }
+      },
+      "ambiguous": {
+        "rule_v1": {
+          "hit": 1,
+          "n_pos": 3,
+          "sensitivity_cp": [
+            0.008403758659612636,
+            0.9057006759497539
+          ],
+          "specificity_cp": [
+            0.06758598648854294,
+            0.932414013511457
+          ]
+        },
+        "rule_v2": {
+          "hit": 3,
+          "n_pos": 3,
+          "sensitivity_cp": [
+            0.2924017738212866,
+            1.0
+          ],
+          "specificity_cp": [
+            0.3976353643835253,
+            1.0
+          ]
+        },
+        "medgemma": {
+          "hit": 2,
+          "n_pos": 3,
+          "sensitivity_cp": [
+            0.09429932405024609,
+            0.9915962413403874
+          ],
+          "specificity_cp": [
+            null,
+            null
+          ]
+        }
+      }
+    }
+  },
+  "paired_tests": {
+    "rule_v1_vs_rule_v2_e2e": {
+      "n_pairs": 37,
+      "concordant": 27,
+      "b_v1_wrong_v2_right": 8,
+      "c_v1_right_v2_wrong": 2,
+      "discordant_pairs": 10,
+      "exact_mcnemar_two_sided_p": 0.109375,
+      "discordant_cases": [
+        {
+          "case_id": "T019",
+          "category": "colloquial",
+          "gold_urgent": true,
+          "rule_v1_urgent": false,
+          "rule_v2_urgent": true,
+          "note": "After the flight my right ear stopped working and won't come back."
+        },
+        {
+          "case_id": "T020",
+          "category": "ambiguous",
+          "gold_urgent": true,
+          "rule_v1_urgent": false,
+          "rule_v2_urgent": true,
+          "note": "Over the last two days the hearing in one ear has faded quickly."
+        },
+        {
+          "case_id": "T021",
+          "category": "ambiguous",
+          "gold_urgent": false,
+          "rule_v1_urgent": true,
+          "rule_v2_urgent": false,
+          "note": "History of sudden hearing loss ten years ago, fully recovered; now only stable chronic tinnitus."
+        },
+        {
+          "case_id": "T022",
+          "category": "typical",
+          "gold_urgent": true,
+          "rule_v1_urgent": false,
+          "rule_v2_urgent": true,
+          "note": "Sudden right-sided hearing loss since this morning with tinnitus."
+        },
+        {
+          "case_id": "T023",
+          "category": "typical",
+          "gold_urgent": true,
+          "rule_v1_urgent": false,
+          "rule_v2_urgent": true,
+          "note": "New left-ear hearing drop over the past day with fullness."
+        },
+        {
+          "case_id": "T031",
+          "category": "colloquial",
+          "gold_urgent": true,
+          "rule_v1_urgent": false,
+          "rule_v2_urgent": true,
+          "note": "One ear conked out this morning and feels plugged."
+        },
+        {
+          "case_id": "T032",
+          "category": "colloquial",
+          "gold_urgent": true,
+          "rule_v1_urgent": false,
+          "rule_v2_urgent": true,
+          "note": "Everything went muffled on the right after I got off the plane."
+        },
+        {
+          "case_id": "T034",
+          "category": "colloquial",
+          "gold_urgent": true,
+          "rule_v1_urgent": false,
+          "rule_v2_urgent": true,
+          "note": "Felt dizzy and my hearing cut out on one side."
+        },
+        {
+          "case_id": "T035",
+          "category": "ambiguous",
+          "gold_urgent": true,
+          "rule_v1_urgent": false,
+          "rule_v2_urgent": true,
+          "note": "Progressive drop over a couple of days, right side worse."
+        },
+        {
+          "case_id": "T037",
+          "category": "ambiguous",
+          "gold_urgent": false,
+          "rule_v1_urgent": true,
+          "rule_v2_urgent": false,
+          "note": "History of a sudden loss years ago, resolved; now stable tinnitus."
+        }
+      ]
+    },
+    "medgemma_paired_test": {
+      "computable": false,
+      "reason": "The archived MedGemma run stores aggregate field-level and end-to-end metrics only (no case-level predictions JSON); a paired exact test requires that artifact. It is listed as a reproducibility item for a rerun of run_llm_eval.py."
+    }
+  },
+  "rule_ablation": {
+    "leave_one_rule_out": [
+      {
+        "dropped_rule": "sudden_hearing_loss",
+        "structured": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 15,
+          "fn": 1,
+          "n_pos": 19,
+          "n_neg": 15,
+          "sensitivity": 0.9473684210526315,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.7536078466345479,
+            0.99064824750947
+          ],
+          "sensitivity_cp": [
+            0.7397193458047858,
+            0.9986683711958205
+          ],
+          "specificity_wilson": [
+            0.7961107336956521,
+            1.0
+          ],
+          "specificity_cp": [
+            0.7819806390894659,
+            1.0
+          ]
+        },
+        "rule_v1": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 19,
+          "fn": 8,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 0.5555555555555556,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.3371606942825164,
+            0.7544076889861088
+          ],
+          "sensitivity_cp": [
+            0.30757165899875616,
+            0.7846984926127001
+          ],
+          "specificity_wilson": [
+            0.8318156346315496,
+            1.0
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        },
+        "rule_v2": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 19,
+          "fn": 0,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.8241154494176252,
+            1.0
+          ],
+          "sensitivity_cp": [
+            0.8146980318621477,
+            1.0
+          ],
+          "specificity_wilson": [
+            0.8318156346315496,
+            1.0
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      {
+        "dropped_rule": "rapidly_progressive_loss",
+        "structured": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 15,
+          "fn": 1,
+          "n_pos": 19,
+          "n_neg": 15,
+          "sensitivity": 0.9473684210526315,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.7536078466345479,
+            0.99064824750947
+          ],
+          "sensitivity_cp": [
+            0.7397193458047858,
+            0.9986683711958205
+          ],
+          "specificity_wilson": [
+            0.7961107336956521,
+            1.0
+          ],
+          "specificity_cp": [
+            0.7819806390894659,
+            1.0
+          ]
+        },
+        "rule_v1": {
+          "tp": 10,
+          "fp": 2,
+          "tn": 17,
+          "fn": 8,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 0.5555555555555556,
+          "specificity": 0.8947368421052632,
+          "sensitivity_wilson": [
+            0.3371606942825164,
+            0.7544076889861088
+          ],
+          "sensitivity_cp": [
+            0.30757165899875616,
+            0.7846984926127001
+          ],
+          "specificity_wilson": [
+            0.686054495051583,
+            0.9706420586049034
+          ],
+          "specificity_cp": [
+            0.668623335543234,
+            0.9869878356282226
+          ]
+        },
+        "rule_v2": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 19,
+          "fn": 0,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.8241154494176252,
+            1.0
+          ],
+          "sensitivity_cp": [
+            0.8146980318621477,
+            1.0
+          ],
+          "specificity_wilson": [
+            0.8318156346315496,
+            1.0
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      {
+        "dropped_rule": "unilateral_sudden_symptom",
+        "structured": {
+          "tp": 19,
+          "fp": 0,
+          "tn": 15,
+          "fn": 0,
+          "n_pos": 19,
+          "n_neg": 15,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.8318156346315496,
+            1.0
+          ],
+          "sensitivity_cp": [
+            0.8235330881930346,
+            1.0
+          ],
+          "specificity_wilson": [
+            0.7961107336956521,
+            1.0
+          ],
+          "specificity_cp": [
+            0.7819806390894659,
+            1.0
+          ]
+        },
+        "rule_v1": {
+          "tp": 10,
+          "fp": 2,
+          "tn": 17,
+          "fn": 8,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 0.5555555555555556,
+          "specificity": 0.8947368421052632,
+          "sensitivity_wilson": [
+            0.3371606942825164,
+            0.7544076889861088
+          ],
+          "sensitivity_cp": [
+            0.30757165899875616,
+            0.7846984926127001
+          ],
+          "specificity_wilson": [
+            0.686054495051583,
+            0.9706420586049034
+          ],
+          "specificity_cp": [
+            0.668623335543234,
+            0.9869878356282226
+          ]
+        },
+        "rule_v2": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 19,
+          "fn": 0,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.8241154494176252,
+            1.0
+          ],
+          "sensitivity_cp": [
+            0.8146980318621477,
+            1.0
+          ],
+          "specificity_wilson": [
+            0.8318156346315496,
+            1.0
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      {
+        "dropped_rule": "aural_fullness_acute_onset",
+        "structured": {
+          "tp": 19,
+          "fp": 0,
+          "tn": 15,
+          "fn": 0,
+          "n_pos": 19,
+          "n_neg": 15,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.8318156346315496,
+            1.0
+          ],
+          "sensitivity_cp": [
+            0.8235330881930346,
+            1.0
+          ],
+          "specificity_wilson": [
+            0.7961107336956521,
+            1.0
+          ],
+          "specificity_cp": [
+            0.7819806390894659,
+            1.0
+          ]
+        },
+        "rule_v1": {
+          "tp": 10,
+          "fp": 2,
+          "tn": 17,
+          "fn": 8,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 0.5555555555555556,
+          "specificity": 0.8947368421052632,
+          "sensitivity_wilson": [
+            0.3371606942825164,
+            0.7544076889861088
+          ],
+          "sensitivity_cp": [
+            0.30757165899875616,
+            0.7846984926127001
+          ],
+          "specificity_wilson": [
+            0.686054495051583,
+            0.9706420586049034
+          ],
+          "specificity_cp": [
+            0.668623335543234,
+            0.9869878356282226
+          ]
+        },
+        "rule_v2": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 19,
+          "fn": 0,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.8241154494176252,
+            1.0
+          ],
+          "sensitivity_cp": [
+            0.8146980318621477,
+            1.0
+          ],
+          "specificity_wilson": [
+            0.8318156346315496,
+            1.0
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      {
+        "dropped_rule": "single_sided_tinnitus_asymmetry",
+        "structured": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 15,
+          "fn": 1,
+          "n_pos": 19,
+          "n_neg": 15,
+          "sensitivity": 0.9473684210526315,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.7536078466345479,
+            0.99064824750947
+          ],
+          "sensitivity_cp": [
+            0.7397193458047858,
+            0.9986683711958205
+          ],
+          "specificity_wilson": [
+            0.7961107336956521,
+            1.0
+          ],
+          "specificity_cp": [
+            0.7819806390894659,
+            1.0
+          ]
+        },
+        "rule_v1": {
+          "tp": 8,
+          "fp": 2,
+          "tn": 17,
+          "fn": 10,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 0.4444444444444444,
+          "specificity": 0.8947368421052632,
+          "sensitivity_wilson": [
+            0.24559231101389126,
+            0.6628393057174837
+          ],
+          "sensitivity_cp": [
+            0.21530150738729983,
+            0.6924283410012437
+          ],
+          "specificity_wilson": [
+            0.686054495051583,
+            0.9706420586049034
+          ],
+          "specificity_cp": [
+            0.668623335543234,
+            0.9869878356282226
+          ]
+        },
+        "rule_v2": {
+          "tp": 16,
+          "fp": 0,
+          "tn": 19,
+          "fn": 2,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 0.8888888888888888,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.6719975513339578,
+            0.9689811315464172
+          ],
+          "sensitivity_cp": [
+            0.652879561391328,
+            0.9862487843356355
+          ],
+          "specificity_wilson": [
+            0.8318156346315496,
+            1.0
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      {
+        "dropped_rule": "vertigo",
+        "structured": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 15,
+          "fn": 1,
+          "n_pos": 19,
+          "n_neg": 15,
+          "sensitivity": 0.9473684210526315,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.7536078466345479,
+            0.99064824750947
+          ],
+          "sensitivity_cp": [
+            0.7397193458047858,
+            0.9986683711958205
+          ],
+          "specificity_wilson": [
+            0.7961107336956521,
+            1.0
+          ],
+          "specificity_cp": [
+            0.7819806390894659,
+            1.0
+          ]
+        },
+        "rule_v1": {
+          "tp": 10,
+          "fp": 2,
+          "tn": 17,
+          "fn": 8,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 0.5555555555555556,
+          "specificity": 0.8947368421052632,
+          "sensitivity_wilson": [
+            0.3371606942825164,
+            0.7544076889861088
+          ],
+          "sensitivity_cp": [
+            0.30757165899875616,
+            0.7846984926127001
+          ],
+          "specificity_wilson": [
+            0.686054495051583,
+            0.9706420586049034
+          ],
+          "specificity_cp": [
+            0.668623335543234,
+            0.9869878356282226
+          ]
+        },
+        "rule_v2": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 19,
+          "fn": 0,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.8241154494176252,
+            1.0
+          ],
+          "sensitivity_cp": [
+            0.8146980318621477,
+            1.0
+          ],
+          "specificity_wilson": [
+            0.8318156346315496,
+            1.0
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      {
+        "dropped_rule": "focal_neurologic_sign",
+        "structured": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 15,
+          "fn": 1,
+          "n_pos": 19,
+          "n_neg": 15,
+          "sensitivity": 0.9473684210526315,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.7536078466345479,
+            0.99064824750947
+          ],
+          "sensitivity_cp": [
+            0.7397193458047858,
+            0.9986683711958205
+          ],
+          "specificity_wilson": [
+            0.7961107336956521,
+            1.0
+          ],
+          "specificity_cp": [
+            0.7819806390894659,
+            1.0
+          ]
+        },
+        "rule_v1": {
+          "tp": 9,
+          "fp": 2,
+          "tn": 17,
+          "fn": 9,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 0.5,
+          "specificity": 0.8947368421052632,
+          "sensitivity_wilson": [
+            0.2903070395897999,
+            0.7096929604102
+          ],
+          "sensitivity_cp": [
+            0.26019058289509706,
+            0.7398094171049029
+          ],
+          "specificity_wilson": [
+            0.686054495051583,
+            0.9706420586049034
+          ],
+          "specificity_cp": [
+            0.668623335543234,
+            0.9869878356282226
+          ]
+        },
+        "rule_v2": {
+          "tp": 17,
+          "fp": 0,
+          "tn": 19,
+          "fn": 1,
+          "n_pos": 18,
+          "n_neg": 19,
+          "sensitivity": 0.9444444444444444,
+          "specificity": 1.0,
+          "sensitivity_wilson": [
+            0.7424220019799247,
+            0.9901250641690756
+          ],
+          "sensitivity_cp": [
+            0.7270564003266314,
+            0.9985944438326306
+          ],
+          "specificity_wilson": [
+            0.8318156346315496,
+            1.0
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      }
+    ],
+    "combined_rule_design": {
+      "description": "Replace the combined 'single-sided tinnitus AND audiometric asymmetry' rule with single-sided tinnitus alone; all other six rules unchanged.",
+      "structured": {
+        "tp": 19,
+        "fp": 2,
+        "tn": 13,
+        "fn": 0,
+        "n_pos": 19,
+        "n_neg": 15,
+        "sensitivity": 1.0,
+        "specificity": 0.8666666666666667,
+        "sensitivity_wilson": [
+          0.8318156346315496,
+          1.0
+        ],
+        "sensitivity_cp": [
+          0.8235330881930346,
+          1.0
+        ],
+        "specificity_wilson": [
+          0.6211750079348376,
+          0.9626395301086407
+        ],
+        "specificity_cp": [
+          0.5953973033966279,
+          0.9834240865599164
+        ]
+      },
+      "rule_v1": {
+        "tp": 10,
+        "fp": 3,
+        "tn": 16,
+        "fn": 8,
+        "n_pos": 18,
+        "n_neg": 19,
+        "sensitivity": 0.5555555555555556,
+        "specificity": 0.8421052631578947,
+        "sensitivity_wilson": [
+          0.3371606942825164,
+          0.7544076889861088
+        ],
+        "sensitivity_cp": [
+          0.30757165899875616,
+          0.7846984926127001
+        ],
+        "specificity_wilson": [
+          0.6243407235682331,
+          0.9447962896007217
+        ],
+        "specificity_cp": [
+          0.6042154487333258,
+          0.9661737509982353
+        ]
+      },
+      "rule_v2": {
+        "tp": 18,
+        "fp": 1,
+        "tn": 18,
+        "fn": 0,
+        "n_pos": 18,
+        "n_neg": 19,
+        "sensitivity": 1.0,
+        "specificity": 0.9473684210526315,
+        "sensitivity_wilson": [
+          0.8241154494176252,
+          1.0
+        ],
+        "sensitivity_cp": [
+          0.8146980318621477,
+          1.0
+        ],
+        "specificity_wilson": [
+          0.7536078466345479,
+          0.99064824750947
+        ],
+        "specificity_cp": [
+          0.7397193458047858,
+          0.9986683711958205
+        ]
+      }
+    },
+    "full": {
+      "structured": {
+        "tp": 19,
+        "fp": 0,
+        "tn": 15,
+        "fn": 0,
+        "n_pos": 19,
+        "n_neg": 15,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "sensitivity_wilson": [
+          0.8318156346315496,
+          1.0
+        ],
+        "sensitivity_cp": [
+          0.8235330881930346,
+          1.0
+        ],
+        "specificity_wilson": [
+          0.7961107336956521,
+          1.0
+        ],
+        "specificity_cp": [
+          0.7819806390894659,
+          1.0
+        ]
+      },
+      "rule_v1": {
+        "tp": 10,
+        "fp": 2,
+        "tn": 17,
+        "fn": 8,
+        "n_pos": 18,
+        "n_neg": 19,
+        "sensitivity": 0.5555555555555556,
+        "specificity": 0.8947368421052632,
+        "sensitivity_wilson": [
+          0.3371606942825164,
+          0.7544076889861088
+        ],
+        "sensitivity_cp": [
+          0.30757165899875616,
+          0.7846984926127001
+        ],
+        "specificity_wilson": [
+          0.686054495051583,
+          0.9706420586049034
+        ],
+        "specificity_cp": [
+          0.668623335543234,
+          0.9869878356282226
+        ]
+      },
+      "rule_v2": {
+        "tp": 18,
+        "fp": 0,
+        "tn": 19,
+        "fn": 0,
+        "n_pos": 18,
+        "n_neg": 19,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "sensitivity_wilson": [
+          0.8241154494176252,
+          1.0
+        ],
+        "sensitivity_cp": [
+          0.8146980318621477,
+          1.0
+        ],
+        "specificity_wilson": [
+          0.8318156346315496,
+          1.0
+        ],
+        "specificity_cp": [
+          0.8235330881930346,
+          1.0
+        ]
+      }
+    }
+  },
+  "extractor_ablation": {
+    "rule_v1": {
+      "tp": 10,
+      "fn": 8,
+      "fp": 2,
+      "tn": 17,
+      "sensitivity": 0.5555555555555556,
+      "specificity": 0.8947368421052632,
+      "sensitivity_cp": [
+        0.30757165899875616,
+        0.7846984926127001
+      ],
+      "specificity_cp": [
+        0.668623335543234,
+        0.9869878356282226
+      ],
+      "macro_f1": 0.7223214285714286,
+      "document_exact": 0.5945945945945946,
+      "urgency_changing_error_rate": 0.2702702702702703,
+      "historical_probe_hits_of_4": 3
+    },
+    "v2_full": {
+      "tp": 18,
+      "fn": 0,
+      "fp": 0,
+      "tn": 19,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "sensitivity_cp": [
+        0.8146980318621477,
+        1.0
+      ],
+      "specificity_cp": [
+        0.8235330881930346,
+        1.0
+      ],
+      "macro_f1": 0.9380507662835249,
+      "document_exact": 0.8378378378378378,
+      "urgency_changing_error_rate": 0.0,
+      "historical_probe_hits_of_4": 1
+    },
+    "v2_no_suppression": {
+      "tp": 18,
+      "fn": 0,
+      "fp": 2,
+      "tn": 17,
+      "sensitivity": 1.0,
+      "specificity": 0.8947368421052632,
+      "sensitivity_cp": [
+        0.8146980318621477,
+        1.0
+      ],
+      "specificity_cp": [
+        0.668623335543234,
+        0.9869878356282226
+      ],
+      "macro_f1": 0.9278234935562522,
+      "document_exact": 0.7837837837837838,
+      "urgency_changing_error_rate": 0.05405405405405406,
+      "historical_probe_hits_of_4": 3
+    },
+    "v2_no_cooccurrence": {
+      "tp": 17,
+      "fn": 1,
+      "fp": 0,
+      "tn": 19,
+      "sensitivity": 0.9444444444444444,
+      "specificity": 1.0,
+      "sensitivity_cp": [
+        0.7270564003266314,
+        0.9985944438326306
+      ],
+      "specificity_cp": [
+        0.8235330881930346,
+        1.0
+      ],
+      "macro_f1": 0.9261956975772765,
+      "document_exact": 0.8378378378378378,
+      "urgency_changing_error_rate": 0.02702702702702703,
+      "historical_probe_hits_of_4": 1
+    },
+    "v2_v1_cues": {
+      "tp": 11,
+      "fn": 7,
+      "fp": 0,
+      "tn": 19,
+      "sensitivity": 0.6111111111111112,
+      "specificity": 1.0,
+      "sensitivity_cp": [
+        0.3574512058930626,
+        0.8270141452102482
+      ],
+      "specificity_cp": [
+        0.8235330881930346,
+        1.0
+      ],
+      "macro_f1": 0.7556547619047619,
+      "document_exact": 0.6756756756756757,
+      "urgency_changing_error_rate": 0.1891891891891892,
+      "historical_probe_hits_of_4": 1
+    },
+    "v2c_clause_scoped": {
+      "tp": 18,
+      "fn": 0,
+      "fp": 0,
+      "tn": 19,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "sensitivity_cp": [
+        0.8146980318621477,
+        1.0
+      ],
+      "specificity_cp": [
+        0.8235330881930346,
+        1.0
+      ],
+      "macro_f1": 0.9380507662835249,
+      "document_exact": 0.8378378378378378,
+      "urgency_changing_error_rate": 0.0,
+      "historical_probe_hits_of_4": 4
+    }
+  },
+  "failure_modes": {
+    "rule_v1": {
+      "errors": [
+        {
+          "case_id": "T019",
+          "category": "colloquial",
+          "error_type": "false_negative",
+          "gold_urgent": true,
+          "predicted_urgent": false,
+          "gold_features": [
+            "sudden_hearing_loss",
+            "unilateral_sudden_symptom"
+          ],
+          "predicted_features": [],
+          "note": "After the flight my right ear stopped working and won't come back."
+        },
+        {
+          "case_id": "T020",
+          "category": "ambiguous",
+          "error_type": "false_negative",
+          "gold_urgent": true,
+          "predicted_urgent": false,
+          "gold_features": [
+            "rapidly_progressive_loss",
+            "unilateral_sudden_symptom"
+          ],
+          "predicted_features": [],
+          "note": "Over the last two days the hearing in one ear has faded quickly."
+        },
+        {
+          "case_id": "T021",
+          "category": "ambiguous",
+          "error_type": "false_positive",
+          "gold_urgent": false,
+          "predicted_urgent": true,
+          "gold_features": [],
+          "predicted_features": [
+            "sudden_hearing_loss"
+          ],
+          "note": "History of sudden hearing loss ten years ago, fully recovered; now only stable chronic tinnitus."
+        },
+        {
+          "case_id": "T022",
+          "category": "typical",
+          "error_type": "false_negative",
+          "gold_urgent": true,
+          "predicted_urgent": false,
+          "gold_features": [
+            "sudden_hearing_loss",
+            "unilateral_sudden_symptom",
+            "single_sided_tinnitus"
+          ],
+          "predicted_features": [],
+          "note": "Sudden right-sided hearing loss since this morning with tinnitus."
+        },
+        {
+          "case_id": "T023",
+          "category": "typical",
+          "error_type": "false_negative",
+          "gold_urgent": true,
+          "predicted_urgent": false,
+          "gold_features": [
+            "sudden_hearing_loss",
+            "unilateral_sudden_symptom",
+            "aural_fullness_acute_onset"
+          ],
+          "predicted_features": [],
+          "note": "New left-ear hearing drop over the past day with fullness."
+        },
+        {
+          "case_id": "T031",
+          "category": "colloquial",
+          "error_type": "false_negative",
+          "gold_urgent": true,
+          "predicted_urgent": false,
+          "gold_features": [
+            "sudden_hearing_loss",
+            "unilateral_sudden_symptom",
+            "aural_fullness_acute_onset"
+          ],
+          "predicted_features": [],
+          "note": "One ear conked out this morning and feels plugged."
+        },
+        {
+          "case_id": "T032",
+          "category": "colloquial",
+          "error_type": "false_negative",
+          "gold_urgent": true,
+          "predicted_urgent": false,
+          "gold_features": [
+            "sudden_hearing_loss",
+            "unilateral_sudden_symptom"
+          ],
+          "predicted_features": [],
+          "note": "Everything went muffled on the right after I got off the plane."
+        },
+        {
+          "case_id": "T034",
+          "category": "colloquial",
+          "error_type": "false_negative",
+          "gold_urgent": true,
+          "predicted_urgent": false,
+          "gold_features": [
+            "sudden_hearing_loss",
+            "unilateral_sudden_symptom",
+            "vertigo"
+          ],
+          "predicted_features": [],
+          "note": "Felt dizzy and my hearing cut out on one side."
+        },
+        {
+          "case_id": "T035",
+          "category": "ambiguous",
+          "error_type": "false_negative",
+          "gold_urgent": true,
+          "predicted_urgent": false,
+          "gold_features": [
+            "rapidly_progressive_loss",
+            "unilateral_sudden_symptom"
+          ],
+          "predicted_features": [],
+          "note": "Progressive drop over a couple of days, right side worse."
+        },
+        {
+          "case_id": "T037",
+          "category": "ambiguous",
+          "error_type": "false_positive",
+          "gold_urgent": false,
+          "predicted_urgent": true,
+          "gold_features": [],
+          "predicted_features": [
+            "sudden_hearing_loss"
+          ],
+          "note": "History of a sudden loss years ago, resolved; now stable tinnitus."
+        }
+      ],
+      "by_category": {
+        "ambiguous": {
+          "tp": 1,
+          "fn": 2,
+          "n_pos": 3,
+          "sensitivity": 0.3333333333333333
+        },
+        "colloquial": {
+          "tp": 3,
+          "fn": 4,
+          "n_pos": 7,
+          "sensitivity": 0.42857142857142855
+        },
+        "negation": {
+          "tp": 0,
+          "fn": 0,
+          "n_pos": 0,
+          "sensitivity": null
+        },
+        "typical": {
+          "tp": 6,
+          "fn": 2,
+          "n_pos": 8,
+          "sensitivity": 0.75
+        }
+      },
+      "missed_by_feature": {
+        "sudden_hearing_loss": {
+          "support": 9,
+          "hit": 2,
+          "missed": 7,
+          "recall": 0.2222222222222222
+        },
+        "rapidly_progressive_loss": {
+          "support": 4,
+          "hit": 2,
+          "missed": 2,
+          "recall": 0.5
+        },
+        "unilateral_sudden_symptom": {
+          "support": 15,
+          "hit": 6,
+          "missed": 9,
+          "recall": 0.4
+        },
+        "aural_fullness_acute_onset": {
+          "support": 4,
+          "hit": 2,
+          "missed": 2,
+          "recall": 0.5
+        },
+        "single_sided_tinnitus": {
+          "support": 5,
+          "hit": 3,
+          "missed": 2,
+          "recall": 0.6
+        },
+        "asymmetric_hearing": {
+          "support": 2,
+          "hit": 2,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "vertigo": {
+          "support": 4,
+          "hit": 3,
+          "missed": 1,
+          "recall": 0.75
+        },
+        "focal_neurologic_sign": {
+          "support": 1,
+          "hit": 1,
+          "missed": 0,
+          "recall": 1.0
+        }
+      }
+    },
+    "rule_v2": {
+      "errors": [],
+      "by_category": {
+        "ambiguous": {
+          "tp": 3,
+          "fn": 0,
+          "n_pos": 3,
+          "sensitivity": 1.0
+        },
+        "colloquial": {
+          "tp": 7,
+          "fn": 0,
+          "n_pos": 7,
+          "sensitivity": 1.0
+        },
+        "negation": {
+          "tp": 0,
+          "fn": 0,
+          "n_pos": 0,
+          "sensitivity": null
+        },
+        "typical": {
+          "tp": 8,
+          "fn": 0,
+          "n_pos": 8,
+          "sensitivity": 1.0
+        }
+      },
+      "missed_by_feature": {
+        "sudden_hearing_loss": {
+          "support": 9,
+          "hit": 9,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "rapidly_progressive_loss": {
+          "support": 4,
+          "hit": 4,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "unilateral_sudden_symptom": {
+          "support": 15,
+          "hit": 14,
+          "missed": 1,
+          "recall": 0.9333333333333333
+        },
+        "aural_fullness_acute_onset": {
+          "support": 4,
+          "hit": 4,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "single_sided_tinnitus": {
+          "support": 5,
+          "hit": 3,
+          "missed": 2,
+          "recall": 0.6
+        },
+        "asymmetric_hearing": {
+          "support": 2,
+          "hit": 2,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "vertigo": {
+          "support": 4,
+          "hit": 4,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "focal_neurologic_sign": {
+          "support": 1,
+          "hit": 1,
+          "missed": 0,
+          "recall": 1.0
+        }
+      }
+    },
+    "medgemma": {
+      "by_category": {
+        "ambiguous": {
+          "hit": 2,
+          "missed": 1,
+          "n_pos": 3,
+          "sensitivity": 0.6666666666666666
+        },
+        "colloquial": {
+          "hit": 5,
+          "missed": 2,
+          "n_pos": 7,
+          "sensitivity": 0.7142857142857143
+        },
+        "negation": {
+          "hit": 0,
+          "missed": 0,
+          "n_pos": 0,
+          "sensitivity": null
+        },
+        "typical": {
+          "hit": 7,
+          "missed": 1,
+          "n_pos": 8,
+          "sensitivity": 0.875
+        }
+      },
+      "missed_by_feature": {
+        "sudden_hearing_loss": {
+          "support": 9,
+          "hit": 6,
+          "missed": 3,
+          "recall": 0.6666666666666666
+        },
+        "rapidly_progressive_loss": {
+          "support": 4,
+          "hit": 3,
+          "missed": 1,
+          "recall": 0.75
+        },
+        "unilateral_sudden_symptom": {
+          "support": 15,
+          "hit": 9,
+          "missed": 6,
+          "recall": 0.6
+        },
+        "aural_fullness_acute_onset": {
+          "support": 4,
+          "hit": 2,
+          "missed": 2,
+          "recall": 0.5
+        },
+        "single_sided_tinnitus": {
+          "support": 5,
+          "hit": 4,
+          "missed": 1,
+          "recall": 0.8
+        },
+        "asymmetric_hearing": {
+          "support": 2,
+          "hit": 2,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "vertigo": {
+          "support": 4,
+          "hit": 4,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "focal_neurologic_sign": {
+          "support": 1,
+          "hit": 1,
+          "missed": 0,
+          "recall": 1.0
+        }
+      },
+      "note": "Case-level MedGemma predictions were not retained in the archived aggregate run; missed counts are derived from stored recall and support (and per-category sensitivity), both from llm_extractor_eval.json."
+    }
+  },
+  "bootstrap": {
+    "rule_v1": {
+      "n_boot": 10000,
+      "seed": 20261222,
+      "macro_f1_point": 0.7223214285714286,
+      "macro_f1_ci": [
+        0.5505073020010679,
+        0.866097197574682
+      ],
+      "e2e_sensitivity_ci": [
+        0.3157894736842105,
+        0.782608695652174
+      ],
+      "e2e_specificity_ci": [
+        0.7333333333333333,
+        1.0
+      ]
+    },
+    "rule_v2": {
+      "n_boot": 10000,
+      "seed": 20261222,
+      "macro_f1_point": 0.9380507662835249,
+      "macro_f1_ci": [
+        0.8653687641723355,
+        0.982051282051282
+      ],
+      "e2e_sensitivity_ci": [
+        1.0,
+        1.0
+      ],
+      "e2e_specificity_ci": [
+        1.0,
+        1.0
+      ]
+    },
+    "medgemma": {
+      "computable": false,
+      "reason": "No case-level MedGemma predictions were archived; bootstrap needs them."
+    }
+  },
+  "prevalence_illustration": [
+    {
+      "prevalence": 0.001,
+      "system": "rule_v1",
+      "sensitivity": 0.5555555555555556,
+      "specificity": 0.8947368421052632,
+      "ppv": 0.005255296785971124,
+      "npv": 0.9995030178586609,
+      "missed_urgent_per_1000": 0.4444444444444444,
+      "false_alarms_per_1000": 105.1578947368421
+    },
+    {
+      "prevalence": 0.001,
+      "system": "medgemma",
+      "sensitivity": 0.7777777777777778,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 0.9997776048037362,
+      "missed_urgent_per_1000": 0.2222222222222222,
+      "false_alarms_per_1000": 0.0
+    },
+    {
+      "prevalence": 0.001,
+      "system": "rule_v2",
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 1.0,
+      "missed_urgent_per_1000": 0.0,
+      "false_alarms_per_1000": 0.0
+    },
+    {
+      "prevalence": 0.01,
+      "system": "rule_v1",
+      "sensitivity": 0.5555555555555556,
+      "specificity": 0.8947368421052632,
+      "ppv": 0.050612679808204594,
+      "npv": 0.9950075543585364,
+      "missed_urgent_per_1000": 4.444444444444445,
+      "false_alarms_per_1000": 104.21052631578947
+    },
+    {
+      "prevalence": 0.01,
+      "system": "medgemma",
+      "sensitivity": 0.7777777777777778,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 0.9977603583426652,
+      "missed_urgent_per_1000": 2.2222222222222223,
+      "false_alarms_per_1000": 0.0
+    },
+    {
+      "prevalence": 0.01,
+      "system": "rule_v2",
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 1.0,
+      "missed_urgent_per_1000": 0.0,
+      "false_alarms_per_1000": 0.0
+    },
+    {
+      "prevalence": 0.05,
+      "system": "rule_v1",
+      "sensitivity": 0.5555555555555556,
+      "specificity": 0.8947368421052632,
+      "ppv": 0.2173913043478261,
+      "npv": 0.9745222929936306,
+      "missed_urgent_per_1000": 22.22222222222222,
+      "false_alarms_per_1000": 100.0
+    },
+    {
+      "prevalence": 0.05,
+      "system": "medgemma",
+      "sensitivity": 0.7777777777777778,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 0.9884393063583815,
+      "missed_urgent_per_1000": 11.11111111111111,
+      "false_alarms_per_1000": 0.0
+    },
+    {
+      "prevalence": 0.05,
+      "system": "rule_v2",
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 1.0,
+      "missed_urgent_per_1000": 0.0,
+      "false_alarms_per_1000": 0.0
+    },
+    {
+      "prevalence": 0.1,
+      "system": "rule_v1",
+      "sensitivity": 0.5555555555555556,
+      "specificity": 0.8947368421052632,
+      "ppv": 0.36964980544747084,
+      "npv": 0.94769442532691,
+      "missed_urgent_per_1000": 44.44444444444444,
+      "false_alarms_per_1000": 94.73684210526315
+    },
+    {
+      "prevalence": 0.1,
+      "system": "medgemma",
+      "sensitivity": 0.7777777777777778,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 0.9759036144578312,
+      "missed_urgent_per_1000": 22.22222222222222,
+      "false_alarms_per_1000": 0.0
+    },
+    {
+      "prevalence": 0.1,
+      "system": "rule_v2",
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 1.0,
+      "missed_urgent_per_1000": 0.0,
+      "false_alarms_per_1000": 0.0
+    }
+  ],
+  "contract_verification": {
+    "otology": {
+      "n_features": 8,
+      "n_assignments": 256,
+      "rule_firing_assignments": 253,
+      "decision_violations": 0,
+      "gate_violations": 0,
+      "monotonicity_violations": 0,
+      "order_invariance_violations": 0,
+      "n_rule_order_permutations_checked": 5040,
+      "n_assignments_for_order_check": 12,
+      "all_properties_hold": true
+    },
+    "illustrative_extension": {
+      "name": "BE-FAST illustrative stroke path (NOT EVALUATED; design spec only)",
+      "domain": "acute stroke (illustrative extension; no data evaluated)",
+      "evaluated": false,
+      "verification": {
+        "n_features": 6,
+        "n_assignments": 64,
+        "rule_firing_assignments": 56,
+        "decision_violations": 0,
+        "gate_violations": 0,
+        "monotonicity_violations": 0,
+        "order_invariance_violations": 0,
+        "n_rule_order_permutations_checked": 24,
+        "n_assignments_for_order_check": 64,
+        "all_properties_hold": true
+      }
+    }
+  }
+}

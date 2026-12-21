@@ -1,0 +1,39 @@
+# SAFE-EAR contract extension specification (design scaffolding only).
+#
+# The engine in code/src/contract.py is domain-neutral: a SafetyContract is a
+# boolean feature schema plus a disjunction of deterministic conjunction rules.
+# The evaluated instance is the otology contract in safety.RED_FLAG_RULES.
+#
+# The second specification below is an *illustrative, non-evaluated* sketch for
+# a different time-critical pathway (acute stroke, BE-FAST concepts). It exists
+# to show the interface a future domain validation study would populate. It has
+# NOT been implemented as a clinical layer, NOT been reviewed by clinicians, and
+# NO data or performance result exist for it. Do not cite it as a result.
+version: 1
+contracts:
+  - contract:
+      name: "BE-FAST illustrative stroke path (NOT EVALUATED; design spec only)"
+      domain: "acute stroke (illustrative extension; no data evaluated)"
+      evaluated: false
+      feature_keys:
+        - balance_loss
+        - visual_change
+        - facial_droop
+        - arm_weakness
+        - speech_difficulty
+        - symptom_onset_known_within_window
+      rules:
+        - name: "facial_droop"
+          required: [facial_droop]
+          purpose: "focal motor sign"
+        - name: "arm_weakness"
+          required: [arm_weakness]
+          purpose: "focal motor sign"
+        - name: "speech_difficulty"
+          required: [speech_difficulty]
+          purpose: "focal cortical/brainstem sign"
+        - name: "balance_or_visual_with_other_sign"
+          required: [balance_loss, facial_droop]
+          purpose: "illustrative conjunction; clinical appropriateness not reviewed"
+      urgent_message: "URGENT (illustrative spec only; not a validated pathway)."
+      routine_message: "Routine (illustrative spec only; not a validated pathway)."

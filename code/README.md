@@ -32,7 +32,12 @@ including how to obtain the two national surveys.
   extractor (`src/llm_medgemma.py`, `google/medgemma-4b-it`). A **unified runner**
   (`src/run_llm_eval.py`) scores the rule-based references *and* MedGemma through
   one harness (end-to-end recall **naive 56% → MedGemma 78% → tuned 100%**);
-  tests in `src/test_safety.py` and `src/test_llm_medgemma.py`. See
+  tests in `src/test_safety.py`, `src/test_llm_medgemma.py` and
+  `src/test_contract.py`. The JBI revision adds a domain-neutral contract engine
+  (`src/contract.py`), post hoc ablation variants (`src/contract_variants.py`),
+  and a supplementary-analysis runner (`src/run_supplementary_analysis.py`: exact
+  CIs, exact McNemar, rule/extractor ablations, failure-mode decomposition,
+  bootstrap, prevalence arithmetic, exhaustive contract verification). See
   `notebooks/medgemma_eval_colab.ipynb` to reproduce the MedGemma row on a free GPU.
 
 ---
@@ -195,9 +200,30 @@ misses.
 
 ```bash
 python src/test_safety.py        # sensitivity/specificity/over-referral + caveat
+python src/test_contract.py      # exhaustive monotone-override + ablation tests
 python src/llm_eval.py           # per-field extraction-metric self-check
 python src/run_pipeline.py --config config/study_config.yaml   # synthetic smoke test
 ```
+
+### Reproducing the Paper B (SAFE-EAR) tables and supplementary analyses
+
+All Paper B numbers trace to archived JSONs in `../paper02/outputs/` (no model
+call needed for the rule-based tables):
+
+```bash
+python src/run_redflag_eval.py --out ../paper02/outputs/redflag_eval.json \
+    --latex-dir ../paper02/tables
+python src/run_extraction_eval.py --out ../paper02/outputs/extraction_eval.json \
+    --latex ../paper02/tables/table_extraction.tex
+python src/make_paper_tables.py                # by-category, per-feature, probe tables
+python src/run_supplementary_analysis.py       # S5–S8 + main ablation table + JSON
+python -m pytest -q src                        # 30 tests
+```
+
+`config/contract_extension_spec.yaml` holds an explicitly **unevaluated**
+illustrative BE-FAST stroke extension spec used only to show the generic
+contract interface (see `src/contract.py`, `load_contract_spec`). It is not a
+clinical result.
 
 ## What is not included (by design)
 

@@ -1,0 +1,6 @@
+Highlights
+- Contract separates deterministic referral rules from fallible LLM extraction.
+- On 37 free-text notes, red-flag recall was 56%, 78%, and 100% across extractors.
+- Monotone override verified exhaustively over all 256 feature vectors.
+- Combined tinnitus+asymmetry rule cut over-referral in structured cases.
+- Residual risk sits in extraction; real-note validation remains prospective.

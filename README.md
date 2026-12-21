@@ -68,7 +68,7 @@ imprecise, and it strengthened after excluding middle-ear pathology.
 
 ---
 
-## Paper B — SAFE-EAR (`paper02/`, → *Journal of the American Medical Informatics Association*, JAMIA)
+## Paper B — SAFE-EAR (`paper02/`, → *Journal of Biomedical Informatics*, JBI)
 
 ### Core idea
 When an LLM assists otology documentation/triage, a low model score must **never**
@@ -97,7 +97,14 @@ recall depends on the _extraction_ step rather than the rule layer**.
    reduces implementation circularity — but cases, labels, schema, and adapter
    remain author-defined, so this is **not external validation**, and with only 18
    urgent notes it is a descriptive comparison, **not a model ranking**.
-4. **Fully reproducible open release** — rules, benchmark, schema-to-feature
+4. **Rigor and ablations package** — exhaustive verification of the monotone
+   override over all 256 feature vectors, exact Clopper–Pearson CIs, paired
+   exact McNemar test for rule v1 vs v2 (p = 0.109), case-level bootstrap for
+   macro-F1, leave-one-rule-out and combined-rule ablation, post hoc v2
+   component ablation and clause-scoped v2c design probe, failure-mode
+   decomposition, illustrative prevalence arithmetic, and a domain-neutral
+   contract engine with an explicitly unevaluated extension spec.
+5. **Fully reproducible open release** — rules, benchmark, schema-to-feature
    adapter, metrics, the MedGemma runner, and a **free-GPU notebook** that
    reproduces the MedGemma row. The 4/18 MedGemma misses motivate (but do not
    validate) mandatory clinician verification; the decisive next study is a locked,
@@ -106,17 +113,29 @@ recall depends on the _extraction_ step rather than the rule layer**.
 
 ### Submission-ready artifacts
 
-- `paper02/main.tex` — JAMIA *Research and Applications* format: 16 pages,
-  3,493-word body (limit 4,000), **4 tables + 1 figure** (limits 4 / 6),
-  structured abstract (174 words), Vancouver-numbered references.
-- `paper02/supplement.tex` — online-only supplement (Supplementary Tables S1–S4: the
-  operational rule specification, per-feature metrics, extraction prompt and a post hoc
-  historical-context probe), kept out of the 4-table main count.
-- `paper02/cover_letter.md`, `paper02/SUBMISSION_CHECKLIST.md`,
-  `paper02/checklists/TRIPOD-AI_checklist.md`, and `paper02/CONTRIBUTION_AUDIT.md`
-  (claim boundary: what is and is not supported).
-- 12 references, each verified against Crossref (DOI) or its source page, and each
+- `paper02/main.tex` — JBI *Research Paper* format: 25 pages, 4,277-word body
+  (limit 6,000), **6 tables + 1 figure** (limit 8 displays), structured abstract
+  (265 words), Statement of Significance, 29 numbered references with DOIs, and
+  a dedicated Elsevier generative-AI declaration section.
+- `paper02/supplement.tex` — online-only supplement (Supplementary Tables S1–S8:
+  rule specification, per-feature metrics, extraction prompt, historical-context
+  probe + v2c, exact CIs, rule ablation, failure modes, illustrative prevalence
+  arithmetic).
+- `paper02/cover_letter.md` / `.pdf`, `paper02/title_page.pdf`,
+  `paper02/graphical_abstract.png` / `.pdf`, `paper02/highlights.txt`,
+  `paper02/SUBMISSION_CHECKLIST.md`, `paper02/JOURNAL_SELECTION.md`,
+  `paper02/checklists/TRIPOD-AI_checklist.md` and
+  `paper02/checklists/TRIPOD-LLM_checklist.md`, and
+  `paper02/CONTRIBUTION_AUDIT.md` (claim boundary: what is and is not supported).
+- 29 references, each verified against Crossref (DOI) or its source page, and each
   cited in the text.
+
+> **JAMIA desk rejection (2026-12-22).** The previous submission
+> (`amiajnl-2026-021972`) was declined without external review on 2026-12-21
+> 18:49 UTC. The paper is now re-targeted to JBI (Elsevier; SCIE; hybrid with a
+> ₩0 subscription route; single anonymized review) with substantial new analyses
+> and JBI formatting. See `paper02/JOURNAL_SELECTION.md` and
+> `paper02/SUBMISSION_CHECKLIST.md`.
 
 ---
 
@@ -131,7 +150,7 @@ recall depends on the _extraction_ step rather than the rule layer**.
 | **Headline result** | Stress → **tinnitus OR 1.42** vs. **better-ear hearing loss OR 1.18**: a contrast of degree, with the threshold result sensitive to middle-ear exclusion | Structured rule coverage 19/19 (spec. 15/15); end-to-end recall **naive 56% → MedGemma 78% → in-sample tuned 100%** → **residual risk sits in extraction** |
 | **Role of AI** | None in the empirical result; prospective cross-national validation is separated from completed analyses | AI/LLM extraction **is the subject**; a real MedGemma eval is executed as an **authorship-independent stress test** (not external validation) |
 | **Claim discipline** | Association, **not** causation or prevention | Benchmark 100% is in-sample, **not** a deployment guarantee; 18 urgent notes support no model ranking |
-| **Target venue** | *American Journal of Audiology* (SCIE) | *Journal of the American Medical Informatics Association*, JAMIA (SCIE) |
+| **Target venue** | *American Journal of Audiology* (SCIE) | *Journal of Biomedical Informatics*, JBI (SCIE; Elsevier, ₩0 subscription route) |
 
 **In one line:** *Paper A* reports that perceived stress is associated more
 strongly with the tinnitus **symptom** than with better-ear hearing loss, without
@@ -161,7 +180,7 @@ is *how to make it safe*.
 | Folder | What it contains |
 |--------|------------------|
 | `paper/`   | **Paper A (STARS)** — LaTeX manuscript (sections, bibliography, tables, TikZ figures), standalone title page, supplement, STROBE checklist, cover letter, submission checklist, and compiled PDFs: the empirical stress–tinnitus–threshold survey study. |
-| `paper02/` | **Paper B (SAFE-EAR)** — LaTeX manuscript, online supplement, auto-generated result tables, result JSONs, TRIPOD+AI checklist, cover letter, submission checklist, contribution audit, and compiled PDFs: the deterministic referral-safety layer, open benchmark, and the executed MedGemma evaluation. |
+| `paper02/` | **Paper B (SAFE-EAR)** — LaTeX manuscript, online supplement, auto-generated result tables, result JSONs, TRIPOD+AI and TRIPOD-LLM checklists, cover letter, title page, graphical abstract, highlights, journal-selection note, submission checklist, contribution audit, and compiled PDFs: the deterministic referral-safety layer, open benchmark, and the executed MedGemma evaluation. |
 | `code/`    | Reproducible pipeline shared by both papers: survey-weighted KNHANES/NHANES analysis (Paper A) and the red-flag safety layer, open benchmark, extractors, MedGemma runner, and evaluation harness (Paper B), with tests. See `code/notebooks/` for the free-GPU MedGemma reproduction notebook. |
 | `ppt/`     | English and Korean presentation decks (`pptxgenjs` source scripts + built `.pptx`). |
 
@@ -181,7 +200,6 @@ cd paper && pdflatex "\def\BLIND{}\input{main.tex}"
 
 **Pre-submission status (last full rebuild):** all PDFs compile with no overfull
 boxes and no undefined references; Paper A 30 pp (AJA suggested limit 40 pp),
-Paper B 16 pp (JAMIA body limit 4,000 words); every table and figure fits within
-the text width. Journal limits are taken from the AJA author instructions
-(v3.5) and the JAMIA General Instructions (checked 2026-12-17); re-check both at
-submission time.
+Paper B 25 pp (JBI body limit 6,000 words). Journal limits are taken from the AJA
+author instructions (v3.5) and the JBI Guide for Authors (checked 2026-12-22);
+re-check both at submission time.

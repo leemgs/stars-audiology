@@ -2,10 +2,12 @@
 
 Reporting checklist for the AI/extraction + deterministic-safety component,
 following the TRIPOD+AI statement (Collins et al., 2024). This checklist covers
-the **realized** content of the SAFE-EAR paper (`../main.tex`): a deterministic,
-guideline-informed red-flag safety layer over schema-constrained clinical-text
-extraction, evaluated on an open 71-case benchmark with two reproducible
-rule-based extractors and an executed MedGemma-4B comparison.
+the **realized** content of the SAFE-EAR paper (`../main.tex`, JBI revision
+2026-12-22): a deterministic, guideline-informed red-flag safety layer over
+schema-constrained clinical-text extraction, evaluated on an open 71-case
+benchmark with two reproducible rule-based extractors and an executed
+MedGemma-4B comparison. The companion TRIPOD-LLM checklist
+(`TRIPOD-LLM_checklist.md`) covers the LLM-specific items.
 
 > **Scope note.** The two research *risk-stratification prediction models*
 > (tinnitus presence; audiometric hearing loss, with AUROC/AUPRC/calibration)
