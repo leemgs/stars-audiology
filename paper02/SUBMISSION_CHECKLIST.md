@@ -14,14 +14,14 @@ Fees cross-checked against the official Elsevier APC price list (prices as of
 | Requirement | JBI rule | This manuscript |
 |---|---|---|
 | Article type | Research Paper (original research); methodological novelty with general applicability and comparison with current approaches | original research method + benchmark; comparison of three extractors |
-| Main-text length | ≤6,000 words (Introduction, Related Work, Methods, Results, Discussion, Conclusion) | 4,277 words (Introduction–Conclusion; excludes abstract, references, tables, figures, captions, declarations) |
-| Structured abstract | ≤300 words: Objective, Methods, Results, Conclusion | 265 words, same four headings |
-| Keywords | 1–7 keywords | 6 keywords (MeSH-style) |
+| Main-text length | ≤6,000 words (Introduction, Related Work, Methods, Results, Discussion, Conclusion) | 5,534 words (Introduction–Conclusion; excludes abstract, references, tables, figures, captions, declarations) |
+| Structured abstract | ≤300 words: Objective, Methods, Results, Conclusion | 272 words, same four headings |
+| Keywords | 1–7 keywords; avoid multi-word keywords using "and" or "of" | 6 keywords (Natural Language Processing; Large Language Models; Patient Safety; Referral; Otolaryngology; Clinical Decision Support) |
 | Statement of Significance | at end of Introduction: table with Problem or Issue; What is Already Known; What this Paper Adds; Who would benefit; ≤150 words | included as Table 1 (≤150 words) |
 | Displays | total figures + tables ≤8 | 1 figure + 6 tables = 7 |
-| Graphical abstract | required at submission; ≥1328 px wide, longest side horizontal, readable at 13 cm; separate file | `graphical_abstract.png` (1600×900) and `.pdf` |
-| Cover letter | separate file; short (<1 page); aim/findings; fit to aims & scope; novelty/implications; no funding/declarations/suggested reviewers | `cover_letter.md` / `cover_letter.pdf` |
-| Declaration of Competing Interest | required; Elsevier declarations tool (.docx) at submission | statement in manuscript ("None declared"); portal declaration to complete |
+| Graphical abstract | required at submission; ≥1328 px wide, longest side horizontal, readable at 13 cm; separate file; preferred formats TIFF, EPS, PDF or MS Office | `graphical_abstract.pdf` (vector, preferred upload) and `graphical_abstract.png` (1600×900) |
+| Cover letter | separate file; short (<1 page); aim/findings; fit to aims & scope; novelty/implications; no funding/declarations/suggested reviewers | `cover_letter.md` / `cover_letter.pdf` — no mention of any prior journal decision (general non-duplicate statement only) |
+| Declaration of Competing Interest | required; Elsevier declarations tool (.docx) at submission | statement in manuscript and title page ("The author declares that he has no known competing financial interests..."); standalone `declaration_of_competing_interest.docx` prepared; complete the portal declaration |
 | Title page | title; author names; affiliations (institution, city, country, full postal address); corresponding author e-mail; ORCID if available | included on p.1 and as standalone `title_page.pdf` |
 | Structure | Introduction, Related Work, Methods, Results, Discussion, Conclusion; Conclusion states applicability | matches; applicability sentence at end of Conclusion |
 | References | no strict style at submission; consistent; numbered in square brackets in order; DOI where available | 29 references, numbered in order of first citation, with DOIs/URLs |
@@ -39,24 +39,29 @@ Fees cross-checked against the official Elsevier APC price list (prices as of
 - [x] `supplement.pdf` — online-only supplement, Tables S1–S8 (8 pp, 0 overfull).
 - [x] `supplement.tex` — supplement source.
 - [x] `main_blinded.pdf` — optional masked build (25 pp), identifier scan clean (kept only if requested).
-- [x] `cover_letter.md` — dated 2026-12-22; JBI cover letter (fit, novelty, related manuscript, prior decline disclosure, subscription route).
-- [x] `title_page.pdf` — standalone title page.
-- [x] `graphical_abstract.png` / `graphical_abstract.pdf` — required graphical abstract (1600×900 px).
+- [x] `cover_letter.md` — dated 2026-12-22; JBI cover letter (fit, novelty, companion-study separation, subscription route; no mention of any prior journal decision).
+- [x] `title_page.pdf` — standalone title page (funding, ethics, CRediT, competing-interest statement; no acknowledgements on title page per JBI guide).
+- [x] `graphical_abstract.png` / `graphical_abstract.pdf` — required graphical abstract (1600×900 px; text inside boxes, no overflow).
 - [x] `highlights.txt` — optional 5 bullets, each ≤85 characters.
-- [x] `checklists/TRIPOD-AI_checklist.md` — TRIPOD+AI item-by-item checklist.
-- [x] `checklists/TRIPOD-LLM_checklist.md` — TRIPOD-LLM item-by-item checklist (honest partial/n-a marks).
+- [x] `checklists/TRIPOD-AI_checklist.md` / `.pdf` — TRIPOD+AI item-by-item checklist.
+- [x] `checklists/TRIPOD-LLM_checklist.md` / `.pdf` — TRIPOD-LLM item-by-item checklist (honest partial/n-a marks).
+- [x] `declaration_of_competing_interest.docx` — standalone Declaration of Competing Interest (Elsevier format, no signature required).
+- [x] `statement_of_significance.tex` / `statement_of_significance.pdf` — standalone Statement of Significance (required EM item).
+- [x] `response_to_prior_review.tex` — response document for the previous editorial decision (no reviewer comments were received).
 - [x] `outputs/supplementary_analysis.json` — exact CIs, paired test, ablations, failure modes, bootstrap, prevalence arithmetic, contract verification.
 - [x] `tables/` — auto-generated tables: main Tables 2–6; Supplementary Tables S1–S8.
 - [x] `JOURNAL_SELECTION.md` — verified comparison of zero-fee SCIE medical informatics candidates with official URLs.
 
-## Still to do in the submission portal (author input)
+## Submission portal — completed 2026-12-22 (Manuscript JBI-26-4966)
 
-- [ ] Create an Elsevier Editorial Manager account for JBI (not yet created) with **leemgs@g.skku.edu** as the corresponding e-mail so the manuscript, account and cover letter match. If another address is preferred, change all occurrences consistently first (title page, byline, declarations, cover letter, `SUBMISSION_FIELDS.md`).
-- [ ] Complete the Elsevier **Declaration of Competing Interest** declarations tool and upload the generated .docx (or paste the statement) at submission.
-- [ ] Select article type **Research Paper**; select the **subscription** publishing route after acceptance (do **not** select open access; that is the only step where an APC could arise).
-- [ ] Convert checklists to PDF if the portal asks for PDF uploads.
+- [x] Created the JBI Editorial Manager registration via Elsevier Identity with **leemgs@g.skku.edu** verified on the account (username `leemgs@gmail.com`) and ORCID 0000-0003-1845-7132 linked ("ORCID authenticated by owner").
+- [x] Uploaded `declaration_of_competing_interest.docx` as item type **Declaration of competing interests**.
+- [x] Selected article type **Original Research** (the EM entry for a JBI research paper) and the **subscription** publishing option in Elsevier Publishing Options — order summary "Subscription publication in Journal of Biomedical Informatics — Nothing to pay" (₩0); Open Access not selected.
+- [x] Converted TRIPOD+AI and TRIPOD-LLM checklists to PDF and uploaded as **Supplementary material**, with `supplement_JBI.pdf`.
+- [x] Uploaded `statement_of_significance_JBI.pdf` (required EM item), `graphical_abstract.pdf`, `cover_letter_JBI.pdf`, and `response_to_reviewers_JBI.pdf` (the portal asks for a response file because the previous-rejection question was answered Yes: JAMIA, amiajnl-2026-021972, declined without external review).
+- [x] Approved the built submission PDF (34 pp proof) — confirmation e-mail `JBI-26-4966 - Confirming your submission to Journal of Biomedical Informatics` (2026-12-22 07:55 KST), status **Submitted to Journal**. See `submission_evidence/JBI_SUBMISSION_RECORD.md`.
 - [ ] Optional: deposit the repository snapshot on Zenodo/Figshare and add the DOI + commit hash to the Data Availability Statement; JBI encourages data citation.
-- [ ] Optional: convert Tables 1–6 and Figure 1 to separate editable files if the portal requests them; the LaTeX source is uploaded with the PDF.
+- [ ] At revision, upload the LaTeX source files when requested (`SAFE-EAR_JBI_LaTeX_source.zip` is ready).
 
 ## Scientific claim audit
 

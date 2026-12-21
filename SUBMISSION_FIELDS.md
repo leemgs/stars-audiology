@@ -73,16 +73,17 @@ JAMIA desk rejection).
 
 ## Paper B — *Journal of Biomedical Informatics* (JBI, Elsevier)
 
-> **Status (2026-12-22):** The previous JAMIA submission (`amiajnl-2026-021972`)
-> was declined without external review on 2026-12-21 18:49 UTC (2026-12-22 03:49
-> KST). The manuscript is re-targeted to JBI and has NOT yet been submitted to
-> JBI (no Editorial Manager account exists yet). Target journal verified
-> 2026-12-22; see `paper02/JOURNAL_SELECTION.md` and
-> `paper02/SUBMISSION_CHECKLIST.md`.
+> **Status (2026-12-22):** SUBMITTED. After the JAMIA submission
+> (`amiajnl-2026-021972`) was declined without external review on 2026-12-21
+> 18:49 UTC (2026-12-22 03:49 KST), the manuscript was re-targeted to JBI and
+> submitted via Editorial Manager as **JBI-26-4966** on 2026-12-22 07:54 KST
+> (status **Submitted to Journal**, Original Research, subscription route ₩0).
+> Confirmation e-mail 07:55 KST. Details: `paper02/submission_evidence/JBI_SUBMISSION_RECORD.md`;
+> see also `paper02/JOURNAL_SELECTION.md` and `paper02/SUBMISSION_CHECKLIST.md`.
 
 | Field | Value |
 |---|---|
-| Article type | Research Paper (original research) |
+| Article type | Original Research (Editorial Manager entry for a JBI research paper / "Research Paper" in the JBI Guide) |
 | Title (132 chars) | A Deterministic Referral-Safety Contract for Medical-LLM Extraction of Time-Critical Otologic Symptoms: An Open Benchmark Evaluation |
 | Running head (49 chars) | Deterministic Referral Safety over LLM Extraction |
 | Short name of the study | SAFE-EAR |
@@ -90,19 +91,19 @@ JAMIA desk rejection).
 | Affiliation | College of Information and Communication Engineering, Sungkyunkwan University, 2066 Seobu-ro, Jangan-gu, Suwon, Gyeonggi-do 16419, Republic of Korea |
 | Corresponding e-mail | **leemgs@g.skku.edu** (use the same address when creating the JBI Editorial Manager account; change everywhere consistently if another address is chosen) |
 | ORCID | 0000-0003-1845-7132 |
-| Keywords | Natural Language Processing; Large Language Models; Patient Safety; Referral and Consultation; Otolaryngology; Clinical Decision Support |
-| Abstract length | 265 words, structured (Objective, Methods, Results, Conclusion); JBI limit 300 |
-| Body length | 4,277 words of main text (Introduction through Conclusion, excluding abstract, references, tables, figures, captions, declarations); JBI limit 6,000; 25 pages |
+| Keywords | Natural Language Processing; Large Language Models; Patient Safety; Referral; Otolaryngology; Clinical Decision Support |
+| Abstract length | 272 words, structured (Objective, Methods, Results, Conclusion); JBI limit 300 |
+| Body length | 5,534 words of main text (Introduction through Conclusion, excluding abstract, references, tables, figures, captions, declarations); JBI limit 6,000; 25 pages |
 | Tables / figures | 6 tables (including Statement of Significance as Table 1) + 1 figure = 7 displays (JBI limit 8); Supplementary Tables S1–S8 are online-only |
 | Title page | present; standalone `paper02/title_page.pdf`; degree, department, postal address and telephone completed |
-| Graphical abstract | required: `paper02/graphical_abstract.png` (1600×900) and `.pdf` |
+| Graphical abstract | required: `paper02/graphical_abstract.pdf` (preferred vector format) and `paper02/graphical_abstract.png` (1600×900) |
 | Highlights (optional) | `paper02/highlights.txt` (5 bullets, each ≤85 characters) |
 | Reporting guidelines | TRIPOD+AI (`paper02/checklists/TRIPOD-AI_checklist.md`) and TRIPOD-LLM (`paper02/checklists/TRIPOD-LLM_checklist.md`) |
 | Review model | single anonymized (submission build `paper02/main.pdf`; `main_blinded.pdf` kept only if requested) |
 | Charges | **Subscription route: ₩0** (do not select open access; optional OA APC USD 3,550 on the official Elsevier price list of 2026-12-02) |
 | Open repository | https://github.com/leemgs/stars-audiology |
 
-### Abstract (plain text, 265 words)
+### Abstract (plain text, 272 words)
 
 **Objective:** To test a contract-based architecture that separates a non-overridable deterministic referral rule from the fallible text extraction that feeds it, and to quantify how extraction constrains end-to-end safety for time-critical otologic symptoms.
 
@@ -116,8 +117,8 @@ JAMIA desk rejection).
 
 - **Author contributions (CRediT):** Geunsik Lim — Conceptualization, Methodology, Software, Formal analysis, Writing (original draft and editing), Visualization. The author read and approved the manuscript.
 - **Funding:** This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
-- **Conflicts of interest:** None declared.
-- **Ethics:** This computational study used no human-subjects data; all cases are author-curated or synthetic. Prospective evaluation on clinical notes will proceed only with the required institutional review and data governance.
+- **Conflicts of interest:** The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper (Declaration of Competing Interest).
+- **Ethics:** This computational study used no human-subjects data; all cases are author-curated or synthetic, so institutional review board approval and informed consent were not required. Prospective evaluation on clinical notes will proceed only with the required institutional review and data governance.
 - **Data Availability Statement:** All data underlying the results are the author-curated benchmark (no patient data). The benchmark, rules, contract engine, extractors, evaluation harness, tests, generated tables, archived result files and executable notebook are available at https://github.com/leemgs/stars-audiology; `paper02/outputs/` holds the run behind every reported number, including `supplementary_analysis.json`. Model-license acceptance and compatible compute are required to rerun MedGemma.
 - **Supplementary material:** Online-only supplement (Tables S1–S8): S1 rule specification; S2 per-feature metrics for all three systems; S3 extraction prompt and schema; S4 post hoc historical-context probe incl. clause-scoped v2c; S5 exact/Wilson CIs; S6 leave-one-rule-out and combined-rule ablation; S7 failure-mode decomposition; S8 illustrative prevalence arithmetic. Completed TRIPOD+AI and TRIPOD-LLM checklists supplied separately.
 - **AI-use disclosure (dedicated section before references in `main.tex`):** During the preparation of this work the author used Claude Code (Anthropic), an AI coding assistant running the Claude Sonnet 5.5 model, for language editing; LaTeX typesetting, reference formatting and manuscript preparation; and drafting and scaffolding of the evaluation code, unit tests and documentation. After using this tool/service, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article. No AI-generated text was used as data, as a label, or as independent annotation.
@@ -129,11 +130,12 @@ JAMIA desk rejection).
 | Manuscript (PDF) | `manuscript_JBI.pdf` (= `paper02/main.pdf`, 25 pp) | single anonymized review: author details visible. Masked copy `manuscript_JBI_blinded.pdf` (= `paper02/main_blinded.pdf`) only if requested |
 | LaTeX source | `SAFE-EAR_JBI_LaTeX_source.zip` | main.tex, supplement.tex, tables/*.tex, title_page.tex, cover_letter.tex, checklists, figures |
 | Supplementary | `supplement_JBI.pdf` (8 pp) | Tables S1–S8 |
-| Graphical abstract | `graphical_abstract.png` / `.pdf` | required by JBI |
+| Graphical abstract | `graphical_abstract.pdf` (preferred) / `graphical_abstract.png` | required by JBI; PDF first, PNG backup |
 | Highlights (optional) | `highlights.txt` | 5 bullets ≤85 chars |
 | Title page | `title_page_JBI.pdf` | standalone |
-| Cover letter | `cover_letter_JBI.pdf` and `.md`/`.txt` | dated 2026-12-22 |
-| Reporting checklists | `TRIPOD-AI_checklist.md`, `TRIPOD-LLM_checklist.md` | convert to PDF if the portal asks |
+| Cover letter | `cover_letter_JBI.pdf` and `.md`/`.txt` | dated 2026-12-22; no mention of any prior journal decision |
+| Reporting checklists | `TRIPOD-AI_checklist.pdf` / `.md`, `TRIPOD-LLM_checklist.pdf` / `.md` | PDF + Markdown |
+| Declaration of Competing Interest | `declaration_of_competing_interest.docx` | Elsevier format (.docx) |
 | Journal comparison | `JOURNAL_SELECTION.md` | verified zero-fee SCIE candidates and official URLs |
 | Claim audit | `CONTRIBUTION_AUDIT.md` | evidence/claim boundary |
 

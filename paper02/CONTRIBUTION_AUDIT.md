@@ -50,7 +50,7 @@ from being mistaken for stronger clinical evidence.
   single anonymized review; 6,000-word limit) selected as the target.
 - Manuscript restructured to JBI format: Introduction / Related Work / Methods /
   Results / Discussion / Conclusion; Statement of Significance (Table 1);
-  structured abstract with Objective/Methods/Results/Conclusion (265 words);
+  structured abstract with Objective/Methods/Results/Conclusion (272 words);
   29 references with DOIs; dedicated Elsevier generative-AI declaration section.
 - Added: generic `contract.py` engine + exhaustive invariant verification;
   exact Clopper–Pearson CIs; exact McNemar test for rule v1 vs v2 (p = 0.109);

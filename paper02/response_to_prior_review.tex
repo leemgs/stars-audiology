@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\pagestyle{empty}
+\begin{document}
+
+\begin{center}
+{\large\bfseries Response to the previous editorial decision}\\[0.3em]
+\textit{A Deterministic Referral-Safety Contract for Medical-LLM Extraction of Time-Critical Otologic Symptoms: An Open Benchmark Evaluation}
+\end{center}
+
+\textbf{Previous submission.} Journal of the American Medical Informatics Association (JAMIA), manuscript \texttt{amiajnl-2026-021972}.
+
+\textbf{Decision.} Declined at the editorial-evaluation stage on 21 December 2026 without external peer review.
+
+\textbf{Reviewer comments.} No reviewer comments were provided: the previous decision was made before external review. This document therefore does not answer reviewer points, and instead records, for transparency, how the manuscript has been revised since that decision before its submission to the \textit{Journal of Biomedical Informatics} as Original Research.
+
+\textbf{Principal additions and revisions since the previous decision}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{JBI format and required elements.} The manuscript was restructured for JBI (Introduction, Related Work, Methods, Results, Discussion, Conclusion), with a Statement of Significance table at the end of the Introduction, a structured abstract (272 words; Objective, Methods, Results, Conclusion), a graphical abstract, and a standalone Statement of Significance file.
+\item \textbf{Contract verification.} Added a domain-neutral contract engine and exhaustive verification of the monotone-override invariant over all $2^8 = 256$ feature vectors (decision, gate, monotonicity, and rule-order invariance over all $5{,}040$ rule permutations on 12 fixed assignments): zero violations.
+\item \textbf{Statistical precision.} Added exact two-sided Clopper--Pearson 95\% confidence intervals alongside Wilson intervals, an exact paired McNemar test for the two deterministic references (v1 vs.\ v2; $p = 0.109$), and a case-level nonparametric bootstrap (10,000 resamples, fixed seed) for rule-based macro-F1. A paired test involving MedGemma is reported as not computable because the archived run stores aggregate metrics only.
+\item \textbf{Ablations and failure analysis.} Added leave-one-rule-out and extractor-component ablations, a failure-mode decomposition, an illustrative prevalence arithmetic table (explicitly not a prevalence estimate), and a post hoc clause-scoped design probe (v2c) that recovered all four historical-context probe notes while retaining benchmark performance.
+\item \textbf{Reporting standards and declarations.} Added a completed TRIPOD-LLM checklist and an expanded TRIPOD+AI checklist; added the Elsevier generative-AI declaration section before the reference list; added an explicit clinical-translation roadmap (Phases 0--3) and expanded limitations.
+\item \textbf{No new data or invented results.} No new data were collected or generated for the revision. All reported numbers come from the archived result files and deterministic re-computation with the released code (\url{https://github.com/leemgs/stars-audiology}).
+\end{enumerate}
+
+\textbf{Scope note.} The manuscript remains an author-curated/synthetic benchmark study (71 cases; no patient data); the Limitations section states that validation on adjudicated clinical notes is the required next step. A companion survey manuscript (STARS) is a separate study under consideration at an audiology journal and shares no data, participants, or results with this work.
+
+\end{document}

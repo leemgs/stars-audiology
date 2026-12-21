@@ -70,9 +70,9 @@ Seobu-ro, Jangan-gu, Suwon, Gyeonggi-do 16419, Republic of Korea. Telephone:
 \noindent\textbf{Authors and affiliations:} Geunsik Lim, Ph.D. (sole author;
 highest academic degree: Ph.D.), College of Information and Communication
 Engineering, Sungkyunkwan University, Suwon, Republic of Korea.\par
-\noindent Word count: 4,277 (Introduction through Conclusion, excluding
+\noindent Word count: 5,534 (Introduction through Conclusion, excluding
 title page, structured abstract, keywords, references, tables, figures,
-captions, and declarations). Structured abstract: 265 words. Tables: 6. Figures: 1.
+captions, and declarations). Structured abstract: 272 words. Tables: 6. Figures: 1.
 References: 29.\par
 }
 \fi
@@ -84,7 +84,7 @@ References: 29.\par
 \textbf{Conclusion:} The architecture ensures that a fired rule cannot be suppressed, but it cannot rescue a feature the extractor misses. Author-curated cases, one open LLM, and small samples limit inference. Separating the software invariant from extraction performance localizes residual risk and defines a protocol for validation on adjudicated clinical notes.
 \end{abstract}
 
-\noindent\textbf{Keywords:} Natural Language Processing; Large Language Models; Patient Safety; Referral and Consultation; Otolaryngology; Clinical Decision Support.
+\noindent\textbf{Keywords:} Natural Language Processing; Large Language Models; Patient Safety; Referral; Otolaryngology; Clinical Decision Support.
 
 \section{Introduction}
 Sudden sensorineural hearing loss (SSNHL) is an otologic emergency: prompt audiometric confirmation and early corticosteroid therapy---within roughly two weeks---offer the best chance of recovery, and delayed presentation is associated with worse outcomes \cite{chandrasekhar2019ssnhl}. In an era of LLM-assisted clinical documentation and triage, a foreseeable failure mode is that a probabilistic model, extracting or summarizing a patient narrative, assigns a reassuring ``low-risk / likely stress'' interpretation to what is in fact an acute asymmetric loss---and thereby contributes to delay. The motivating companion study\ifblind\else\ (STARS)\fi{} found, cross-sectionally, that perceived stress was associated more strongly with the tinnitus \emph{symptom} than with the audiometric \emph{threshold}; precisely because ``stress-related tinnitus'' is common and usually benign, the dangerous case is the rare acute presentation hiding among many benign ones.
@@ -122,7 +122,7 @@ S(t)=\bigvee_{j=1}^{7} r_j(E(t)).
 \]
 The architectural invariant is \emph{monotone override}: if any $r_j(E(t))=1$, the emitted disposition is urgent irrespective of a probabilistic score $p(t)$. This is a software property of composition order, not a claim that $E(t)$ is clinically complete. End-to-end false negatives occur when the clinically relevant feature is absent from or misrepresented in $E(t)$; the two-level evaluation measures these two failure surfaces separately.
 
-The contract is implemented as a small, domain-neutral object (\texttt{code/src/contract.py}): a boolean feature schema, a disjunction of deterministic conjunction rules, and a gate that returns the urgent message when any rule fires and otherwise passes through the model output. The evaluated otology contract is built directly from \texttt{safety.RED\_FLAG\_RULES}; the generic engine reproduces the original safety layer on every feature vector (unit test). Because the feature schema is finite ($k=8$), the invariant can be verified exhaustively rather than argued informally (Section~\ref{sec:verification}). The same interface can hold a future specification for another time-critical symptom domain; an illustrative BE-FAST stroke specification is included in \texttt{code/config/contract\_extension\_spec.yaml} and marked \emph{evaluated: false}---it is design scaffolding, not a clinical result (Section~5.2).
+The contract is implemented as a small, domain-neutral object (\texttt{code/src/contract.py}): a boolean feature schema, a disjunction of deterministic conjunction rules, and a gate that returns the urgent message when any rule fires and otherwise passes through the model output. The evaluated otology contract is built directly from \texttt{safety.RED\_FLAG\_RULES}; the generic engine reproduces the original safety layer on every feature vector (unit test). Because the feature schema is finite ($k=8$), the invariant can be verified exhaustively rather than argued informally (Section~\ref{sec:verification}). The same interface can hold a future specification for another time-critical symptom domain; an illustrative BE-FAST stroke specification is included in \texttt{code/config/contract\_extension\_spec.yaml} and marked \emph{evaluated: false}---it is design scaffolding, not a clinical result (Section~\ref{sec:generalizability}).
 
 \begin{figure}[htbp]
 \centering
@@ -233,7 +233,7 @@ The broader informatics value is methodological. Reporting only rule-level perfo
 
 The practical implications are specific. First, extraction is the observed bottleneck \emph{within this benchmark}: holding the final rule layer fixed produced recall from 56\% to 100\%. Second, the tuned extractor's finite-set 100\% is not evidence of transportability. Third, MedGemma's 78\% recall would have routed 4 of 18 benchmark-urgent notes to the nonurgent path if used without review. This count motivates clinician verification and parse-failure escalation in a future pilot, but it must not be extrapolated to clinical prevalence or harm without real-note evaluation. To make the tension between sensitivity and alert burden concrete, Supplementary Table~S8 gives illustrative arithmetic from the measured operating characteristics: at a hypothetical 1\% prevalence, the naive reference's 89\% specificity would generate about 104 false alarms per 1,000 presentations and a positive predictive value of 5\%, whereas the two systems with no false alarms in the 19 benign controls would generate none in this arithmetic---an optimistic estimate that 19 controls cannot support (their 95\% lower specificity bound is 82\%). The table is arithmetic, not a prevalence estimate; the benchmark is enriched for red flags.
 
-\subsection{Generalizability and portability of the contract}
+\subsection{Generalizability and portability of the contract}\label{sec:generalizability}
 The software invariant is domain-neutral, but three things are not: the feature schema, the guideline-to-rule mapping, and the extractor's language behavior. The generic contract engine and its exhaustive verification (Section~\ref{sec:verification}) make the first two explicit and auditable: a future domain must supply its own feature keys, rules, and clinicians to defend the mapping. We include an illustrative, explicitly unevaluated BE-FAST stroke specification to show the interface; it has no data and no performance claim. Portability also depends on the clinical setting: referral thresholds, available audiometry, and documentation style differ across health systems and languages. Our roadmap therefore treats transportability as a separately reported prospective study rather than an assumption.
 
 \subsection{Limitations}\label{sec:limitations}
@@ -267,9 +267,9 @@ The author thanks no other individuals or organizations. The use of generative A
 
 \noindent\textbf{Supplementary Material:} Online-only supplement with Supplementary Tables~S1--S8: S1 operational rule specification and clinical rationale; S2 per-feature metrics for all three systems; S3 the extraction prompt and target schema, verbatim; S4 the post hoc historical-context probe including the clause-scoped probe; S5 exact and Wilson confidence intervals; S6 leave-one-rule-out and combined-rule ablation; S7 failure-mode decomposition; S8 illustrative prevalence arithmetic. Completed TRIPOD+AI and TRIPOD-LLM checklists are supplied as online-only files (\texttt{paper02/checklists/}).
 
-\noindent\textbf{Ethics:} This computational study used no human-subjects data; all cases are author-curated or synthetic. Prospective evaluation on clinical notes will proceed only with the required institutional review and data governance.
+\noindent\textbf{Ethics:} This computational study used no human-subjects data; all cases are author-curated or synthetic, so institutional review board approval and informed consent were not required. Prospective evaluation on clinical notes will proceed only with the required institutional review and data governance.
 
-\noindent\textbf{Conflicts of Interest:} None declared.
+\noindent\textbf{Declaration of Competing Interest:} The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
 \noindent\textbf{Funding:} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 

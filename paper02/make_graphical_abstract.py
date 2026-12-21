@@ -53,7 +53,7 @@ arrow(3.05, 6.28, 3.45, 6.28)
 arrow(6.20, 6.28, 6.60, 6.28)
 arrow(8.95, 6.28, 9.35, 6.28)
 
-box(12.55, 6.85, 3.0, 1.05, "URGENT referral", "rule fires; overrides ANY model score",
+box(12.55, 6.85, 3.0, 1.05, "URGENT referral", "rule fires; overrides\nANY model score",
     fc="#ffe3e3", ec="#c92a2a")
 box(12.55, 4.85, 3.0, 1.05, "Routine (research only)", "no rule fires; clinician review",
     fc="#e3fafc", ec="#0b7285")
@@ -81,7 +81,7 @@ for x, lab, val, c in zip(xs, labels, values, colors):
     ax.text(x + 1.575, 0.50, lab, ha="center", va="center", fontsize=12.5, color="#102a43")
 
 # Right-side key facts panel
-ax.add_patch(FancyBboxPatch((12.55, 1.05), 3.0, 3.15, boxstyle="round,pad=0.08,rounding_size=0.18",
+ax.add_patch(FancyBboxPatch((12.55, 0.95), 3.0, 3.25, boxstyle="round,pad=0.08,rounding_size=0.18",
                             linewidth=2, edgecolor="#334e68", facecolor="#f8f9fa"))
 ax.text(12.75, 3.82, "What the contract\nguarantees", fontsize=12.5, fontweight="bold", color="#102a43", va="top")
 facts = [
@@ -91,10 +91,10 @@ facts = [
     "• Combined tinnitus+asymmetry\n  rule prevents over-referral",
     "• 4/18 MedGemma misses show\n  residual risk sits in extraction",
 ]
-y = 3.20
+y = 3.18
 for f in facts:
     ax.text(12.75, y, f, fontsize=10.8, color="#243b53", va="top")
-    y -= 0.47
+    y -= 0.44
 
 ax.text(0.5, 0.16, "Author-curated/synthetic benchmark; no patient data. Reported numbers are descriptive, in-sample, and not a deployment guarantee.",
         fontsize=10.5, color="#627d98", ha="left", va="center")
