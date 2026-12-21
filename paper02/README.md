@@ -7,9 +7,11 @@ This is the **companion paper** to the STARS survey study in [`../paper/`](../pa
 STARS reports the empirical finding (in a cross-sectional analysis, perceived stress
 was associated more strongly with the tinnitus symptom than with the audiometric threshold) and specifies a prospective AI/safety
 component; **this paper develops that safety/extraction component with real
-results** on an open benchmark. It targets the ***Journal of Biomedical
+results** on an open benchmark. It was submitted to the ***Journal of Biomedical
 Informatics* (JBI)** — an Elsevier SCIE-indexed methodology journal that is free
-to publish in via its standard (non-open-access) subscription route — after the
+to publish in via its standard (non-open-access) subscription route — on
+2026-12-22 (manuscript number **JBI-26-4966**, Original Research, subscription
+route ₩0) after the
 previous target (JAMIA, `amiajnl-2026-021972`) declined the manuscript without
 external review on 2026-12-22. The manuscript follows JBI's Research Paper
 format: structured abstract (Objective / Methods / Results / Conclusion),
