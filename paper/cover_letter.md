@@ -1,44 +1,28 @@
-# Cover Letter (Draft)
+# Cover Letter
 
-> Draft for the STARS submission to the *American Journal of Audiology* (AJA).
-> Optionally address the letter to the handling editor by name; otherwise the
-> generic "Dear Editor" greeting is submission-ready.
-
----
-
-**December 15, 2026**
+**December 23, 2026**
 
 To the Editor-in-Chief
-*American Journal of Audiology* (AJA)
-American Speech-Language-Hearing Association
+*Annals of Epidemiology*
 
-**Re: Submission of “Perceived Stress, Tinnitus, and Audiometric Hearing Loss in Korean Adults Aged 40–69: A Survey-Weighted Cross-Sectional Analysis of KNHANES.”**
+**Re: Submission of “Perceived Stress, Tinnitus, and Audiometric Hearing Loss in Korean Adults Aged 40–69: A Survey-Weighted Cross-Sectional Analysis of KNHANES” (Original Article)**
 
 Dear Editor,
 
-I am pleased to submit my manuscript, **STARS** (**S**tress, **T**innitus, and **A**udiometric **R**esearch **S**tudy), for consideration in the *American Journal of Audiology*. I propose it as a **Research Article (survey-weighted public-data analysis) with a planned primary contrast**, and I would welcome your guidance on the most appropriate article category.
+I am pleased to submit this manuscript for consideration as an Original Article in *Annals of Epidemiology*. The study asks a population-level question that sits at the intersection of epidemiologic methods and auditory public health: in nationally representative Korean adults aged 40–69, is perceived stress associated more strongly with the tinnitus *symptom* than with the audiometrically measured *threshold*?
 
-**What the manuscript is.** STARS reports a survey-weighted, reproducible analysis of the associations among perceived stress, tinnitus, and hearing outcomes in adults, built around one planned primary contrast and a plan for prospective follow-on components. The study was not externally registered. The primary contrast and a minimal sufficient adjustment set (from a causal DAG) were the planned analysis; several sensitivity analyses (a fully adjusted model, false-discovery-rate control, and conductive-ear exclusion by tympanometry) were added after the primary estimates were available and are labeled exploratory in the manuscript. The work is accompanied by fully open, reproducible code that regenerates every number, and its repository history records when each analysis was added.
+**Main finding.** In KNHANES V (2010–2012; domain n = 10,467), high perceived stress was associated with tinnitus (OR 1.42, 95% CI 1.26–1.60) but more weakly with better-ear hearing loss (OR 1.18, 0.99–1.41) after adjustment for age, sex, and occupational noise. The tinnitus association persisted after adjustment for depressed mood and hearing loss; after excluding middle-ear pathology by tympanometry, the hearing-loss association strengthened (OR 1.29, 1.07–1.55). The two odds ratios come from separate models and were not formally compared, so the contrast is descriptive. All estimates are cross-sectional associations, and reverse causation remains plausible.
 
-**Primary finding (real KNHANES data).** In the Korea National Health and Nutrition Examination Survey (adults 40–69; otologic cycles 2010–2012)—which, unlike NHANES, carries a general perceived-stress item—high perceived stress was associated with **tinnitus** (OR 1.42, 95% CI 1.26–1.60, *p* < 0.001) but only weakly and non-significantly with the **audiometric threshold** (OR 1.18, 0.99–1.41, *p* = 0.07), which was instead dominated by occupational noise and age. This planned **symptom-versus-threshold contrast** (hypothesis H1) is the manuscript’s central contribution; the two odds ratios come from separate models with overlapping confidence intervals and were not formally compared, so the contrast is descriptive. In supporting U.S. NHANES analyses, the same directional pattern recurred under a PHQ-9 distress proxy—directional consistency, not external validation of the stress exposure. I am explicit that all estimates are cross-sectional associations, that reverse causation (tinnitus→stress) cannot be excluded, and that bias from the single-item exposure may operate in either direction.
+**Why this is novel and fits the journal.** Prior KNHANES work estimated tinnitus and hearing-loss prevalence separately, and the closest study of stress and tinnitus was restricted to premenopausal women. To my knowledge, this is the first analysis to test the symptom-versus-threshold contrast in the same working-age sample, using a directed acyclic graph to separate confounders from a potential mediator, survey-weighted (Taylor-linearized) estimation with domain and single-PSU handling, and a fully reproducible open pipeline. The design directly addresses the epidemiologic question of whether a psychosocial exposure tracks symptom reporting or measured cochlear function—a distinction with direct public-health implications for tinnitus counseling and for the appropriate referral of acute or asymmetric hearing loss. NHANES analyses under a PHQ-9 distress proxy provide directional consistency, not external validation.
 
-**Why it fits AJA and why it matters clinically.** The work is deliberately audiology-centered: it separates tinnitus presence from bothersome tinnitus and analyzes better-ear, worse-ear, and high-frequency thresholds rather than a single better-ear summary. Clinically, it supports incorporating stress into counseling for stable tinnitus while cautioning against using psychosocial context to dismiss acute or asymmetric hearing loss. The separate SAFE-EAR companion study evaluates a deterministic referral-safety layer; those engineering results are not claimed as findings of this epidemiologic manuscript.
+**Suitability of the secondary dataset and key intricacies (as requested for analyses of publicly available data).** KNHANES is appropriate because it is the only nationally representative Korean survey that pairs pure-tone audiometry and tympanometry with tinnitus items, occupational-noise exposure, and a general perceived-stress item in the same participants within the same cycles (2010–2012). I accounted for the dataset's key intricacies as follows: (i) KNHANES's complex design (weights, strata, PSUs) is honored throughout, with the 40–69 age band treated as a subpopulation (domain) and single-PSU strata centered conservatively; (ii) KNHANES provides air-conduction thresholds and tympanometry but not bone conduction, addressed with a tympanometry-restricted sensitivity analysis; (iii) an otologic-examination-specific weight is not released, so interview-plus-examination weights were used and the residual calibration mismatch is reported as a limitation; (iv) the exposure is a single general perceived-stress item rather than a job-strain instrument, so the exposure is labeled perceived stress and work-related variables are not used as proxies; and (v) missingness was handled by complete-case design-based analysis, with the limitation stated explicitly.
 
-**Contributions.**
-1. A reproducible survey-weighted result contrasting the association of perceived stress with the tinnitus **symptom** and with the audiometric **threshold**, without unsupported causal claims.
-2. An open, reproducible scaffold—harmonized variable mappings, unit-tested design-based estimators (with domain estimation and conservative single-PSU handling), model cards, and safety tests—so others can regenerate every number and add local cohorts.
-3. A planned KNHANES→NHANES external-validation plan (calibration, recalibration, common support, and subgroup fairness), clearly separated from the completed analyses.
+**Reporting and reproducibility.** The study follows STROBE; the completed checklist, three supplementary tables, and protocol notes are provided. All code and data mappings are openly available at https://github.com/leemgs/stars-audiology. The manuscript is ~2,680 words in the main text, with 3 tables and 1 figure, within the journal's Original Article limits.
 
-**Rigor and reporting.** The observational analyses follow STROBE; TRIPOD+AI applies to the companion SAFE-EAR paper, and the planned clinical extension will follow SPIRIT. All code, configuration, tables, and a synthetic-data path are openly available at <https://github.com/leemgs/stars-audiology>.
-
-**Length.** To respect AJA's length guidance, the prospective program components (external-validation and clinical-extension protocols) and the methods-detail tables have been moved to Supplementary Materials, and the abstract is 234 words (within ASHA's recommended 150–250 words). The manuscript is 30 pages including references, tables, and figures (32 including the separate title page), within AJA's suggested 40-page guideline; it reports its sensitivity analyses (worse-ear, high-frequency, tympanometry-based conductive exclusion, and confounder-vs-mediator treatments) transparently rather than selectively, and we would gladly shorten at the editor's discretion.
-
-**Responsible-AI statement.** Any prediction model in STARS is a research risk-stratification tool with a declared intended use—never a screening, diagnostic, or triage device—and open medical language models are confined to clinician-verified research extraction. Generative AI tools assisted in drafting; the author reviewed and takes full responsibility for all content.
-
-**Declarations.** This manuscript is original, is not under consideration elsewhere, and has not been published previously. The author has approved the submission and agrees to be accountable for the work. The analyses use fully deidentified, publicly available survey data; any prospective clinical extension will proceed only under institutional review board approval. The author declares no competing interests. No external funding supported this work.
-
-I believe STARS offers AJA readers a transparent, reproducible, and clinically safe template for studying stress-related auditory outcomes, and I thank you for considering it.
+I thank you for considering this work.
 
 Sincerely,
 
-**Geunsik Lim** (sole and corresponding author) — Sungkyunkwan University, Republic of Korea — leemgs@g.skku.edu — ORCID [0000-0003-1845-7132](https://orcid.org/0000-0003-1845-7132)
+**Geunsik Lim** (sole and corresponding author)
+College of Information and Communication Engineering, Sungkyunkwan University, 2066 Seobu-ro, Jangan-gu, Suwon, Gyeonggi-do 16419, Republic of Korea
+leemgs@g.skku.edu — ORCID: 0000-0003-1845-7132

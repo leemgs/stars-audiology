@@ -2,72 +2,79 @@
 
 Plain-text values for the online submission forms of both manuscripts. Text is
 copied from the current LaTeX sources; if a manuscript changes, update this file.
-Last synced with `main.tex` of each paper (Paper A 30 pp, Paper B 25 pp; Paper B
-rebuilt 2026-12-22 for the Journal of Biomedical Informatics, JBI, after the
+Last synced with `main.tex` of each paper (Paper A rebuilt 2026-12-23 for
+*Annals of Epidemiology* after the AJA-26-00483 editorial desk decline; Paper B
+rebuilt 2026-12-22 for the *Journal of Biomedical Informatics*, JBI, after the
 JAMIA desk rejection).
 
-> **Check before pasting:** (1) the cover-letter dates read December 15, 2026
+> **Check before pasting:** (1) the cover-letter dates read December 23, 2026
 > (Paper A) and December 22, 2026 (Paper B); change them if you submit on a
-> different day; (2) Paper B is now targeted at JBI (Elsevier): the JBI Guide for
-> Authors was verified on 2026-12-22
-> (https://www.sciencedirect.com/journal/journal-of-biomedical-informatics/publish/guide-for-authors)
-> — 6,000-word body, 300-word structured abstract, ≤8 figures+tables, Statement
-> of Significance, graphical abstract, single anonymized review, and ₩0 on the
-> subscription route (open access optional). See `paper02/SUBMISSION_CHECKLIST.md`
-> and `paper02/JOURNAL_SELECTION.md`; (3) the AJA masked-review procedure requires
-> the **blinded** build and the separate title page, see the file list for Paper A.
+> different day; (2) Paper A is now targeted at *Annals of Epidemiology*
+> (Elsevier): the Guide for Authors was verified on 2026-12-23
+> (https://www.sciencedirect.com/journal/annals-of-epidemiology/publish/guide-for-authors)
+> — 3,000-word Original Article, 200-word structured abstract (Purpose, Methods,
+> Results, Conclusions), ≤6 tables/figures, single-anonymized review, ₩0 on the
+> subscription route, numbered references in citation order, generative-AI
+> declaration before references. See `paper/ANNALS_GUIDELINE_VERIFICATION.md` and
+> `paper/SUBMISSION_CHECKLIST.md`; (3) no prior-journal mention in the cover
+> letter (answer the portal's prior-decision question factually if asked).
 
 ---
 
-## Paper A — *American Journal of Audiology* (AJA)
+## Paper A — *Annals of Epidemiology* (Elsevier)
 
 | Field | Value |
 |---|---|
-| Article type | Research Article (survey-weighted public-data analysis) with a planned primary contrast. The cover letter asks the editor for guidance on the best category. |
+| Article type | Original Article (survey-weighted analysis of publicly available secondary survey data) |
 | Title (139 chars) | Perceived Stress, Tinnitus, and Audiometric Hearing Loss in Korean Adults Aged 40–69: A Survey-Weighted Cross-Sectional Analysis of KNHANES |
 | Running head (54 chars) | Perceived Stress, Tinnitus, and Audiometric Thresholds |
 | Author | Geunsik Lim (sole author, corresponding author) |
-| Affiliation | Sungkyunkwan University, Republic of Korea |
+| Affiliation | College of Information and Communication Engineering, Sungkyunkwan University, 2066 Seobu-ro, Jangan-gu, Suwon, Gyeonggi-do 16419, Republic of Korea |
 | Corresponding e-mail | leemgs@g.skku.edu |
 | ORCID | 0000-0003-1845-7132 |
-| Keywords | tinnitus; hearing loss; audiometry; perceived stress; KNHANES; survey-weighted analysis |
-| Abstract length | 234 words by the manuscript's count (about 240 if you also count the section headings and numbers differently), structured (Purpose, Method, Results, Conclusions); AJA range 150–250 |
-| Body length | about 4,850 words; 30 pages including references, tables and figures (AJA suggests 40) |
-| Tables / figures | 3 main tables + 3 supplementary tables; 2 figures |
-| Reporting guideline | STROBE (checklist `paper/checklists/STROBE_checklist.md`) |
+| Keywords | tinnitus; hearing loss; audiometry; perceived stress; KNHANES; cross-sectional studies |
+| Abstract length | **199 words**, structured (Purpose, Methods, Results, Conclusions); Annals limit 200 |
+| Main-text length | **~2,680 words** (Introduction through Conclusions; Annals limit 3,000); 18 pages including references, tables, figure, declarations |
+| Tables / figures | 3 main tables + 3 supplementary tables; 1 figure (DAG) = 4 displays (Annals limit 6) |
+| Highlights | `paper/highlights.txt` — 5 bullets, each ≤85 characters |
+| Reporting guideline | STROBE (`paper/checklists/STROBE_checklist.md`); completed checklist uploaded as Supplementary Material |
 | Registration | Not registered |
+| Charges | **Subscription route: ₩0** (do not select open access; optional OA APC USD 3,490) |
+| Review model | Single anonymized (submit `paper/main.pdf`; `main_blinded.pdf` + `title_page.pdf` exist if a blinded copy is ever requested) |
 | Open repository | https://github.com/leemgs/stars-audiology |
 
-### Abstract (plain text, 234 words by the manuscript's count)
+### Abstract (plain text, 199 words)
 
-**Purpose:** STARS tests, in nationally representative survey data, whether perceived stress is associated more strongly with the tinnitus symptom than with the audiometric threshold. The primary contrast and adjustment set were planned (no external registration). The exposure is perceived stress (a single general item), not occupational stress, and every estimate is an association, not a cause.
+**Purpose:** To compare the associations of perceived stress with the tinnitus symptom and the audiometric threshold in nationally representative Korean adults aged 40–69.
 
-**Method:** KNHANES V (2010–2012; adults 40–69) is the primary cohort because it carries a general perceived-stress item; U.S. NHANES (2011–2018) provides supporting analyses under a PHQ-9 distress proxy. A directed acyclic graph fixes the minimal-sufficient adjustment set (age, sex, occupational noise) and separates confounders from mediators. Outcomes are modeled with survey-weighted (Taylor-linearized) regression, per STROBE.
+**Methods:** We analyzed KNHANES V (2010–2012; domain n=10,467) with survey-weighted logistic regression. We contrasted perceived stress (single item, high versus low) with tinnitus and better-ear hearing loss (>25 dB HL), adjusting for age, sex, and occupational noise (a DAG-based minimal set). U.S. NHANES (2011–2018) provided a directional comparison using a PHQ-9 proxy.
 
-**Results:** In KNHANES, high perceived stress was associated with tinnitus (OR 1.42, 95% CI 1.26–1.60) but more weakly with better-ear hearing loss (OR 1.18, 0.99–1.41), the planned primary contrast (H1). The tinnitus association persisted after adjustment for depressed mood and audiometric hearing loss and for non-bothersome tinnitus. After excluding middle-ear pathology by bilateral tympanometry, the hearing-loss association strengthened (OR 1.29, 1.07–1.55); the contrast is therefore one of degree, not presence versus absence, and the odds ratios were not formally compared. NHANES showed directional consistency under a distinct proxy, not external validation.
+**Results:** Weighted prevalence was 21.1% for tinnitus, 15.4% for hearing loss, and 24.3% for high perceived stress. Perceived stress was associated with tinnitus (OR 1.42, 95% CI 1.26–1.60) but more weakly with hearing loss (OR 1.18, 0.99–1.41; not formally compared). The tinnitus association persisted after adjustment for depressed mood (OR 1.29, 1.13–1.47) and hearing loss (OR 1.44, 1.27–1.64); after tympanometric exclusion of middle-ear pathology, the hearing-loss OR was 1.29 (1.07–1.55). NHANES showed a similar pattern under a PHQ-9 proxy.
 
-**Conclusions:** In representative Korean adults, perceived stress tracked the tinnitus symptom more strongly than better-ear hearing loss after adjustment. The cross-sectional, single-item measures preclude causal or mechanistic inference; reverse causation remains plausible.
+**Conclusions:** Perceived stress was associated more strongly with tinnitus than with audiometric hearing loss. Cross-sectional single-item measures preclude causal inference, and reverse causation remains plausible.
 
 ### Statements
 
 - **Author contributions (CRediT):** Geunsik Lim — Conceptualization, Methodology, Software, Formal analysis, Data curation, Writing (original draft & editing), Visualization. The author read and approved the manuscript.
-- **Funding:** No external funding was received for this study. Any funding for the prospective clinical extension will be disclosed at that stage.
-- **Conflicts of interest:** The author declares no competing interests.
-- **Ethics approval:** The analyses use publicly available, fully deidentified survey microdata (KNHANES, NHANES) under each provider's data-use terms and do not constitute new human-subjects research. A prospective clinical extension will obtain institutional review board approval before any data collection.
-- **Analysis-plan status and registration:** The study was not registered. The planned primary contrast and adjustment set were the intended analysis. A fully adjusted model, false-discovery-rate control and conductive-ear exclusion (tympanometry) were added after primary estimates were available and are labeled exploratory. The versioned repository records when each analysis was added; it is a change log, not an external registration.
-- **Data availability:** KNHANES data are available from the Korea Disease Control and Prevention Agency subject to official access procedures; NHANES public-use files are available from the U.S. CDC. The repository provides code, configuration, variable-mapping templates and a synthetic-data generator, and does not redistribute restricted raw data.
-- **Code availability:** https://github.com/leemgs/stars-audiology (open-source license).
-- **AI-use disclosure:** Generative AI tools assisted in drafting and structuring the manuscript and the code scaffold; the author reviewed and is responsible for all content.
+- **Funding:** This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+- **Competing interests:** The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+- **Ethics approval and consent:** KNHANES V IRB Nos. 2010-02CON-21-C, 2011-02CON-06-C, 2012-01EXP-01-2C; NHANES NCHS Ethics Review Board Protocols #2011-17 and #2018-01; written informed consent obtained.
+- **Analysis-plan status and registration:** The study was not registered. The primary contrast and adjustment set were planned; fully adjusted model, FDR control, and tympanometry-restricted analysis were added after the primary estimates and are labeled exploratory.
+- **Data availability:** KNHANES (KDCA) and NHANES (U.S. CDC) public-use data under official access procedures; repository provides code, configuration, and variable mappings but does not redistribute restricted raw data.
+- **Code availability:** https://github.com/leemgs/stars-audiology
+- **Generative-AI declaration (section before references):** During the preparation of this work the author used Claude Code (Anthropic), an AI coding assistant, to assist with language editing, LaTeX typesetting, reference formatting, and drafting and scaffolding of the analysis code. After using this tool/service, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
 
 ### Files to upload
 
 | Role | File | Note |
 |---|---|---|
-| Masked manuscript | `paper/main_blinded.pdf` | Blinded build of the current `main.tex` (30 pp): author block, CRediT/corresponding-author lines and repository URL are replaced by "withheld" placeholders; PDF metadata Author/Title are empty; no identifying links; the companion study is called "the companion paper" (the name SAFE-EAR appears only in the non-blinded build). Rebuild with `cd paper && pdflatex "\def\BLIND{}\input{main.tex}"` (3 passes) after any edit. `paper/main.pdf` is the **non-blinded** build; do not upload it to a masked review. |
-| Title page (not anonymized) | `paper/title_page.pdf` | Upload separately. |
-| Supplementary material | `paper/supplement.pdf` | Methods S1–S2, Tables S1–S3. |
-| Reporting checklist | `paper/checklists/STROBE_checklist.md` | Convert to PDF or paste into the form if required. |
-| Cover letter | `paper/cover_letter.md` | Dated December 15, 2026. |
+| Manuscript (source) | `paper/main.tex` (+ `sections/`, `tables/`) | Annals accepts editable .tex source (PDF is not accepted as source; convert to .docx if preferred). PDF review copy: `paper/main.pdf` (18 pp). |
+| Title page | `paper/title_page.pdf` | Author details, full postal address, corresponding e-mail, ORCID, CRediT, funding, competing interest, ethics, AI declaration. |
+| Cover letter | `paper/cover_letter.md` | Dated December 23, 2026; <1 page; includes the secondary-data appropriateness/intricacies statement; no prior-journal mention. |
+| Highlights | `paper/highlights.txt` | 5 bullets ≤85 characters each. |
+| Supplementary material | `paper/supplement.pdf` | Supplementary Methods S1–S2, Tables S1–S3. |
+| Reporting checklist | `paper/checklists/STROBE_checklist.md` | Updated 2026-12-23 for the Annals structure. |
+| Blinded copy (only if requested) | `paper/main_blinded.pdf` | Optional; Annals default is single-anonymized. |
 
 ---
 
@@ -148,3 +155,4 @@ not recorded, that the result comes from a single run, and that a paired
 MedGemma test is therefore not computable. An independent rerun with the
 current runner (`run_llm_eval.py`, which records `case_level` and
 `run_metadata`) would fill that gap.
+

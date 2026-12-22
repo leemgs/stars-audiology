@@ -1,6 +1,5 @@
-% Non-anonymized TITLE PAGE for masked (double-anonymized) submission.
-% Upload this separately from the blinded manuscript (see paper/README.md,
-% "Masked-review build"). Compile standalone:  pdflatex title_page.tex
+% Title page for submission to Annals of Epidemiology (single-anonymized review).
+% Compile standalone:  pdflatex title_page.tex
 \documentclass[12pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{lmodern}
@@ -11,11 +10,11 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 \pagestyle{empty}
-\renewcommand\Affilfont{\small}
+\renewcommand{\Affilfont}{\small}
 
 \title{Perceived Stress, Tinnitus, and Audiometric Hearing Loss in Korean Adults Aged 40--69: A Survey-Weighted Cross-Sectional Analysis of KNHANES}
 \author[1]{Geunsik Lim}
-\affil[1]{Sungkyunkwan University, Republic of Korea}
+\affil[1]{College of Information and Communication Engineering, Sungkyunkwan University, 2066 Seobu-ro, Jangan-gu, Suwon, Gyeonggi-do 16419, Republic of Korea}
 \date{}
 
 \begin{document}
@@ -23,25 +22,30 @@
 \thispagestyle{empty}
 
 \vspace{1em}
-\noindent\textbf{Running head:} Perceived Stress, Tinnitus, and Audiometric Thresholds
+\noindent\textbf{Article type:} Original Article \quad \textbf{Target journal:} \textit{Annals of Epidemiology}\\
+\noindent\textbf{Running head:} Perceived Stress, Tinnitus, and Audiometric Thresholds\\
+\noindent\textbf{Reporting guideline:} STROBE \quad \textbf{Word count:} main text $\sim$2,680 words; abstract 199 words; 3 tables; 1 figure.
 
 \section*{Corresponding Author}
-Geunsik Lim, Sungkyunkwan University, Republic of Korea.\\
+Geunsik Lim, College of Information and Communication Engineering, Sungkyunkwan University, 2066 Seobu-ro, Jangan-gu, Suwon, Gyeonggi-do 16419, Republic of Korea.\\
 Email: \texttt{leemgs@g.skku.edu} \quad ORCID: \href{https://orcid.org/0000-0003-1845-7132}{0000-0003-1845-7132}
 
 \section*{Author Contributions (CRediT)}
 \emph{Geunsik Lim}---Conceptualization, Methodology, Software, Formal analysis, Data curation, Writing (original draft \& editing), Visualization. The author read and approved the manuscript.
 
 \section*{Funding}
-No external funding was received for this study. Any funding for the prospective clinical extension will be disclosed at that stage.
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
-\section*{Conflicts of Interest}
-The author declares no competing interests.
+\section*{Declaration of Competing Interest}
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
-\section*{AI-Use Disclosure}
-Generative AI tools assisted in drafting and structuring the manuscript and the code scaffold; the author reviewed and is responsible for all content. In the proposed study, open medical language models will be used only for research feature extraction and guideline-linked explanation from deidentified text, always with clinician verification before analysis and never for autonomous clinical decisions.
+\section*{Ethics Approval and Consent}
+KNHANES V was approved by the Institutional Review Board of the Korea Centers for Disease Control and Prevention (IRB Nos. 2010-02CON-21-C, 2011-02CON-06-C, and 2012-01EXP-01-2C), and NHANES protocols by the NCHS Ethics Review Board (Protocols \#2011-17 and \#2018-01). Written informed consent was obtained from all participants.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Manuscript Preparation Process}
+During the preparation of this work the author used Claude Code (Anthropic), an AI coding assistant, to assist with language editing, LaTeX typesetting, reference formatting, and drafting and scaffolding of the analysis code. After using this tool/service, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
 
 \section*{Data and Code Availability}
-Analysis code, configuration, variable-mapping templates, model cards, reporting checklists, and a synthetic-data generator are openly available at \url{https://github.com/leemgs/stars-audiology}. KNHANES data are available from the Korea Disease Control and Prevention Agency subject to official access procedures; NHANES public-use files are available from the U.S.\ CDC. Restricted raw data are not redistributed.
+KNHANES data are available from the Korea Disease Control and Prevention Agency subject to official access procedures; NHANES public-use files are available from the U.S.\ CDC. Analysis code, configuration, variable-mapping templates, and reporting files are openly available at \url{https://github.com/leemgs/stars-audiology}. Restricted raw data are not redistributed.
 
 \end{document}

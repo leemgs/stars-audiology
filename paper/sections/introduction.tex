@@ -1,71 +1,16 @@
 \section{Introduction}
-Tinnitus and hearing loss are among the most common auditory health concerns
-worldwide, affecting communication, sleep, mood, work participation, and quality
-of life. More than 1.5 billion people live with some hearing loss, a number
-projected to rise by 2050 \citep{who2021world}, and tinnitus affects an estimated
-10--15\% of adults, a meaningful subset of whom experience bothersome tinnitus
-\citep{tunkel2014cpg,mccormack2016review}. In employed middle-aged adults,
-tinnitus frequently emerges alongside psychosocial stress, sleep disruption,
-noise, and delayed help-seeking; because these factors are intertwined, simple
-causal narratives are unreliable and can mislead patients and clinicians.
+Hearing loss and tinnitus are common, often co-occurring auditory health problems that affect communication, sleep, mood, and participation in work and social life. More than 1.5 billion people worldwide live with hearing loss, a number projected to rise substantially by 2050 \citep{who2021world}, and tinnitus affects an estimated 10--15\% of adults, with a clinically important minority experiencing bothersome tinnitus \citep{mccormack2016review,tunkel2014cpg}. In mid-to-late-career adults, both conditions carry occupational and public-health consequences, yet they are frequently conflated: tinnitus is a perceived sound without an external source, whereas audiometric hearing loss is an elevated pure-tone threshold measured objectively. The two are correlated but distinct. Self-reported hearing difficulty only partially agrees with audiometric thresholds \citep{kamil2015accuracy}, and a better-ear pure-tone average (PTA) can mask unilateral or asymmetric loss. Treating tinnitus and hearing loss as interchangeable outcomes can therefore obscure which aspect of auditory health is associated with a potentially modifiable exposure such as stress.
 
-\subsection{Motivating observation and naming principle}
-Consider an anonymized composite trajectory: a worker in their late 40s develops
-unilateral tinnitus during heavy workload, which resolves over months; about a
-year later the other ear develops sudden fullness and reduced audibility, but---
-unaware of the narrow treatment window for sudden sensorineural hearing loss
-(SSNHL)---the person delays care, and recovery is incomplete. Two clinically
-actionable points follow: stress-associated tinnitus is common and often
-self-limiting, but sudden or rapidly progressive hearing loss is an urgency in
-which delayed care, not stress, drives irreversible impairment. Attributing acute
-hearing symptoms to ``stress'' without assessment is hazardous. Accordingly, STARS
-(Stress, Tinnitus, and Audiometric Research Study) adopts a strict naming
-principle: because KNHANES and NHANES carry general perceived-stress and mood
-items rather than validated job-strain instruments, we never call the exposure
-measured ``occupational stress.'' It is labeled \emph{perceived stress}, with
-\emph{work-related factors} (occupation, employment, and where available hours and
-shift work) modeled as distinct covariates.
+Psychological stress is a widely discussed correlate of tinnitus, and proposed mechanisms span central auditory gain, attention, sleep disruption, and autonomic arousal \citep{mazurek2012stress}. Most evidence comes from clinic-based samples or occupational cohorts: a Swedish working-population study reported associations between stress and hearing problems \citep{hasson2011stress}, and a public-health survey examined tinnitus with a focus on noise and stress \citep{baigi2011tinnitus}. These studies rarely combine a general-population sample with objectively measured audiometry, and stress measurement, outcome definitions, and adjustment sets vary widely \citep{mccormack2016review}.
 
-\subsection{A survey-weighted study with a planned primary contrast}
-This is a survey-weighted study whose \emph{primary} hypothesis test---the
-perceived-stress analysis in KNHANES---is reported in full
-(Section~\ref{sec:results}), with supporting NHANES analyses. The primary
-contrast and adjustment set were planned; the study was not externally registered,
-and sensitivity analyses added later are labeled exploratory. Committed code and
-outputs make every value reproducible. Three further components---cross-national
-validation, clinician-verified AI extraction, and a clinical extension---are
-\emph{prospective} (design only) and kept subordinate to the empirical finding.
+Large national surveys offer an opportunity to test the contrast directly. In the Korea National Health and Nutrition Examination Survey (KNHANES), prior studies have estimated the prevalence and correlates of tinnitus \citep{park2014tinnitus}, the prevalence of hearing loss \citep{jun2015prevalence}, and associations with health-related quality of life \citep{joo2015hrqol}, and reported mental-health and body-mass-index associations with tinnitus in premenopausal women \citep{lee2018tinnitus}. In the U.S. National Health and Nutrition Examination Survey (NHANES), investigators have described tinnitus prevalence and exposures \citep{bhatt2016prevalence}, noise-related threshold shifts \citep{mahboubi2013noise}, declining hearing-loss prevalence \citep{hoffman2017declining}, and depression in relation to tinnitus and hearing loss \citep{chakrabarty2024depression}. Three gaps remain.
 
-\subsection{Aims and hypotheses}
-Aim~1 is the empirical contribution reported here; Aim~3 is developed \emph{with
-results} in the companion \sfe paper, Aim~4's open pipeline accompanies this
-article, and Aim~2 is prospective.
-\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-\item \textbf{Association (development).} Estimate weighted associations between
-perceived stress and (a) tinnitus and (b) audiometric hearing loss in KNHANES,
-adjusting for noise and health covariates. \emph{H1: a positive stress--tinnitus
-association persists after adjustment, while the association with audiometric
-thresholds is weaker and may attenuate to non-significance after adjusting for
-noise and age.}
-\item \textbf{Transportability.} Test whether harmonized models developed in
-KNHANES retain discrimination and calibration in NHANES. \emph{H2: discrimination
-degrades modestly but calibration is restorable by recalibration.}
-\item \textbf{Explainable, safe AI (companion paper).} Evaluate whether
-schema-constrained extraction feeding a deterministic red-flag layer routes SSNHL
-and neurologic warning signs to urgent referral. \emph{H3: near-complete red-flag
-recall, bounded by extraction quality.} Developed with results in the companion \sfe paper.
-\item \textbf{Open, shared benefit.} Provide an openly licensed, reproducible
-pipeline (code, data dictionary, model cards, prompts).
+First, the closest KNHANES analysis of stress and tinnitus was restricted to premenopausal women and examined tinnitus alone \citep{lee2018tinnitus}; no KNHANES analysis has tested, in the same analytic sample of working-age adults, whether perceived stress is associated with both the tinnitus symptom and the audiometric threshold. Second, studies that rely on self-reported hearing or on a single outcome cannot distinguish symptom reporting from measured cochlear thresholds; a symptom-versus-threshold contrast requires objective audiometry alongside a tinnitus item in the same participants. Third, prior population studies have seldom used an explicit causal framework to separate confounders (age, sex, occupational noise) from potential mediators such as depressed mood, or combined complex-survey weighting with a reproducible, open analysis pipeline. Clarifying whether stress tracks tinnitus more closely than audiometric thresholds would inform public-health and occupational-health practice: it would help distinguish a common, symptom-based target for tinnitus counseling from an exposure that might be expected to affect hearing sensitivity.
+
+We therefore analyzed KNHANES V (2010--2012), adults aged 40--69, for whom pure-tone audiometry, tinnitus items, occupational-noise exposure, and a general perceived-stress item were collected together, and used NHANES (2011--2018) as a directional comparison under a PHQ-9 distress proxy. The study addressed three research questions:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item In nationally representative Korean adults aged 40--69, is high perceived stress associated with (a) tinnitus and (b) audiometric hearing loss after adjustment for age, sex, and occupational noise?
+\item Is the perceived-stress association stronger for the tinnitus symptom than for the audiometric threshold (the primary contrast)?
+\item Are these associations robust to adjustment for depressed mood (a potential mediator), adjustment for hearing loss, and exclusion of middle-ear pathology; and is the direction consistent in NHANES?
 \end{enumerate}
-
-\subsection{Contributions}
-Primary: a survey-weighted, public-data result showing that perceived stress is
-associated more strongly with the tinnitus \emph{symptom} than with the audiometric \emph{threshold},
-reported without unsupported causal claims and reproducible end-to-end. Secondary:
-an open, reproducible scaffold (harmonized mappings, design-based estimators,
-model cards, safety tests) that lets others regenerate every number and add local
-cohorts. The remaining components---a planned KNHANES$\rightarrow$NHANES
-external-validation plan and a clinically governed AI/referral-safety component in
-which a deterministic red-flag layer overrides probabilistic predictions---are
-prospective (design only); any prediction model is a research risk-stratification
-tool, never a screening, diagnostic, or triage device.
+We hypothesized that high perceived stress would be positively associated with tinnitus after adjustment, whereas its association with the audiometric threshold would be weaker and would attenuate after accounting for occupational noise and age (H1). All estimates were prespecified as associations, not causal effects.

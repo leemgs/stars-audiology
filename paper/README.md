@@ -1,9 +1,9 @@
 # Building the STARS manuscript (`main.tex`)
 
 This folder holds the LaTeX source for the STARS manuscript targeted at the
-*American Journal of Audiology* (AJA). `main.tex` is the root document; it
-`\input`s every section (`sections/`) and table (`tables/`), and draws the two
-figures inline with **TikZ** (no external image files).
+*Annals of Epidemiology* (Elsevier, Original Article). `main.tex` is the root document; it
+`\input`s every section (`sections/`) and table (`tables/`), and draws the one
+figure (DAG) inline with **TikZ** (no external image files).
 
 ## TL;DR
 
@@ -12,7 +12,7 @@ cd paper
 ./build.sh          # runs pdflatex -> bibtex -> pdflatex x2, then copies the PDF
 ```
 
-Output: `main.pdf` (also copied to `STARS_AJA_public_dataset_manuscript_v0.9.pdf`).
+Output: `main.pdf` (also copied to `STARS_Annals_of_Epidemiology_manuscript_v1.0.pdf`).
 
 ## What you need
 
@@ -85,15 +85,15 @@ cd paper
 docker run --rm -v "$PWD":/work -w /work texlive/texlive:latest ./build.sh
 ```
 
-### Masked-review build (optional ASHA double-anonymized review)
+### Optional blinded build
 
-**ASHA journals use single-anonymized review by default** (the reviewer knows
-the author's name; the author does not know the reviewer's identity). Authors
-may **request double-anonymized review at the time of submission** and must
-contact the journal (`aja@asha.org`) before starting the online submission;
-the author is responsible for removing identifying information from the
-manuscript and its metadata. See ASHA's Anonymized Review Policies page and
-`AJA_GUIDELINE_VERIFICATION.md` §3.
+**Annals of Epidemiology uses single-anonymized review** (the reviewer knows the
+author's name). A blinded copy (`main_blinded.pdf`) can still be produced if a
+journal or editor asks for one: it is built with the `\ifblind` toggle and
+suppresses the author block, corresponding-author/CRediT identities, and
+repository URL. A non-anonymized title page is in `title_page.tex`.
+(full original AJA masked-review notes are retained in
+`AJA_GUIDELINE_VERIFICATION.md` for the record).
 
 If double-anonymized review is requested, submit **two** things: a
 non-anonymized **title page** and an **anonymized manuscript**.
@@ -137,27 +137,12 @@ checklist belongs to the companion SAFE-EAR paper under `../paper02/`.
 
 ## A note on the bibliography
 
-The manuscript currently renders its reference list from a **manual**
-`thebibliography` environment in `sections/references_manual.tex`, with
-`natbib` providing the `\citep{...}` author–year citations. Because the entries
-are hard-coded there, the `bibtex main` step in `build.sh` is effectively a
-no-op — it neither helps nor breaks the build (`build.sh` guards it with
-`|| true`), so you may see a harmless "I found no \bibdata command" message.
-
-`references.bib` holds the same 13 entries in BibTeX form and is kept as the
-machine-readable source of truth, but it is **not** wired into `main.tex`. If
-you prefer BibTeX-driven references (recommended before final submission, since
-AJA uses APA 7th-edition style), switch `main.tex` to use it:
-
-```latex
-% replace  \input{sections/references_manual}  with:
-\bibliographystyle{apalike}   % or an APA-7 style such as apa7/apacite
-\bibliography{references}
-```
-
-then keep the `bibtex` pass in the build. Until that switch is made, edit
-`sections/references_manual.tex` for any reference change and mirror it in
-`references.bib` so the two do not drift.
+The manuscript renders its reference list from a **manual** `thebibliography`
+environment in `sections/references_manual.tex`, numbered in citation order
+(`natbib` with `numbers,sort&compress`). The 18 entries are mirrored in
+`references.bib`. If a reference changes, edit both files so they do not drift.
+The Annals of Epidemiology guide accepts any consistent reference format at
+submission and applies its numbered journal style at proof.
 
 ## Files at a glance
 
@@ -172,8 +157,10 @@ paper/
 │   └── references_manual.tex# the reference list actually rendered
 ├── tables/                  # table_*.tex (all \input from main.tex)
 ├── checklists/              # filled STROBE reporting checklist
-├── AJA_GUIDELINE_VERIFICATION.md # official AJA rules, fees, reviewer-gap audit
-├── SUBMISSION_CHECKLIST.md  # AJA submission readiness checklist
+├── ANNALS_GUIDELINE_VERIFICATION.md # Annals rules, fees, 3-journal comparison (2026-12-23)
+├── AJA_GUIDELINE_VERIFICATION.md # prior AJA rules record (17 Dec 2026)
+├── SUBMISSION_CHECKLIST.md  # Annals of Epidemiology submission readiness checklist
+├── highlights.txt           # 5 highlights (<=85 characters each)
 └── REVIEW_NOTES.md          # bibliography + manuscript/code consistency audit
 ```
 

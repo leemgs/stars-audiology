@@ -23,5 +23,5 @@ pdflatex -interaction=nonstopmode supplement.tex >/dev/null
 pdflatex -interaction=nonstopmode title_page.tex >/dev/null
 pdflatex -interaction=nonstopmode title_page.tex >/dev/null
 
-cp main.pdf STARS_AJA_public_dataset_manuscript_v0.9.pdf
+cp main.pdf STARS_Annals_of_Epidemiology_manuscript_v1.0.pdf
 echo "Built main.pdf, main_blinded.pdf, supplement.pdf, title_page.pdf"

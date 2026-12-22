@@ -1,0 +1,7 @@
+Highlights (each item <=85 characters, including spaces)
+
+1. Perceived stress was associated with tinnitus in Korean adults aged 40-69.
+2. The stress-tinnitus OR was 1.42 (95% CI 1.26-1.60) after key adjustment.
+3. Stress showed only a weak link with audiometric hearing loss (OR 1.18).
+4. The contrast persisted after adjustment for depressed mood and hearing loss.
+5. Cross-sectional single-item data preclude causal or temporal inference.

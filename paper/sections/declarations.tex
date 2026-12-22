@@ -1,28 +1,28 @@
 \section*{Declarations}
-\ifblind
-\textbf{Author Contributions (CRediT):} \emph{[Withheld for masked review; provided on the separate title page.]}
-
-\textbf{Corresponding Author:} \emph{[Withheld for masked review; provided on the separate title page.]}
-\else
-\textbf{Author Contributions (CRediT):} \emph{Geunsik Lim}---Conceptualization, Methodology, Software, Formal analysis, Data curation, Writing (original draft \& editing), Visualization. The author read and approved this draft.
-
-\textbf{Corresponding Author:} Geunsik Lim, Sungkyunkwan University, Republic of Korea. Email: \texttt{leemgs@g.skku.edu}.
+\ifblind\textbf{Author contributions (CRediT):} \emph{[Withheld for masked review; provided on the separate title page.]}
+\else\textbf{Author contributions (CRediT):} \emph{Geunsik Lim}---Conceptualization, Methodology, Software, Formal analysis, Data curation, Writing (original draft \& editing), Visualization. The author read and approved the manuscript.
 \fi
 
-\textbf{Funding:} No external funding was received for this study. Any funding for the prospective clinical extension will be disclosed at that stage.
+\ifblind\textbf{Corresponding author:} \emph{[Withheld for masked review.]}
+\else\textbf{Corresponding author:} Geunsik Lim, College of Information and Communication Engineering, Sungkyunkwan University, 2066 Seobu-ro, Jangan-gu, Suwon, Gyeonggi-do 16419, Republic of Korea. Email: \texttt{leemgs@g.skku.edu}. ORCID: 0000-0003-1845-7132.
+\fi
+
+\textbf{Funding:} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \textbf{Acknowledgments:} The author thanks the Korea Disease Control and Prevention Agency and the U.S. National Center for Health Statistics for the public-use survey data analyzed here.
 
-\textbf{Ethics Approval:} Stages~1--2 use publicly available, fully deidentified survey microdata under each provider's data-use terms and do not constitute new human-subjects research. KNHANES V was approved by the Institutional Review Board of the Korea Centers for Disease Control and Prevention (IRB Nos. 2010-02CON-21-C, 2011-02CON-06-C, and 2012-01EXP-01-2C), and participants provided written informed consent. NHANES protocols were approved by the NCHS Ethics Review Board (Protocol \#2011-17 for 2011--2012 and 2015--2016; Protocol \#2018-01 from October 26, 2017, for 2017--2018, continuing \#2011-17), and participants provided documented informed consent. The Stage-3 clinical extension will obtain institutional review board approval at the participating clinical site before any data collection.
+\textbf{Ethics approval and consent to participate:} KNHANES V was approved by the Institutional Review Board of the Korea Centers for Disease Control and Prevention (IRB Nos. 2010-02CON-21-C, 2011-02CON-06-C, and 2012-01EXP-01-2C), and NHANES protocols were approved by the NCHS Ethics Review Board (Protocol \#2011-17 for 2011--2012 and 2015--2016; Protocol \#2018-01 from October 26, 2017, for 2017--2018, continuing \#2011-17). Written informed consent was obtained from all participants.
 
-\textbf{Reporting Guidelines:} This empirical article follows STROBE \citep{vonelm2007strobe}; the completed STROBE checklist is provided as Supplementary Material and submitted with the manuscript. The prospective prediction and referral-safety components follow TRIPOD+AI \citep{collins2024tripodai} and are developed, with their reporting checklist (\texttt{paper02/checklists/TRIPOD-AI\_checklist.md}), in the companion \sfe paper; the clinical extension will follow SPIRIT.
+\textbf{Reporting guideline:} This observational study follows the STROBE statement \citep{vonelm2007strobe}; the completed STROBE checklist is provided as Supplementary Material.
 
-\textbf{Analysis-Plan Status and Registration:} This is a survey-weighted research study whose planned primary KNHANES perceived-stress analyses are reported here (Section~\ref{sec:results}), with NHANES as directionally consistent supporting evidence; the external-validation, AI-extraction, and clinical-extension components remain prospective (design only). The study was not registered. The analysis configuration and the history of later additions (fully adjusted model, FDR control, conductive-ear exclusion) are recorded in the versioned repository, which is a change log and not an external registration.
+\textbf{Analysis-plan status and registration:} The study was not registered. The primary contrast and adjustment set were planned; the fully adjusted model, FDR control, and tympanometry-restricted analysis were added after the primary estimates and are labeled exploratory. The repository history records when each analysis was added.
 
-\textbf{Data Availability:} KNHANES data are available from the Korea Disease Control and Prevention Agency subject to official access procedures; NHANES public-use files are available from the U.S.\ CDC. The repository provides code, configuration, variable-mapping templates, and a synthetic-data generator, but does not redistribute restricted raw data.
+\textbf{Data availability:} KNHANES data are available from the Korea Disease Control and Prevention Agency subject to official access procedures; NHANES public-use files are available from the U.S. CDC. The repository provides code, configuration, variable-mapping templates, and a synthetic-data generator, but does not redistribute restricted raw data.
 
-\textbf{Code Availability:} All analysis code, configuration, model cards, prompt templates, and the reporting checklist are openly available \ifblind at \emph{[repository URL withheld for masked review]}\else at \url{https://github.com/leemgs/stars-audiology}\fi{} under an open-source license.
+\textbf{Code availability:} Analysis code, configuration, and reporting files are openly available \ifblind at \emph{[repository URL withheld for masked review]}\else at \url{https://github.com/leemgs/stars-audiology}\fi.
 
-\textbf{AI-Use Disclosure:} Generative AI tools assisted in drafting and structuring this manuscript and the code scaffold; the author reviewed and is responsible for all content. In the proposed study, open medical language models will be used only for research feature extraction and guideline-linked explanation from deidentified text, always with clinician verification before analysis and never for autonomous clinical decisions.
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the author used Claude Code (Anthropic), an AI coding assistant, to assist with language editing, LaTeX typesetting, reference formatting, and drafting and scaffolding of the analysis code. After using this tool/service, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
 
-\textbf{Conflicts of Interest:} The author declares no competing interests.
+\section*{Declaration of competing interest}
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.

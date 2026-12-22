@@ -37,3 +37,4 @@ code/outputs/*_analytic.csv
 
 # Versioned PDF copy is a build artifact of build.sh; only paper/main.pdf is tracked.
 paper/STARS_AJA_public_dataset_manuscript_v0.9.pdf
+paper/STARS_Annals_of_Epidemiology_manuscript_v1.0.pdf

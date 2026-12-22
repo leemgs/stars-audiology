@@ -16,7 +16,7 @@ Repository: <https://github.com/leemgs/stars-audiology>
 
 ---
 
-## Paper A — STARS (`paper/`, → *American Journal of Audiology*)
+## Paper A — STARS (`paper/`, → *Annals of Epidemiology*)
 
 ### Core idea
 In a nationally representative Korean sample (KNHANES, adults 40–69), **perceived
@@ -52,19 +52,20 @@ imprecise, and it strengthened after excluding middle-ear pathology.
 
 ### Submission-ready artifacts
 
-- `paper/main.tex` contains the focused AJA Research Article (30 pages, ~4,850-word
-  body, 3 main tables, 2 figures) with a structured **Purpose / Method / Results /
-  Conclusions** abstract of 234 words and six keywords.
-- `paper/title_page.tex` is the non-anonymized title page; the `\ifblind` toggle
-  in `paper/main.tex` suppresses author, affiliation, contribution, and repository
-  identifiers for masked review. Its title matches the manuscript title.
+- `paper/main.tex` contains the focused *Annals of Epidemiology* Original Article
+  (18 pages, ~2,680-word main text, 3 main tables, 1 figure) with a structured
+  **Purpose / Methods / Results / Conclusions** abstract of 199 words and six keywords.
+- `paper/title_page.tex` is the title page; the `\ifblind` toggle in
+  `paper/main.tex` can produce a blinded copy (`main_blinded.pdf`), though Annals
+  uses single-anonymized review (submit `main.pdf`). Its title matches the manuscript title.
 - `paper/cover_letter.md` has the submission date and ORCID filled in, while
-  `paper/SUBMISSION_CHECKLIST.md` records the remaining portal/editorial actions.
-- `paper/supplement.tex` (4 pages; Supplementary Methods S1–S2, Tables S1–S3) and
-  `paper/checklists/` (STROBE) contain the supplementary methods and reporting
-  checklist intended for upload with the manuscript.
-- 13 references, each verified against Crossref (DOI) or its source page, and each
-  cited in the text.
+  `paper/SUBMISSION_CHECKLIST.md` and `paper/ANNALS_GUIDELINE_VERIFICATION.md`
+  record the verified journal rules and the remaining portal/editorial actions.
+- `paper/supplement.tex` (4 pages; Supplementary Methods S1–S2, Tables S1–S3),
+  `paper/highlights.txt`, and `paper/checklists/` (STROBE) contain the supplementary
+  methods, highlights, and reporting checklist intended for upload with the manuscript.
+- 18 references (6 newly added for the literature-gap revision), each verified via
+  PubMed/Crossref (DOI), numbered in citation order, and each cited in the text.
 
 ---
 
@@ -150,7 +151,7 @@ recall depends on the _extraction_ step rather than the rule layer**.
 | **Headline result** | Stress → **tinnitus OR 1.42** vs. **better-ear hearing loss OR 1.18**: a contrast of degree, with the threshold result sensitive to middle-ear exclusion | Structured rule coverage 19/19 (spec. 15/15); end-to-end recall **naive 56% → MedGemma 78% → in-sample tuned 100%** → **residual risk sits in extraction** |
 | **Role of AI** | None in the empirical result; prospective cross-national validation is separated from completed analyses | AI/LLM extraction **is the subject**; a real MedGemma eval is executed as an **authorship-independent stress test** (not external validation) |
 | **Claim discipline** | Association, **not** causation or prevention | Benchmark 100% is in-sample, **not** a deployment guarantee; 18 urgent notes support no model ranking |
-| **Target venue** | *American Journal of Audiology* (SCIE) | *Journal of Biomedical Informatics*, JBI (SCIE; Elsevier, ₩0 subscription route) |
+| **Target venue** | *Annals of Epidemiology* (SCIE; Elsevier; ₩0 subscription route) | *Journal of Biomedical Informatics*, JBI (SCIE; Elsevier, ₩0 subscription route) |
 
 **In one line:** *Paper A* reports that perceived stress is associated more
 strongly with the tinnitus **symptom** than with better-ear hearing loss, without
@@ -198,8 +199,9 @@ cd paper02 && pdflatex main.tex && pdflatex main.tex && pdflatex main.tex   # Pa
 cd paper && pdflatex "\def\BLIND{}\input{main.tex}"
 ```
 
-**Pre-submission status (last full rebuild):** all PDFs compile with no overfull
-boxes and no undefined references; Paper A 30 pp (AJA suggested limit 40 pp),
-Paper B 25 pp (JBI body limit 6,000 words). Journal limits are taken from the AJA
-author instructions (v3.5) and the JBI Guide for Authors (checked 2026-12-22);
-re-check both at submission time.
+**Pre-submission status (last full rebuild, 2026-12-23):** all PDFs compile with no
+overfull boxes and no undefined references; Paper A 18 pp (~2,680-word main text;
+Annals of Epidemiology Original Article limit 3,000 words, 199-word abstract),
+Paper B 25 pp (JBI body limit 6,000 words). Journal limits are taken from the
+Annals of Epidemiology Guide for Authors (checked 2026-12-23) and the JBI Guide for
+Authors (checked 2026-12-22); re-check both at submission time.

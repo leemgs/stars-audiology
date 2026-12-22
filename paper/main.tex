@@ -9,7 +9,7 @@
 \usepackage{hyperref}
 \usepackage{amsmath}
 \usepackage{authblk}
-\usepackage[authoryear,round]{natbib}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage{lineno}
 \usepackage{enumitem}
 \usepackage{xcolor}
@@ -35,19 +35,14 @@
 \cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
-% ---- Masked-review toggle -------------------------------------------------
-% Normal build (default): full author / affiliation / repository details.
-% Blinded build for ASHA masked peer review, run from the paper/ directory:
-%   pdflatex -interaction=nonstopmode "\def\BLIND{}\input{main.tex}"
-%   bibtex main ; then repeat the pdflatex line twice more.
+% ---- Optional blinded build -----------------------------------------------
+% Annals of Epidemiology uses single-anonymized review (author details are
+% shown). A blinded copy can still be built from the paper/ directory with:
+%   pdflatex -interaction=nonstopmode -jobname=main_blinded "\def\BLIND{}\input{main.tex}"
+%   pdflatex ... (3 passes in total)
 % Upload paper/title_page.tex separately as the non-anonymized title page.
-% The manuscript body contains no unguarded author or institutional identifiers
-% and no identity-revealing self-citations; the toggle suppresses repository URLs.
 \newif\ifblind
 \ifdefined\BLIND\blindtrue\else\blindfalse\fi
-% Name of the companion study: shown normally, omitted in the masked build so the
-% text reads "the companion paper" (the trailing space is part of the macro).
-\ifblind\def\sfe{}\else\def\sfe{SAFE-EAR }\fi
 % ---------------------------------------------------------------------------
 
 \title{Perceived Stress, Tinnitus, and Audiometric Hearing Loss in Korean Adults Aged 40--69: A Survey-Weighted Cross-Sectional Analysis of KNHANES}
@@ -55,7 +50,7 @@
 \author{\normalsize\textit{[Author names and affiliations withheld for masked review]}}
 \else
 \author[1]{Geunsik Lim}
-\affil[1]{Sungkyunkwan University, Republic of Korea; \texttt{leemgs@g.skku.edu}}
+\affil[1]{College of Information and Communication Engineering, Sungkyunkwan University, 2066 Seobu-ro, Jangan-gu, Suwon, Gyeonggi-do 16419, Republic of Korea; \texttt{leemgs@g.skku.edu}}
 \fi
 \date{}
 
@@ -66,30 +61,30 @@
 \begin{center}
 \small
 \begin{tabular}{@{}l p{0.66\textwidth}@{}}
-\textbf{Article type:} & Research Article (survey-weighted public-data analysis) with a planned primary contrast \\
-\textbf{Target journal:} & \textit{American Journal of Audiology} (AJA) \\
+\textbf{Article type:} & Original Article (survey-weighted analysis of publicly available survey data) \\
+\textbf{Target journal:} & \textit{Annals of Epidemiology} \\
 \textbf{Running head:} & Perceived Stress, Tinnitus, and Audiometric Thresholds \\
-\textbf{Reporting guidelines:} & STROBE (primary analysis); TRIPOD+AI, SPIRIT (prospective components) \\
-\textbf{Primary findings:} & Real KNHANES perceived-stress results (Table~\ref{tab:results_knhanes}); supporting NHANES results (Table~\ref{tab:results}) \\
-\textbf{Prospective components:} & Cross-national validation, clinician-governed AI extraction, and SSNHL referral-safety layer (plan only; no results) \\
-\textbf{Abstract:} & Structured, 234 words (Purpose/Method/Results/Conclusions) \\
-\textbf{Body word count:} & $\sim$4{,}850 (Introduction through Conclusion; excludes abstract, references, tables, figure captions; prospective protocols and methods-detail tables in Supplementary Materials) \\
-\textbf{Tables:} & 3 main + 3 supplementary \qquad \textbf{Figures:} 2 \qquad \textbf{Supplement:} \texttt{supplement.tex} (Supplementary Methods S1--S2, Tables S1--S3) \\
+\textbf{Reporting guideline:} & STROBE (checklist in Supplementary Material) \\
+\textbf{Abstract:} & Structured, 199 words (Purpose/Methods/Results/Conclusions) \\
+\textbf{Main-text word count:} & $\sim$2{,}680 (Introduction through Conclusions; excludes abstract, references, tables, figure caption, declarations) \\
+\textbf{Tables:} & 3 main + 3 supplementary \qquad \textbf{Figures:} 1 \qquad \textbf{Supplement:} \texttt{supplement.tex} (Supplementary Methods S1--S2, Tables S1--S3) \\
 \ifblind\textbf{Open repository:} & [URL withheld for masked review] \\\else\textbf{Open repository:} & \url{https://github.com/leemgs/stars-audiology} \\\fi
 \end{tabular}
 
 \vspace{2pt}
-{\footnotesize\emph{Note.} The primary KNHANES perceived-stress analysis is reported as a complete empirical result; the cross-national validation, AI-extraction, and clinical-extension components remain prospective (design only).}
+{\footnotesize\emph{Note.} The primary KNHANES analyses are reported as the empirical study; supplementary files contain methods-detail tables and prospective protocol descriptions (design only, no results).}
 \end{center}
 
 \input{sections/abstract}
 \input{sections/introduction}
-\input{sections/related_work}
 \input{sections/methods}
 \input{sections/results}
 \input{sections/discussion}
 \input{sections/conclusion}
 \input{sections/declarations}
 \input{sections/references_manual}
+\input{tables/table_results_knhanes}
+\input{tables/table_extended_knhanes}
+\input{tables/table_results}
 \input{sections/figures}
 \end{document}
