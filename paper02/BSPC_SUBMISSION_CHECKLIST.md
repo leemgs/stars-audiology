@@ -12,7 +12,7 @@ Source: https://www.sciencedirect.com/journal/biomedical-signal-processing-and-c
 
 | Requirement | BSPC rule | Current manuscript / file | Status |
 |---|---|---|---|
-| Article type | Full paper, normally about 5,000 words | Full paper; Introduction–Conclusion 5,508 words (source count; excludes abstract, references, tables, captions, declarations) | OK (about 5,000) |
+| Article type | Full paper, normally about 5,000 words | Full paper; Introduction–Conclusion 5,510 words (source count; excludes abstract, references, tables, captions, declarations) | OK (about 5,000) |
 | Abstract | Fewer than 250 words, standalone | 244 words in `main.tex` PDF and in `abstract_BSPC.txt` / `.docx` | OK |
 | Keywords | 1–7; avoid multi-word keywords with "and"/"of" | 6 keywords | OK |
 | Highlights | Required; 3–5 bullets, each ≤85 characters, separate editable file with "highlights" in the name | `highlights_BSPC.txt` + `highlights_BSPC.docx`; 5 bullets, max 82 chars | OK |

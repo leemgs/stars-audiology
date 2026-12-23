@@ -21,7 +21,7 @@ analyses, portability and workflow discussion, and a BSPC-specific cover letter
 (`cover_letter_BSPC.*`), abstract (`abstract_BSPC.*`, 244 words) and highlights
 (`highlights_BSPC.*`, 5 bullets ≤85 characters). BSPC limits were verified
 against the live Guide for Authors on 2026-12-23: Full paper normally about
-5,000 words (current body 5,508 words), abstract fewer than 250 words (244),
+5,000 words (current body 5,510 words), abstract fewer than 250 words (244),
 1–7 keywords, required highlights (3–5 bullets ≤85 characters), single
 anonymized review, and no charge on the subscription route. See
 `BSPC_SUBMISSION_CHECKLIST.md`, `SUBMISSION_CHECKLIST.md` (JBI record) and
