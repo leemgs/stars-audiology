@@ -49,7 +49,7 @@ from typing import Dict, Iterable, List, Sequence, Tuple
 import numpy as np
 from scipy import stats
 
-from contract import load_contract_spec, otology_contract
+from contract import load_contract_specs, otology_contract
 from contract_variants import (
     extract_features_v2_no_cooccurrence,
     extract_features_v2_no_suppression,
@@ -490,13 +490,15 @@ def contract_section() -> dict:
     out = {"otology": otology_contract().verify_monotone_override()}
     spec_path = CONFIG / "contract_extension_spec.yaml"
     if spec_path.exists():
-        illustrative = load_contract_spec(spec_path)
-        out["illustrative_extension"] = {
-            "name": illustrative.name,
-            "domain": illustrative.domain,
-            "evaluated": illustrative.evaluated,
-            "verification": illustrative.verify_monotone_override(),
-        }
+        out["illustrative_extensions"] = [
+            {
+                "name": c.name,
+                "domain": c.domain,
+                "evaluated": c.evaluated,
+                "verification": c.verify_monotone_override(),
+            }
+            for c in load_contract_specs(spec_path)
+        ]
     return out
 
 

@@ -12,7 +12,7 @@ from __future__ import annotations
 from itertools import product
 from pathlib import Path
 
-from contract import load_contract_spec, otology_contract
+from contract import load_contract_spec, load_contract_specs, otology_contract
 from contract_variants import (
     _extract_v2_like,
     extract_features_v2_no_suppression,
@@ -57,6 +57,15 @@ def test_untested_extension_spec_is_marked_unevaluated():
     report = contract.verify_monotone_override()
     assert report["all_properties_hold"] is True
     assert report["n_assignments"] == 64
+
+
+def test_all_extension_specs_are_unevaluated_and_structurally_verified():
+    spec = Path(__file__).resolve().parents[1] / "config" / "contract_extension_spec.yaml"
+    contracts = load_contract_specs(spec)
+    assert len(contracts) == 3
+    assert all(c.evaluated is False for c in contracts)
+    assert all(c.verify_monotone_override()["all_properties_hold"] for c in contracts)
+    assert sorted(len(c.feature_keys) for c in contracts) == [4, 6, 6]
 
 
 def test_v2_ablation_replicates_reference_exactly():

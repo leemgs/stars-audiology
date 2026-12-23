@@ -1,0 +1,6 @@
+Highlights
+- Contract gate makes a fired red-flag rule non-suppressible by model scores.
+- Verified override, monotonicity and order invariance over all 256 feature vectors.
+- On 37 curated notes, end-to-end red-flag recall was 56%, 78%, and 100%.
+- 127-rule-subset enumeration shows four to five rules suffice on the benchmark.
+- One unrelated history sentence cuts one extractor's recall from 100% to 39%.

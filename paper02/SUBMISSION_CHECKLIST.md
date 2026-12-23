@@ -1,5 +1,10 @@
 # SAFE-EAR submission-readiness checklist — Journal of Biomedical Informatics (JBI)
 
+> **Archived record (2026-12-22 JBI submission `JBI-26-4966`).** JBI declined the
+> manuscript on 2026-12-23 (desk reject, no external review); the manuscript was
+> transferred to BSPC (`BSPC-S-26-28109`). The current checklist is
+> `BSPC_SUBMISSION_CHECKLIST.md`.
+
 Target article category: **Research Paper** (original research), *Journal of
 Biomedical Informatics* (Elsevier; AMIA-endorsed methodology journal).
 

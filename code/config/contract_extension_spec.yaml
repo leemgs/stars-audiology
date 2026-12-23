@@ -37,3 +37,67 @@ contracts:
           purpose: "illustrative conjunction; clinical appropriateness not reviewed"
       urgent_message: "URGENT (illustrative spec only; not a validated pathway)."
       routine_message: "Routine (illustrative spec only; not a validated pathway)."
+
+  # -----------------------------------------------------------------------
+  # Additional illustrative specs added for the portability analysis. Like the
+  # BE-FAST sketch above, these are design scaffolding ONLY: they have NOT been
+  # evaluated on any data, NOT been reviewed by clinicians, and NO performance
+  # or clinical claim is made for them. Their only verified property is the
+  # software invariant of the generic contract engine (see run_robustness_analysis.py).
+  # -----------------------------------------------------------------------
+  - contract:
+      name: "Sepsis-like deterioration screen (NOT EVALUATED; design spec only)"
+      domain: "emergency medicine (illustrative extension; no data evaluated)"
+      evaluated: false
+      feature_keys:
+        - suspected_infection
+        - respiratory_rate_high
+        - altered_mentation
+        - systolic_bp_low
+      rules:
+        # A 2-of-3 threshold written in disjunctive normal form: each clause is
+        # one pair of criteria together with the suspected-infection context.
+        - name: "suspected_infection_and_respiratory_and_mental"
+          required: [suspected_infection, respiratory_rate_high, altered_mentation]
+          purpose: "illustrative 2-of-3 threshold clause"
+        - name: "suspected_infection_and_respiratory_and_bp"
+          required: [suspected_infection, respiratory_rate_high, systolic_bp_low]
+          purpose: "illustrative 2-of-3 threshold clause"
+        - name: "suspected_infection_and_mental_and_bp"
+          required: [suspected_infection, altered_mentation, systolic_bp_low]
+          purpose: "illustrative 2-of-3 threshold clause"
+      urgent_message: "URGENT (illustrative spec only; not a validated pathway)."
+      routine_message: "Routine (illustrative spec only; not a validated pathway)."
+
+  - contract:
+      name: "Outpatient otology routine-path gate (NOT EVALUATED; design spec only)"
+      domain: "outpatient otolaryngology, non-urgent follow-up (illustrative extension; no data evaluated)"
+      evaluated: false
+      feature_keys:
+        - new_sudden_or_rapid_change
+        - unilateral_tinnitus_with_asymmetry
+        - acute_aural_fullness_with_drop
+        - acute_vertigo
+        - focal_neurologic_sign
+        - incomplete_audiometry
+      rules:
+        - name: "new_sudden_or_rapid_change"
+          required: [new_sudden_or_rapid_change]
+          purpose: "de-escalation is allowed only when no trigger fires"
+        - name: "unilateral_tinnitus_with_asymmetry"
+          required: [unilateral_tinnitus_with_asymmetry]
+          purpose: "same combined-rule logic as the evaluated otology contract"
+        - name: "acute_aural_fullness_with_drop"
+          required: [acute_aural_fullness_with_drop]
+          purpose: "acute symptom cluster"
+        - name: "acute_vertigo"
+          required: [acute_vertigo]
+          purpose: "acute vestibular symptom"
+        - name: "focal_neurologic_sign"
+          required: [focal_neurologic_sign]
+          purpose: "focal neurologic sign"
+        - name: "incomplete_audiometry"
+          required: [incomplete_audiometry]
+          purpose: "missing audiometry blocks routine de-escalation"
+      urgent_message: "URGENT (illustrative spec only; not a validated pathway)."
+      routine_message: "Routine (illustrative spec only; not a validated pathway)."

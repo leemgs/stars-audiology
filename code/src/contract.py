@@ -186,15 +186,7 @@ def otology_contract() -> SafetyContract:
     )
 
 
-def load_contract_spec(path: str | Path) -> SafetyContract:
-    """Load a YAML contract specification (extension point; not a validated domain)."""
-    import yaml
-
-    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    if "contracts" in data:
-        contract = data["contracts"][0]["contract"]
-    else:
-        contract = data["contract"]
+def _contract_from_mapping(contract: Mapping) -> SafetyContract:
     return SafetyContract(
         name=contract["name"],
         domain=contract["domain"],
@@ -206,6 +198,21 @@ def load_contract_spec(path: str | Path) -> SafetyContract:
         routine_message=contract.get("routine_message", ROUTINE_MESSAGE),
         evaluated=bool(contract.get("evaluated", False)),
     )
+
+
+def load_contract_specs(path: str | Path) -> List[SafetyContract]:
+    """Load every contract in a YAML specification file (extension points)."""
+    import yaml
+
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    if "contracts" in data:
+        return [_contract_from_mapping(item["contract"]) for item in data["contracts"]]
+    return [_contract_from_mapping(data["contract"])]
+
+
+def load_contract_spec(path: str | Path) -> SafetyContract:
+    """Load the first YAML contract specification (extension point; not a validated domain)."""
+    return load_contract_specs(path)[0]
 
 
 def verify_otology_contract() -> Dict[str, int]:

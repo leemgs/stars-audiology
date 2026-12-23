@@ -60,3 +60,24 @@ papers; the existing `main_blinded.pdf` supports its review format.
 
 **Fallback: Methods of Information in Medicine** (SCIE, hybrid ₩0, methods in
 health informatics, lower IF 2.4).
+
+## Post-JBI transfer to BSPC (2026-12-23)
+
+JBI declined `JBI-26-4966` on 2026-12-23 (desk reject without external review:
+"lack of sufficient novelty" and no in-depth generalizability/clinical-practice
+analysis). Through Elsevier's Transfer Your Manuscript service the manuscript
+was transferred to **Biomedical Signal Processing and Control (BSPC)** — the
+*only* offered suggestion that gives a **Subscription ₩0** route
+(ISSN 1746-8094; WoS SCIE; Scopus Q1, CiteScore 13.0; IF 5.7; first decision
+median ~10 days; subscription publishing, optional OA APC USD 3,470). The draft
+is **BSPC-S-26-28109** (Incomplete Submissions; not yet submitted).
+
+- BSPC Full paper: normally about 5,000 words (current body 5,508); abstract
+  fewer than 250 words (244); keywords 1–7; **required highlights** 3–5 bullets
+  ≤85 characters; single anonymized review; graphical abstract encouraged.
+- Scope risk: BSPC is centred on biomedical signal/image processing. The
+  revision adds an explicit "Scope relative to biomedical signals" subsection
+  (text-based benchmark, no audio/EEG/ECG/imaging data; contract as a
+  data-stream interface that can accept biosignal-derived feature vectors) and
+  a BSPC-specific cover letter; no biosignal claim is made.
+- See `BSPC_SUBMISSION_CHECKLIST.md` for the item-by-item status.

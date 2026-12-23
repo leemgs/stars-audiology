@@ -43,6 +43,13 @@ from being mistaken for stronger clinical evidence.
 | Combined tinnitus+asymmetry rule prevents over-referral | Structured specificity drops 100%→87% when replaced by tinnitus alone | In-sample design ablation |
 | Clause-scoped context handling fixes mixed-concern notes | 4/4 on four author-constructed probes; 18/18, 19/19 on benchmark | Post hoc design hypothesis |
 | Real-note transportability | No patient notes | Prospective only |
+| Contract guarantee (G1–G4) | Formal definitions + exhaustive check over 2^8 vectors and 7! permutations | Software invariant on the finite schema; not clinical completeness |
+| 4–5 rules suffice on this benchmark | In-sample subset enumeration (127 subsets; 255 designs) | Benchmark-specific, post hoc; not a deployment prescription |
+| Combined tinnitus+asymmetry rule prevents over-referral | Structured specificity 100%→87% when relaxed to either single feature; v2 E2E 100%→95% for tinnitus alone | In-sample design ablation |
+| Unrelated history sentence collapses document-level v2 | Perturbation stress tests: v2 recall 100%→39% (7/18); v2c 100%; v1 unchanged | Derived perturbed texts on same 37 notes; not new cases |
+| Marginal feature recall cannot predict end-to-end recall | Independence-model expected vs observed: v1 73% vs 56%, MedGemma 92% vs 78%, v2 96% vs 100% | Approximation ignores correlation/clustering; MedGemma case-level data unavailable |
+| Sample size / alert-burden planning | Arithmetic from exact binomial bound and CP lower specificity: 299 urgent cases for 1% upper bound; ~175 false alarms/1,000 at 1% prevalence | Planning arithmetic, not prevalence estimate |
+| Portability to other specialties | Structural verification of 3 illustrative specs (stroke 6/4, emergency 4/3, ENT non-urgent 6/6) | Engine check only; specs NOT evaluated, not clinically reviewed |
 
 ## What changed after the JAMIA desk rejection (2026-12-22)
 
@@ -94,3 +101,23 @@ abstention failures, clinician review time, and inter-annotator disagreement.
 - Evaluate reviewer workload and false-alert burden at realistic prevalence.
 - Version the guideline-to-rule traceability matrix and have it reviewed by an
   otologist before any clinical deployment claim.
+
+## What changed after the JBI desk rejection (2026-12-23) — BSPC revision
+
+- Re-targeted through Elsevier Transfer Your Manuscript to *Biomedical Signal
+  Processing and Control* (`BSPC-S-26-28109`; Subscription ₩0; see
+  `BSPC_SUBMISSION_CHECKLIST.md`).
+- Added formal contract account (G1–G4), exhaustive rule-design enumeration
+  (127 subsets + 3 tinnitus relaxations = 255 designs), decision-boundary
+  margins and evidence coverage, eight deterministic perturbation stress tests,
+  analytic error-propagation check, clinical-translation planning arithmetic,
+  three unevaluated portability specifications with structural verification,
+  deterministic-layer latency measurement, and a dedicated biosignal-scope
+  subsection.
+- Added Figure 2 (perturbation stress tests), main Table 7 (rule-design space),
+  Supplementary Tables S9–S14, `code/src/run_robustness_analysis.py`,
+  `code/src/test_robustness.py`, `outputs/robustness_analysis.json`, BSPC cover
+  letter, BSPC abstract/highlights files, and updated title page.
+- No new patient data, no synthetic outcomes, no invented numbers; all new
+  values are computed from the existing benchmark, deterministic extractors,
+  archived JSONs and the contract engine.

@@ -7,22 +7,25 @@ This is the **companion paper** to the STARS survey study in [`../paper/`](../pa
 STARS reports the empirical finding (in a cross-sectional analysis, perceived stress
 was associated more strongly with the tinnitus symptom than with the audiometric threshold) and specifies a prospective AI/safety
 component; **this paper develops that safety/extraction component with real
-results** on an open benchmark. It was submitted to the ***Journal of Biomedical
-Informatics* (JBI)** — an Elsevier SCIE-indexed methodology journal that is free
-to publish in via its standard (non-open-access) subscription route — on
-2026-12-22 (manuscript number **JBI-26-4966**, Original Research, subscription
-route ₩0) after the
-previous target (JAMIA, `amiajnl-2026-021972`) declined the manuscript without
-external review on 2026-12-22. The manuscript follows JBI's Research Paper
-format: structured abstract (Objective / Methods / Results / Conclusion),
-numbered square-bracket references in order of first citation, Statement of
-Significance, and a dedicated generative-AI declaration section before the
-reference list. Limits were verified against the live JBI Guide for Authors on
-2026-12-22: 6,000 words of body text, a 300-word structured abstract, at most 8
-figures and tables, a graphical abstract, and no charge on the subscription
-route (open access is optional). See `SUBMISSION_CHECKLIST.md` for the
-item-by-item compliance table and `JOURNAL_SELECTION.md` for the verified
-comparison of zero-fee SCIE candidates.
+results** on an open benchmark. It was first submitted to the ***Journal of Biomedical
+Informatics* (JBI)** on 2026-12-22 (manuscript number **JBI-26-4966**, subscription
+route ₩0) after the *Journal of the American Medical Informatics Association*
+(`amiajnl-2026-021972`) declined it without external review on 2026-12-22. JBI
+declined it on 2026-12-23 (desk reject, citing lack of sufficient novelty and
+no in-depth generalizability/clinical-applicability analysis, without external
+review) and the manuscript was transferred through the Elsevier Transfer Your
+Manuscript service to ***Biomedical Signal Processing and Control* (BSPC)** as
+**BSPC-S-26-28109** (Incomplete Submissions; not yet submitted). The 2026-12-23
+revision adds formal contract guarantees, rule-design/boundary/perturbation
+analyses, portability and workflow discussion, and a BSPC-specific cover letter
+(`cover_letter_BSPC.*`), abstract (`abstract_BSPC.*`, 244 words) and highlights
+(`highlights_BSPC.*`, 5 bullets ≤85 characters). BSPC limits were verified
+against the live Guide for Authors on 2026-12-23: Full paper normally about
+5,000 words (current body 5,508 words), abstract fewer than 250 words (244),
+1–7 keywords, required highlights (3–5 bullets ≤85 characters), single
+anonymized review, and no charge on the subscription route. See
+`BSPC_SUBMISSION_CHECKLIST.md`, `SUBMISSION_CHECKLIST.md` (JBI record) and
+`JOURNAL_SELECTION.md`.
 
 ## What is real here (and what is prospective)
 
@@ -58,6 +61,37 @@ comparison of zero-fee SCIE candidates.
     (Supplementary Table S8);
   - a generic `contract.py` engine and an explicitly unevaluated BE-FAST stroke
     extension spec (`code/config/contract_extension_spec.yaml`).
+- **Real results — robustness and design analysis (added 2026-12-23, post-JBI):**
+  - formal contract account: G1 override soundness, G2 monotonicity, G3 order
+    invariance, G4 extraction bound, verified exhaustively over all 256 feature
+    vectors and all 5,040 rule permutations;
+  - exhaustive rule-design space: 127 non-empty rule subsets + 3 tinnitus-rule
+    relaxations (255 designs); 4 structured-perfect and 16 v2-perfect subsets,
+    minimum 5 and 4 rules respectively, no perfect v1 subset; relaxing the
+    combined tinnitus–asymmetry rule drops structured specificity 100%→87% and
+    v2 end-to-end specificity 100%→95%; omitting it drops structured
+    sensitivity to 95% and v2 recall to 89%;
+  - decision-boundary margins: all 8 rule-v1 missed urgent notes are one feature
+    flip from urgent and have zero evidence coverage; 3/10 v1 and 3/18 v2
+    recalled urgent notes sit at distance 1 from routine;
+  - perturbation stress tests (8 deterministic perturbations of the same 37
+    notes): neutral/negated/reversed/lowercase controls unchanged; one-character
+    typo lowers v1 recall to 50% and specificity to 84%, and v2/v2c specificity to
+    89%; an unrelated ``History of…'' prefix or suffix lowers v2 recall from
+    100% to 39% while clause-scoped v2c holds 100%; generated in Figure 2 and
+    Supplementary Table S11;
+  - analytic error-propagation check: independence-model expected recall v1 73%
+    (observed 56%), v2 96% (observed 100%), MedGemma 92% (observed 78%); errors
+    cluster within notes so marginal feature recall cannot replace case-level
+    evaluation;
+  - clinical-translation planning arithmetic: with zero misses, 299 consecutive
+    adjudicated urgent cases give a one-sided 95% upper bound of 1% on missed
+    red flags (59 for 5%); at 1% prevalence the exact 95% lower specificity bound
+    (82%) allows ~175 false alarms per 1,000 presentations;
+  - local deterministic-layer latency ~3.3 µs/note (rule extractors 41–73 µs/note;
+    LLM latency not recorded), and three explicitly unevaluated portability
+    specifications (stroke BE-FAST, emergency sepsis-like screen, outpatient ENT
+    routine-path gate) pass the same structural check.
 - **Still prospective:** evaluation on **real** clinical free text (rather than the
   open benchmark) needs IRB-approved, deidentified data; larger MedGemma variants
   and few-shot prompting remain to be tested; the staged clinical-translation
@@ -81,7 +115,11 @@ python src/make_paper_tables.py      # composes the multi-run tables (Table 3,
                                      # Supplementary Tables S2 and S4)
 python src/run_supplementary_analysis.py   # exact CIs, ablations, failure modes,
                                            # bootstrap, prevalence, contract check
-python -m pytest -q src               # full test suite (30 tests)
+python src/run_robustness_analysis.py      # rule-design space, decision margins,
+                                           # perturbations, independence check,
+                                           # planning arithmetic, portability,
+                                           # latency; writes 6 tables + Fig. 2
+python -m pytest -q src               # full test suite (36 tests)
 ```
 
 `make_paper_tables.py` runs before `run_supplementary_analysis.py`: it reads the
@@ -133,7 +171,7 @@ No local GPU? Open the turnkey **free-GPU notebook**
 Benchmark and code: `code/src/redflag_benchmark.py`, `safety.py`, `contract.py`,
 `contract_variants.py`, `llm_extract.py`, `llm_medgemma.py`,
 `run_redflag_eval.py`, `run_extraction_eval.py`, `run_llm_eval.py`,
-`run_supplementary_analysis.py`.
+`run_supplementary_analysis.py`, `run_robustness_analysis.py`.
 
 ## Build the PDFs
 
@@ -141,32 +179,38 @@ Benchmark and code: `code/src/redflag_benchmark.py`, `safety.py`, `contract.py`,
 cd paper02 && bash build.sh
 ```
 
-`build.sh` writes `main.pdf` (25 pp), `main_blinded.pdf` (masked, 25 pp) and
-`supplement.pdf` (8 pp), then reports overfull boxes and unresolved references
+`build.sh` writes `main.pdf` (27 pp), `main_blinded.pdf` (masked, 27 pp) and
+`supplement.pdf` (15 pp), then reports overfull boxes and unresolved references
 for each; it exits non-zero if any are found. With only tectonic available it
-builds `main.pdf` alone. Also compile the standalone title page and cover
-letter with `pdflatex title_page.tex` / `pdflatex cover_letter.tex`, and build
-the graphical abstract with `python3 make_graphical_abstract.py`.
+builds `main.pdf` alone. Also compile the standalone files with `pdflatex
+title_page.tex`, `pdflatex cover_letter_BSPC.tex`, and `pdflatex
+statement_of_significance.tex`; the old `cover_letter.tex` is the archived JBI
+letter. Build the graphical abstract with `python3 make_graphical_abstract.py`.
 
 | File | What |
 |------|------|
-| `main.tex` | JBI-format manuscript (inline bibliography, ordered by first citation, DOIs) |
-| `supplement.tex` | Online-only supplement: Tables S1–S8 |
-| `cover_letter.md` / `cover_letter.pdf` | JBI cover letter |
-| `title_page.tex` / `title_page.pdf` | Standalone title page |
-| `graphical_abstract.png` / `.pdf` | Required graphical abstract (1600×900 px) |
-| `highlights.txt` | Optional highlights (5 bullets ≤85 chars) |
+| `main.tex` | BSPC/Elsevier-format manuscript (inline bibliography, ordered by first citation, DOIs) |
+| `supplement.tex` | Online-only supplement: Tables S1–S14 |
+| `cover_letter_BSPC.md` / `.tex` / `.pdf` | BSPC cover letter (transfer from JBI, improvements, Subscription ₩0, scope note) |
+| `abstract_BSPC.txt` / `.docx` | BSPC EM abstract field text (244 words, matches PDF) |
+| `highlights_BSPC.txt` / `.docx` | Required BSPC highlights (5 bullets ≤85 characters) |
+| `cover_letter.md` / `cover_letter.pdf` | Archived JBI cover letter |
+| `title_page.tex` / `title_page.pdf` | Standalone title page (BSPC) |
+| `graphical_abstract.png` / `.pdf` | Graphical abstract (1600×900 px; optional for BSPC) |
+| `highlights.txt` | Highlights (current content; see `highlights_BSPC.*`) |
 | `checklists/TRIPOD-AI_checklist.md` | TRIPOD+AI item-by-item checklist |
 | `checklists/TRIPOD-LLM_checklist.md` | TRIPOD-LLM item-by-item checklist |
 | `CONTRIBUTION_AUDIT.md` | Evidence/claim boundary and prioritized next validation study |
-| `SUBMISSION_CHECKLIST.md` | JBI compliance table, portal actions, scientific risks |
+| `BSPC_SUBMISSION_CHECKLIST.md` | BSPC compliance, portal status (`BSPC-S-26-28109`), remaining actions |
+| `SUBMISSION_CHECKLIST.md` | Archived JBI compliance table |
 | `JOURNAL_SELECTION.md` | Verified zero-fee SCIE journal comparison (official URLs) |
 | `tables/`  | Auto-generated result tables (`\input` by `main.tex` / `supplement.tex`) |
-| `outputs/` | Archived result JSONs + `supplementary_analysis.json` |
+| `figures/fig_robustness.pdf` | Perturbation stress-test figure (Figure 2) |
+| `outputs/` | Archived result JSONs + `supplementary_analysis.json` + `robustness_analysis.json` |
 
 ## Masked (anonymized) build
 
-JBI uses **single anonymized review**, so `main.pdf` (author details visible) is
+BSPC uses **single anonymized review**, so `main.pdf` (author details visible) is
 the submission build; `main_blinded.pdf` is kept only in case a venue or editor
 asks for anonymity. It is built with the `\BLIND` toggle (title-page block,
 author block, corresponding-author and CRediT lines, repository URL and the

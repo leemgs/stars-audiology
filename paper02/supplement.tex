@@ -35,7 +35,7 @@
 \thispagestyle{empty}
 
 \noindent This online-only supplement documents the operational definitions and
-the artefacts behind the main manuscript. It contains eight supplementary
+the artefacts behind the main manuscript. It contains fourteen supplementary
 tables. Table~S1 gives the full specification and clinical rationale of the
 seven deterministic triggers (the main text lists them in Materials and
 Methods, ``Guideline-informed operational rules''). Table~S2 reports per-feature
@@ -49,9 +49,13 @@ intervals alongside the Wilson intervals. Table~S6 reports the
 leave-one-rule-out and combined-rule design ablation. Table~S7 decomposes
 feature-level misses by extractor. Table~S8 gives illustrative prevalence
 arithmetic computed from the measured operating characteristics; it is not a
-prevalence estimate. Completed TRIPOD+AI and TRIPOD-LLM checklists are supplied
-as separate online-only files. No patient data appear anywhere in this
-supplement.
+prevalence estimate. Tables~S9--S14 report the robustness and planning analyses: the
+exhaustive rule-design space (S9), decision-boundary margins and evidence
+coverage (S10), perturbation stress tests (S11), contract portability
+specifications and structural verification (S12), clinical-translation
+planning arithmetic (S13), and the analytic error-propagation check (S14).
+Completed TRIPOD+AI and TRIPOD-LLM checklists are supplied as separate
+online-only files. No patient data appear anywhere in this supplement.
 
 \input{tables/table_rule_traceability}
 
@@ -151,5 +155,69 @@ hypothetical prevalences. These are arithmetic illustrations, not clinical
 prevalence estimates; the benchmark is deliberately enriched for red flags.
 
 \input{tables/table_prevalence}
+
+\clearpage
+\section*{Exhaustive rule-design space}
+Table~S9 enumerates all 127 non-empty subsets of the seven deterministic rules
+and the three relaxations of the combined tinnitus-with-asymmetry rule (255
+designs in total), evaluated on the structured cases and end-to-end through rule
+v1 and v2. The main-text Results section summarises the result: four
+structured-perfect and sixteen v2-perfect subsets, five and four rules
+respectively at minimum, and no perfect v1 subset. All values are
+computed by \texttt{code/src/run\_robustness\_analysis.py}; the enumeration is
+an in-sample, post hoc diagnostic and not a clinical prescription.
+
+\input{tables/table_rule_design_space}
+
+\clearpage
+\section*{Decision-boundary margin and evidence coverage}
+Table~S10 reports, for each extractor variant, how many recalled urgent notes
+lie one or two feature flips from routine (TP margin), how many missed urgent
+notes lie one flip from an urgent rule (FN dist 1), and how many missed urgent
+notes had zero evidence coverage of any gold-satisfied rule (FN cov 0).
+
+\input{tables/table_decision_boundary}
+
+\clearpage
+\section*{Perturbation stress tests}
+Table~S11 applies eight deterministic surface perturbations to the same 37
+notes with gold labels unchanged: a neutral prefix, an unrelated negated
+sentence, sentence reversal, lowercase/punctuation removal, a one-character
+typo, an unrelated ``History of hypertension'' prefix and an unrelated
+``History of tonsillectomy'' suffix. Perturbed texts are derived sensitivity
+analyses, not new benchmark cases.
+
+\input{tables/table_perturbation}
+
+\clearpage
+\section*{Contract portability specifications}
+Table~S12 lists the evaluated otology contract and three explicitly unevaluated
+illustrative specifications (acute stroke BE-FAST, an emergency sepsis-like
+screen, and an outpatient ENT routine-path gate), with the structural
+verification counts from the generic contract engine. Only the otology
+contract is evaluated on data; the other specifications were not reviewed by
+clinicians and have no performance claim.
+
+\input{tables/table_portability}
+
+\clearpage
+\section*{Clinical-translation planning arithmetic}
+Table~S13 gives the zero-miss sample sizes needed for a 95\% upper bound on the
+missed-red-flag rate (one-sided and two-sided) and the alert burden at a
+hypothetical 1\% prevalence using the point estimate or the exact 95\% lower
+bound of specificity. These are planning arithmetic and not prevalence
+estimates.
+
+\input{tables/table_planning}
+
+\clearpage
+\section*{Analytic error-propagation check}
+Table~S14 compares observed end-to-end recall with the recall expected if the
+archived per-feature recalls acted independently across features. The
+mismatch for v1 and MedGemma shows that extraction errors cluster within
+notes, so marginal feature recall cannot substitute for a case-level
+benchmark.
+
+\input{tables/table_independence_check}
 
 \end{document}

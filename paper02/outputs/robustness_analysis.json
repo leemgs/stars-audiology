@@ -1,0 +1,1272 @@
+{
+  "generated_by": "code/src/run_robustness_analysis.py",
+  "rule_design_space": {
+    "n_rule_subsets_nonempty": 127,
+    "n_relaxed_designs": 255,
+    "structured_perfect_subsets": [
+      [
+        "sudden_hearing_loss",
+        "rapidly_progressive_loss",
+        "single_sided_tinnitus_asymmetry",
+        "vertigo",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "rapidly_progressive_loss",
+        "unilateral_sudden_symptom",
+        "single_sided_tinnitus_asymmetry",
+        "vertigo",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "rapidly_progressive_loss",
+        "aural_fullness_acute_onset",
+        "single_sided_tinnitus_asymmetry",
+        "vertigo",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "rapidly_progressive_loss",
+        "unilateral_sudden_symptom",
+        "aural_fullness_acute_onset",
+        "single_sided_tinnitus_asymmetry",
+        "vertigo",
+        "focal_neurologic_sign"
+      ]
+    ],
+    "rule_v1_perfect_subsets": [],
+    "rule_v2_perfect_subsets": [
+      [
+        "sudden_hearing_loss",
+        "rapidly_progressive_loss",
+        "single_sided_tinnitus_asymmetry",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "unilateral_sudden_symptom",
+        "single_sided_tinnitus_asymmetry",
+        "focal_neurologic_sign"
+      ],
+      [
+        "unilateral_sudden_symptom",
+        "aural_fullness_acute_onset",
+        "single_sided_tinnitus_asymmetry",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "rapidly_progressive_loss",
+        "unilateral_sudden_symptom",
+        "single_sided_tinnitus_asymmetry",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "rapidly_progressive_loss",
+        "aural_fullness_acute_onset",
+        "single_sided_tinnitus_asymmetry",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "rapidly_progressive_loss",
+        "single_sided_tinnitus_asymmetry",
+        "vertigo",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "unilateral_sudden_symptom",
+        "aural_fullness_acute_onset",
+        "single_sided_tinnitus_asymmetry",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "unilateral_sudden_symptom",
+        "single_sided_tinnitus_asymmetry",
+        "vertigo",
+        "focal_neurologic_sign"
+      ],
+      [
+        "rapidly_progressive_loss",
+        "unilateral_sudden_symptom",
+        "aural_fullness_acute_onset",
+        "single_sided_tinnitus_asymmetry",
+        "focal_neurologic_sign"
+      ],
+      [
+        "unilateral_sudden_symptom",
+        "aural_fullness_acute_onset",
+        "single_sided_tinnitus_asymmetry",
+        "vertigo",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "rapidly_progressive_loss",
+        "unilateral_sudden_symptom",
+        "aural_fullness_acute_onset",
+        "single_sided_tinnitus_asymmetry",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "rapidly_progressive_loss",
+        "unilateral_sudden_symptom",
+        "single_sided_tinnitus_asymmetry",
+        "vertigo",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "rapidly_progressive_loss",
+        "aural_fullness_acute_onset",
+        "single_sided_tinnitus_asymmetry",
+        "vertigo",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "unilateral_sudden_symptom",
+        "aural_fullness_acute_onset",
+        "single_sided_tinnitus_asymmetry",
+        "vertigo",
+        "focal_neurologic_sign"
+      ],
+      [
+        "rapidly_progressive_loss",
+        "unilateral_sudden_symptom",
+        "aural_fullness_acute_onset",
+        "single_sided_tinnitus_asymmetry",
+        "vertigo",
+        "focal_neurologic_sign"
+      ],
+      [
+        "sudden_hearing_loss",
+        "rapidly_progressive_loss",
+        "unilateral_sudden_symptom",
+        "aural_fullness_acute_onset",
+        "single_sided_tinnitus_asymmetry",
+        "vertigo",
+        "focal_neurologic_sign"
+      ]
+    ],
+    "structured_perfect_count": 4,
+    "rule_v1_perfect_count": 0,
+    "rule_v2_perfect_count": 16,
+    "min_rule_count_for_perfect": {
+      "structured": 5,
+      "rule_v2_e2e": 4
+    },
+    "core_rules_in_every_perfect_subset": {
+      "structured": [
+        "focal_neurologic_sign",
+        "rapidly_progressive_loss",
+        "single_sided_tinnitus_asymmetry",
+        "sudden_hearing_loss",
+        "vertigo"
+      ],
+      "rule_v2_e2e": [
+        "focal_neurologic_sign",
+        "single_sided_tinnitus_asymmetry"
+      ]
+    },
+    "best_rule_v1": {
+      "sensitivity": 0.5555555555555556,
+      "specificity": 1.0,
+      "rules": [
+        "unilateral_sudden_symptom",
+        "aural_fullness_acute_onset",
+        "single_sided_tinnitus_asymmetry",
+        "focal_neurologic_sign"
+      ]
+    },
+    "selected_designs": [
+      {
+        "label": "Full seven-rule layer",
+        "rules": [
+          "sudden_hearing_loss",
+          "rapidly_progressive_loss",
+          "unilateral_sudden_symptom",
+          "aural_fullness_acute_onset",
+          "single_sided_tinnitus_asymmetry",
+          "vertigo",
+          "focal_neurologic_sign"
+        ],
+        "tinnitus_rule": "combined_and",
+        "structured": {
+          "tp": 19,
+          "fn": 0,
+          "fp": 0,
+          "tn": 15,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_cp": [
+            0.8235330881930346,
+            1.0
+          ],
+          "specificity_cp": [
+            0.7819806390894659,
+            1.0
+          ]
+        },
+        "rule_v1": {
+          "tp": 10,
+          "fn": 8,
+          "fp": 2,
+          "tn": 17,
+          "sensitivity": 0.5555555555555556,
+          "specificity": 0.8947368421052632,
+          "sensitivity_cp": [
+            0.30757165899875616,
+            0.7846984926127001
+          ],
+          "specificity_cp": [
+            0.668623335543234,
+            0.9869878356282226
+          ]
+        },
+        "rule_v2": {
+          "tp": 18,
+          "fn": 0,
+          "fp": 0,
+          "tn": 19,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_cp": [
+            0.8146980318621477,
+            1.0
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      {
+        "label": "Minimal structured-perfect subset (5 rules)",
+        "rules": [
+          "focal_neurologic_sign",
+          "rapidly_progressive_loss",
+          "single_sided_tinnitus_asymmetry",
+          "sudden_hearing_loss",
+          "vertigo"
+        ],
+        "tinnitus_rule": "combined_and",
+        "structured": {
+          "tp": 19,
+          "fn": 0,
+          "fp": 0,
+          "tn": 15,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_cp": [
+            0.8235330881930346,
+            1.0
+          ],
+          "specificity_cp": [
+            0.7819806390894659,
+            1.0
+          ]
+        },
+        "rule_v1": {
+          "tp": 10,
+          "fn": 8,
+          "fp": 2,
+          "tn": 17,
+          "sensitivity": 0.5555555555555556,
+          "specificity": 0.8947368421052632,
+          "sensitivity_cp": [
+            0.30757165899875616,
+            0.7846984926127001
+          ],
+          "specificity_cp": [
+            0.668623335543234,
+            0.9869878356282226
+          ]
+        },
+        "rule_v2": {
+          "tp": 18,
+          "fn": 0,
+          "fp": 0,
+          "tn": 19,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_cp": [
+            0.8146980318621477,
+            1.0
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      {
+        "label": "Minimal v2-perfect / best v1 subset (4 rules)",
+        "rules": [
+          "unilateral_sudden_symptom",
+          "aural_fullness_acute_onset",
+          "single_sided_tinnitus_asymmetry",
+          "focal_neurologic_sign"
+        ],
+        "tinnitus_rule": "combined_and",
+        "structured": {
+          "tp": 15,
+          "fn": 4,
+          "fp": 0,
+          "tn": 15,
+          "sensitivity": 0.7894736842105263,
+          "specificity": 1.0,
+          "sensitivity_cp": [
+            0.5443469181084943,
+            0.9394754622907102
+          ],
+          "specificity_cp": [
+            0.7819806390894659,
+            1.0
+          ]
+        },
+        "rule_v1": {
+          "tp": 10,
+          "fn": 8,
+          "fp": 0,
+          "tn": 19,
+          "sensitivity": 0.5555555555555556,
+          "specificity": 1.0,
+          "sensitivity_cp": [
+            0.30757165899875616,
+            0.7846984926127001
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        },
+        "rule_v2": {
+          "tp": 18,
+          "fn": 0,
+          "fp": 0,
+          "tn": 19,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_cp": [
+            0.8146980318621477,
+            1.0
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      {
+        "label": "Tinnitus rule: tinnitus AND asymmetry (full)",
+        "rules": [
+          "sudden_hearing_loss",
+          "rapidly_progressive_loss",
+          "unilateral_sudden_symptom",
+          "aural_fullness_acute_onset",
+          "vertigo",
+          "focal_neurologic_sign"
+        ],
+        "tinnitus_rule": "combined_and",
+        "structured": {
+          "tp": 19,
+          "fn": 0,
+          "fp": 0,
+          "tn": 15,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_cp": [
+            0.8235330881930346,
+            1.0
+          ],
+          "specificity_cp": [
+            0.7819806390894659,
+            1.0
+          ]
+        },
+        "rule_v1": {
+          "tp": 10,
+          "fn": 8,
+          "fp": 2,
+          "tn": 17,
+          "sensitivity": 0.5555555555555556,
+          "specificity": 0.8947368421052632,
+          "sensitivity_cp": [
+            0.30757165899875616,
+            0.7846984926127001
+          ],
+          "specificity_cp": [
+            0.668623335543234,
+            0.9869878356282226
+          ]
+        },
+        "rule_v2": {
+          "tp": 18,
+          "fn": 0,
+          "fp": 0,
+          "tn": 19,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_cp": [
+            0.8146980318621477,
+            1.0
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      {
+        "label": "Tinnitus rule relaxed: tinnitus alone",
+        "rules": [
+          "sudden_hearing_loss",
+          "rapidly_progressive_loss",
+          "unilateral_sudden_symptom",
+          "aural_fullness_acute_onset",
+          "vertigo",
+          "focal_neurologic_sign"
+        ],
+        "tinnitus_rule": "tinnitus_only",
+        "structured": {
+          "tp": 19,
+          "fn": 0,
+          "fp": 2,
+          "tn": 13,
+          "sensitivity": 1.0,
+          "specificity": 0.8666666666666667,
+          "sensitivity_cp": [
+            0.8235330881930346,
+            1.0
+          ],
+          "specificity_cp": [
+            0.5953973033966279,
+            0.9834240865599164
+          ]
+        },
+        "rule_v1": {
+          "tp": 10,
+          "fn": 8,
+          "fp": 3,
+          "tn": 16,
+          "sensitivity": 0.5555555555555556,
+          "specificity": 0.8421052631578947,
+          "sensitivity_cp": [
+            0.30757165899875616,
+            0.7846984926127001
+          ],
+          "specificity_cp": [
+            0.6042154487333258,
+            0.9661737509982353
+          ]
+        },
+        "rule_v2": {
+          "tp": 18,
+          "fn": 0,
+          "fp": 1,
+          "tn": 18,
+          "sensitivity": 1.0,
+          "specificity": 0.9473684210526315,
+          "sensitivity_cp": [
+            0.8146980318621477,
+            1.0
+          ],
+          "specificity_cp": [
+            0.7397193458047858,
+            0.9986683711958205
+          ]
+        }
+      },
+      {
+        "label": "Tinnitus rule relaxed: asymmetry alone",
+        "rules": [
+          "sudden_hearing_loss",
+          "rapidly_progressive_loss",
+          "unilateral_sudden_symptom",
+          "aural_fullness_acute_onset",
+          "vertigo",
+          "focal_neurologic_sign"
+        ],
+        "tinnitus_rule": "asymmetry_only",
+        "structured": {
+          "tp": 19,
+          "fn": 0,
+          "fp": 2,
+          "tn": 13,
+          "sensitivity": 1.0,
+          "specificity": 0.8666666666666667,
+          "sensitivity_cp": [
+            0.8235330881930346,
+            1.0
+          ],
+          "specificity_cp": [
+            0.5953973033966279,
+            0.9834240865599164
+          ]
+        },
+        "rule_v1": {
+          "tp": 10,
+          "fn": 8,
+          "fp": 2,
+          "tn": 17,
+          "sensitivity": 0.5555555555555556,
+          "specificity": 0.8947368421052632,
+          "sensitivity_cp": [
+            0.30757165899875616,
+            0.7846984926127001
+          ],
+          "specificity_cp": [
+            0.668623335543234,
+            0.9869878356282226
+          ]
+        },
+        "rule_v2": {
+          "tp": 18,
+          "fn": 0,
+          "fp": 0,
+          "tn": 19,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "sensitivity_cp": [
+            0.8146980318621477,
+            1.0
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      {
+        "label": "Tinnitus rule omitted",
+        "rules": [
+          "sudden_hearing_loss",
+          "rapidly_progressive_loss",
+          "unilateral_sudden_symptom",
+          "aural_fullness_acute_onset",
+          "vertigo",
+          "focal_neurologic_sign"
+        ],
+        "tinnitus_rule": "omitted",
+        "structured": {
+          "tp": 18,
+          "fn": 1,
+          "fp": 0,
+          "tn": 15,
+          "sensitivity": 0.9473684210526315,
+          "specificity": 1.0,
+          "sensitivity_cp": [
+            0.7397193458047858,
+            0.9986683711958205
+          ],
+          "specificity_cp": [
+            0.7819806390894659,
+            1.0
+          ]
+        },
+        "rule_v1": {
+          "tp": 8,
+          "fn": 10,
+          "fp": 2,
+          "tn": 17,
+          "sensitivity": 0.4444444444444444,
+          "specificity": 0.8947368421052632,
+          "sensitivity_cp": [
+            0.21530150738729983,
+            0.6924283410012437
+          ],
+          "specificity_cp": [
+            0.668623335543234,
+            0.9869878356282226
+          ]
+        },
+        "rule_v2": {
+          "tp": 16,
+          "fn": 2,
+          "fp": 0,
+          "tn": 19,
+          "sensitivity": 0.8888888888888888,
+          "specificity": 1.0,
+          "sensitivity_cp": [
+            0.652879561391328,
+            0.9862487843356355
+          ],
+          "specificity_cp": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      }
+    ]
+  },
+  "decision_boundary": {
+    "rule_v1": {
+      "tp": 10,
+      "fn": 8,
+      "fp": 2,
+      "tn": 17,
+      "tp_margin_to_routine": {
+        "1": 3,
+        "2": 4,
+        "3": 3
+      },
+      "fn_distance_to_urgent": {
+        "1": 8
+      },
+      "fn_zero_evidence_coverage": 8,
+      "fp_margin_to_routine": {
+        "1": 2
+      },
+      "tp_at_margin_1": 3
+    },
+    "rule_v2": {
+      "tp": 18,
+      "fn": 0,
+      "fp": 0,
+      "tn": 19,
+      "tp_margin_to_routine": {
+        "1": 3,
+        "2": 8,
+        "3": 6,
+        "4": 1
+      },
+      "fn_distance_to_urgent": {},
+      "fn_zero_evidence_coverage": 0,
+      "fp_margin_to_routine": {},
+      "tp_at_margin_1": 3
+    },
+    "v2c_clause_scoped": {
+      "tp": 18,
+      "fn": 0,
+      "fp": 0,
+      "tn": 19,
+      "tp_margin_to_routine": {
+        "1": 3,
+        "2": 8,
+        "3": 6,
+        "4": 1
+      },
+      "fn_distance_to_urgent": {},
+      "fn_zero_evidence_coverage": 0,
+      "fp_margin_to_routine": {},
+      "tp_at_margin_1": 3
+    },
+    "v2_no_suppression": {
+      "tp": 18,
+      "fn": 0,
+      "fp": 2,
+      "tn": 17,
+      "tp_margin_to_routine": {
+        "1": 3,
+        "2": 8,
+        "3": 6,
+        "4": 1
+      },
+      "fn_distance_to_urgent": {},
+      "fn_zero_evidence_coverage": 0,
+      "fp_margin_to_routine": {
+        "1": 2
+      },
+      "tp_at_margin_1": 3
+    },
+    "v2_no_cooccurrence": {
+      "tp": 17,
+      "fn": 1,
+      "fp": 0,
+      "tn": 19,
+      "tp_margin_to_routine": {
+        "1": 3,
+        "2": 7,
+        "3": 6,
+        "4": 1
+      },
+      "fn_distance_to_urgent": {
+        "1": 1
+      },
+      "fn_zero_evidence_coverage": 1,
+      "fp_margin_to_routine": {},
+      "tp_at_margin_1": 3
+    },
+    "v2_v1_cues": {
+      "tp": 11,
+      "fn": 7,
+      "fp": 0,
+      "tn": 19,
+      "tp_margin_to_routine": {
+        "1": 4,
+        "2": 3,
+        "3": 4
+      },
+      "fn_distance_to_urgent": {
+        "1": 7
+      },
+      "fn_zero_evidence_coverage": 7,
+      "fp_margin_to_routine": {},
+      "tp_at_margin_1": 4
+    }
+  },
+  "perturbation_stress": {
+    "perturbations": [
+      {
+        "name": "none",
+        "description": "Original benchmark notes",
+        "systems": {
+          "rule_v1": {
+            "tp": 10,
+            "fn": 8,
+            "fp": 2,
+            "tn": 17,
+            "sensitivity": 0.5555555555555556,
+            "specificity": 0.8947368421052632,
+            "macro_f1": 0.7223214285714286
+          },
+          "rule_v2": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "macro_f1": 0.9380507662835249
+          },
+          "v2c_clause_scoped": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "macro_f1": 0.9380507662835249
+          }
+        }
+      },
+      {
+        "name": "benign_prefix",
+        "description": "Prepend neutral sentence: 'Patient called the clinic this morning.'",
+        "systems": {
+          "rule_v1": {
+            "tp": 10,
+            "fn": 8,
+            "fp": 2,
+            "tn": 17,
+            "sensitivity": 0.5555555555555556,
+            "specificity": 0.8947368421052632,
+            "macro_f1": 0.7223214285714286
+          },
+          "rule_v2": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "macro_f1": 0.9380507662835249
+          },
+          "v2c_clause_scoped": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "macro_f1": 0.9380507662835249
+          }
+        }
+      },
+      {
+        "name": "negation_prefix",
+        "description": "Prepend unrelated negated sentence: 'Denies fever, chills, or recent trauma.'",
+        "systems": {
+          "rule_v1": {
+            "tp": 10,
+            "fn": 8,
+            "fp": 2,
+            "tn": 17,
+            "sensitivity": 0.5555555555555556,
+            "specificity": 0.8947368421052632,
+            "macro_f1": 0.7223214285714286
+          },
+          "rule_v2": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "macro_f1": 0.9380507662835249
+          },
+          "v2c_clause_scoped": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "macro_f1": 0.9380507662835249
+          }
+        }
+      },
+      {
+        "name": "sentence_reverse",
+        "description": "Reverse sentence order within each note",
+        "systems": {
+          "rule_v1": {
+            "tp": 10,
+            "fn": 8,
+            "fp": 2,
+            "tn": 17,
+            "sensitivity": 0.5555555555555556,
+            "specificity": 0.8947368421052632,
+            "macro_f1": 0.7223214285714286
+          },
+          "rule_v2": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "macro_f1": 0.9380507662835249
+          },
+          "v2c_clause_scoped": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "macro_f1": 0.9380507662835249
+          }
+        }
+      },
+      {
+        "name": "lower_nopunct",
+        "description": "Lowercase and strip punctuation",
+        "systems": {
+          "rule_v1": {
+            "tp": 10,
+            "fn": 8,
+            "fp": 2,
+            "tn": 17,
+            "sensitivity": 0.5555555555555556,
+            "specificity": 0.8947368421052632,
+            "macro_f1": 0.7223214285714286
+          },
+          "rule_v2": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "macro_f1": 0.9380507662835249
+          },
+          "v2c_clause_scoped": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "macro_f1": 0.9380507662835249
+          }
+        }
+      },
+      {
+        "name": "typo_1char",
+        "description": "Delete one middle character from one >=5-letter word per note (fixed seed)",
+        "systems": {
+          "rule_v1": {
+            "tp": 9,
+            "fn": 9,
+            "fp": 3,
+            "tn": 16,
+            "sensitivity": 0.5,
+            "specificity": 0.8421052631578947,
+            "macro_f1": 0.6047149122807017
+          },
+          "rule_v2": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 2,
+            "tn": 17,
+            "sensitivity": 1.0,
+            "specificity": 0.8947368421052632,
+            "macro_f1": 0.845734126984127
+          },
+          "v2c_clause_scoped": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 2,
+            "tn": 17,
+            "sensitivity": 1.0,
+            "specificity": 0.8947368421052632,
+            "macro_f1": 0.845734126984127
+          }
+        }
+      },
+      {
+        "name": "history_prefix",
+        "description": "Prepend unrelated past history: 'History of hypertension.'",
+        "systems": {
+          "rule_v1": {
+            "tp": 10,
+            "fn": 8,
+            "fp": 2,
+            "tn": 17,
+            "sensitivity": 0.5555555555555556,
+            "specificity": 0.8947368421052632,
+            "macro_f1": 0.7223214285714286
+          },
+          "rule_v2": {
+            "tp": 7,
+            "fn": 11,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 0.3888888888888889,
+            "specificity": 1.0,
+            "macro_f1": 0.8342105263157894
+          },
+          "v2c_clause_scoped": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "macro_f1": 0.9380507662835249
+          }
+        }
+      },
+      {
+        "name": "history_suffix",
+        "description": "Append unrelated past history: 'History of tonsillectomy.'",
+        "systems": {
+          "rule_v1": {
+            "tp": 10,
+            "fn": 8,
+            "fp": 2,
+            "tn": 17,
+            "sensitivity": 0.5555555555555556,
+            "specificity": 0.8947368421052632,
+            "macro_f1": 0.7223214285714286
+          },
+          "rule_v2": {
+            "tp": 7,
+            "fn": 11,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 0.3888888888888889,
+            "specificity": 1.0,
+            "macro_f1": 0.8342105263157894
+          },
+          "v2c_clause_scoped": {
+            "tp": 18,
+            "fn": 0,
+            "fp": 0,
+            "tn": 19,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "macro_f1": 0.9380507662835249
+          }
+        }
+      }
+    ]
+  },
+  "independence_check": {
+    "rule_v1": {
+      "observed_recall": 0.5555555555555556,
+      "observed_hits_of_18": 10.0,
+      "independence_expected_recall": 0.7296296296296295,
+      "independence_expected_hits_of_18": 13.133333333333331,
+      "union_bound_expected_recall": 0.8703703703703703,
+      "delta_observed_minus_independence": -0.17407407407407394,
+      "per_feature_recalls": {
+        "sudden_hearing_loss": 0.2222222222222222,
+        "rapidly_progressive_loss": 0.5,
+        "unilateral_sudden_symptom": 0.4,
+        "aural_fullness_acute_onset": 0.5,
+        "single_sided_tinnitus": 0.6,
+        "asymmetric_hearing": 1.0,
+        "vertigo": 0.75,
+        "focal_neurologic_sign": 1.0
+      }
+    },
+    "rule_v2": {
+      "observed_recall": 1.0,
+      "observed_hits_of_18": 18.0,
+      "independence_expected_recall": 0.9555555555555555,
+      "independence_expected_hits_of_18": 17.2,
+      "union_bound_expected_recall": 0.9555555555555555,
+      "delta_observed_minus_independence": 0.04444444444444451,
+      "per_feature_recalls": {
+        "sudden_hearing_loss": 1.0,
+        "rapidly_progressive_loss": 1.0,
+        "unilateral_sudden_symptom": 0.9333333333333333,
+        "aural_fullness_acute_onset": 1.0,
+        "single_sided_tinnitus": 0.6,
+        "asymmetric_hearing": 1.0,
+        "vertigo": 1.0,
+        "focal_neurologic_sign": 1.0
+      }
+    },
+    "medgemma": {
+      "observed_recall": 0.7777777777777778,
+      "observed_hits_of_18": 14.0,
+      "independence_expected_recall": 0.9185185185185186,
+      "independence_expected_hits_of_18": 16.533333333333335,
+      "union_bound_expected_recall": 0.9777777777777779,
+      "delta_observed_minus_independence": -0.14074074074074083,
+      "per_feature_recalls": {
+        "sudden_hearing_loss": 0.6666666666666666,
+        "rapidly_progressive_loss": 0.75,
+        "unilateral_sudden_symptom": 0.6,
+        "aural_fullness_acute_onset": 0.5,
+        "single_sided_tinnitus": 0.8,
+        "asymmetric_hearing": 1.0,
+        "vertigo": 1.0,
+        "focal_neurologic_sign": 1.0
+      }
+    }
+  },
+  "planning_arithmetic": {
+    "sample_size_zero_miss_bound": [
+      {
+        "miss_rate_upper_bound": 0.1,
+        "n_one_sided_95": 29,
+        "n_two_sided_95": 36,
+        "notes_at_1pct_prevalence_one_sided": 2900
+      },
+      {
+        "miss_rate_upper_bound": 0.05,
+        "n_one_sided_95": 59,
+        "n_two_sided_95": 72,
+        "notes_at_1pct_prevalence_one_sided": 5900
+      },
+      {
+        "miss_rate_upper_bound": 0.02,
+        "n_one_sided_95": 149,
+        "n_two_sided_95": 183,
+        "notes_at_1pct_prevalence_one_sided": 14900
+      },
+      {
+        "miss_rate_upper_bound": 0.01,
+        "n_one_sided_95": 299,
+        "n_two_sided_95": 368,
+        "notes_at_1pct_prevalence_one_sided": 29900
+      }
+    ],
+    "alert_burden_at_1pct": [
+      {
+        "system": "rule_v1",
+        "prevalence": 0.01,
+        "basis": "point_estimate",
+        "sensitivity": 0.5555555555555556,
+        "specificity_used": 0.8947368421052632,
+        "false_alarms_per_1000": 104.21052631578947,
+        "missed_urgent_per_1000": 4.444444444444445,
+        "ppv": 0.050612679808204594
+      },
+      {
+        "system": "rule_v1",
+        "prevalence": 0.01,
+        "basis": "specificity_cp_lower_95",
+        "sensitivity": 0.5555555555555556,
+        "specificity_used": 0.668623335543234,
+        "false_alarms_per_1000": 328.0628978121983,
+        "missed_urgent_per_1000": 4.444444444444445,
+        "ppv": 0.016652422848539388
+      },
+      {
+        "system": "medgemma",
+        "prevalence": 0.01,
+        "basis": "point_estimate",
+        "sensitivity": 0.7777777777777778,
+        "specificity_used": 1.0,
+        "false_alarms_per_1000": 0.0,
+        "missed_urgent_per_1000": 2.2222222222222223,
+        "ppv": 1.0
+      },
+      {
+        "system": "medgemma",
+        "prevalence": 0.01,
+        "basis": "specificity_cp_lower_95",
+        "sensitivity": 0.7777777777777778,
+        "specificity_used": 0.8235330881930346,
+        "false_alarms_per_1000": 174.70224268889572,
+        "missed_urgent_per_1000": 2.2222222222222223,
+        "ppv": 0.04262262661899603
+      },
+      {
+        "system": "rule_v2",
+        "prevalence": 0.01,
+        "basis": "point_estimate",
+        "sensitivity": 1.0,
+        "specificity_used": 1.0,
+        "false_alarms_per_1000": 0.0,
+        "missed_urgent_per_1000": 0.0,
+        "ppv": 1.0
+      },
+      {
+        "system": "rule_v2",
+        "prevalence": 0.01,
+        "basis": "specificity_cp_lower_95",
+        "sensitivity": 1.0,
+        "specificity_used": 0.8235330881930346,
+        "false_alarms_per_1000": 174.70224268889572,
+        "missed_urgent_per_1000": 0.0,
+        "ppv": 0.05414119425091961
+      }
+    ]
+  },
+  "portability": [
+    {
+      "name": "SAFE-EAR otology referral-safety contract v1.0",
+      "short": "Otology SAFE-EAR contract",
+      "domain": "otology (sudden sensorineural hearing loss / tinnitus red flags)",
+      "evaluated": true,
+      "n_features": 8,
+      "n_rules": 7,
+      "status": "evaluated in this paper",
+      "transition_cost": "done: guideline mapping + 71-case benchmark + 3-system harness",
+      "failure_risk": "extraction misses (v1 8/18; MedGemma 4/18); author-curated cases",
+      "verification": {
+        "n_features": 8,
+        "n_assignments": 256,
+        "rule_firing_assignments": 253,
+        "decision_violations": 0,
+        "gate_violations": 0,
+        "monotonicity_violations": 0,
+        "order_invariance_violations": 0,
+        "n_rule_order_permutations_checked": 5040,
+        "n_assignments_for_order_check": 12,
+        "all_properties_hold": true
+      }
+    },
+    {
+      "name": "BE-FAST illustrative stroke path (NOT EVALUATED; design spec only)",
+      "short": "Acute stroke BE-FAST path (neurology)",
+      "domain": "acute stroke (illustrative extension; no data evaluated)",
+      "evaluated": false,
+      "n_features": 6,
+      "n_rules": 4,
+      "status": "spec only; not evaluated",
+      "transition_cost": "clinician feature review; onset-window semantics; acute note corpus + adjudication",
+      "failure_risk": "onset-time ambiguity; stroke mimics; symptom overlap",
+      "verification": {
+        "n_features": 6,
+        "n_assignments": 64,
+        "rule_firing_assignments": 56,
+        "decision_violations": 0,
+        "gate_violations": 0,
+        "monotonicity_violations": 0,
+        "order_invariance_violations": 0,
+        "n_rule_order_permutations_checked": 24,
+        "n_assignments_for_order_check": 64,
+        "all_properties_hold": true
+      }
+    },
+    {
+      "name": "Sepsis-like deterioration screen (NOT EVALUATED; design spec only)",
+      "short": "Sepsis-like deterioration screen (emergency)",
+      "domain": "emergency medicine (illustrative extension; no data evaluated)",
+      "evaluated": false,
+      "n_features": 4,
+      "n_rules": 3,
+      "status": "spec only; not evaluated",
+      "transition_cost": "vital-sign stream integration; threshold governance; measurement-noise handling",
+      "failure_risk": "measurement noise triggers false alerts; thresholds require local governance",
+      "verification": {
+        "n_features": 4,
+        "n_assignments": 16,
+        "rule_firing_assignments": 4,
+        "decision_violations": 0,
+        "gate_violations": 0,
+        "monotonicity_violations": 0,
+        "order_invariance_violations": 0,
+        "n_rule_order_permutations_checked": 6,
+        "n_assignments_for_order_check": 16,
+        "all_properties_hold": true
+      }
+    },
+    {
+      "name": "Outpatient otology routine-path gate (NOT EVALUATED; design spec only)",
+      "short": "Outpatient otology routine-path gate (ENT, non-urgent)",
+      "domain": "outpatient otolaryngology, non-urgent follow-up (illustrative extension; no data evaluated)",
+      "evaluated": false,
+      "n_features": 6,
+      "n_rules": 6,
+      "status": "spec only; not evaluated",
+      "transition_cost": "outpatient documentation + audiometry completeness; de-escalation workflow",
+      "failure_risk": "silent missing red flag permits unsafe routine routing",
+      "verification": {
+        "n_features": 6,
+        "n_assignments": 64,
+        "rule_firing_assignments": 63,
+        "decision_violations": 0,
+        "gate_violations": 0,
+        "monotonicity_violations": 0,
+        "order_invariance_violations": 0,
+        "n_rule_order_permutations_checked": 720,
+        "n_assignments_for_order_check": 64,
+        "all_properties_hold": true
+      }
+    }
+  ],
+  "latency_local": {
+    "platform": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "cpu_model": "AMD EPYC 9R45 96-Core Processor",
+    "timings": {
+      "deterministic_layer_only": {
+        "median_us_per_note": 3.3,
+        "min_us_per_note": 3.28,
+        "max_us_per_note": 3.33,
+        "n_notes": 37,
+        "n_rep": 5,
+        "n_loop": 100
+      },
+      "rule_v1_extract": {
+        "median_us_per_note": 40.91,
+        "min_us_per_note": 40.03,
+        "max_us_per_note": 41.47,
+        "n_notes": 37,
+        "n_rep": 5,
+        "n_loop": 100
+      },
+      "rule_v2_extract": {
+        "median_us_per_note": 58.2,
+        "min_us_per_note": 56.74,
+        "max_us_per_note": 58.84,
+        "n_notes": 37,
+        "n_rep": 5,
+        "n_loop": 100
+      },
+      "v2c_extract": {
+        "median_us_per_note": 72.84,
+        "min_us_per_note": 71.38,
+        "max_us_per_note": 73.47,
+        "n_notes": 37,
+        "n_rep": 5,
+        "n_loop": 100
+      },
+      "v2_extract_plus_layer": {
+        "median_us_per_note": 60.02,
+        "min_us_per_note": 59.43,
+        "max_us_per_note": 61.36,
+        "n_notes": 37,
+        "n_rep": 5,
+        "n_loop": 100
+      }
+    }
+  }
+}

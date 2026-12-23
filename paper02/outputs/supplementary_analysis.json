@@ -1760,22 +1760,58 @@
       "n_assignments_for_order_check": 12,
       "all_properties_hold": true
     },
-    "illustrative_extension": {
-      "name": "BE-FAST illustrative stroke path (NOT EVALUATED; design spec only)",
-      "domain": "acute stroke (illustrative extension; no data evaluated)",
-      "evaluated": false,
-      "verification": {
-        "n_features": 6,
-        "n_assignments": 64,
-        "rule_firing_assignments": 56,
-        "decision_violations": 0,
-        "gate_violations": 0,
-        "monotonicity_violations": 0,
-        "order_invariance_violations": 0,
-        "n_rule_order_permutations_checked": 24,
-        "n_assignments_for_order_check": 64,
-        "all_properties_hold": true
+    "illustrative_extensions": [
+      {
+        "name": "BE-FAST illustrative stroke path (NOT EVALUATED; design spec only)",
+        "domain": "acute stroke (illustrative extension; no data evaluated)",
+        "evaluated": false,
+        "verification": {
+          "n_features": 6,
+          "n_assignments": 64,
+          "rule_firing_assignments": 56,
+          "decision_violations": 0,
+          "gate_violations": 0,
+          "monotonicity_violations": 0,
+          "order_invariance_violations": 0,
+          "n_rule_order_permutations_checked": 24,
+          "n_assignments_for_order_check": 64,
+          "all_properties_hold": true
+        }
+      },
+      {
+        "name": "Sepsis-like deterioration screen (NOT EVALUATED; design spec only)",
+        "domain": "emergency medicine (illustrative extension; no data evaluated)",
+        "evaluated": false,
+        "verification": {
+          "n_features": 4,
+          "n_assignments": 16,
+          "rule_firing_assignments": 4,
+          "decision_violations": 0,
+          "gate_violations": 0,
+          "monotonicity_violations": 0,
+          "order_invariance_violations": 0,
+          "n_rule_order_permutations_checked": 6,
+          "n_assignments_for_order_check": 16,
+          "all_properties_hold": true
+        }
+      },
+      {
+        "name": "Outpatient otology routine-path gate (NOT EVALUATED; design spec only)",
+        "domain": "outpatient otolaryngology, non-urgent follow-up (illustrative extension; no data evaluated)",
+        "evaluated": false,
+        "verification": {
+          "n_features": 6,
+          "n_assignments": 64,
+          "rule_firing_assignments": 63,
+          "decision_violations": 0,
+          "gate_violations": 0,
+          "monotonicity_violations": 0,
+          "order_invariance_violations": 0,
+          "n_rule_order_permutations_checked": 720,
+          "n_assignments_for_order_check": 64,
+          "all_properties_hold": true
+        }
       }
-    }
+    ]
   }
 }
