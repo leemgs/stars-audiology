@@ -69,7 +69,7 @@ imprecise, and it strengthened after excluding middle-ear pathology.
 
 ---
 
-## Paper B — SAFE-EAR (`paper02/`, → *Journal of Biomedical Informatics*, JBI)
+## Paper B — SAFE-EAR (`paper02/`, → *Biomedical Signal Processing and Control*, BSPC)
 
 ### Core idea
 When an LLM assists otology documentation/triage, a low model score must **never**
@@ -114,29 +114,31 @@ recall depends on the _extraction_ step rather than the rule layer**.
 
 ### Submission-ready artifacts
 
-- `paper02/main.tex` — JBI *Research Paper* format: 25 pages, 4,277-word body
-  (limit 6,000), **6 tables + 1 figure** (limit 8 displays), structured abstract
-  (265 words), Statement of Significance, 29 numbered references with DOIs, and
-  a dedicated Elsevier generative-AI declaration section.
-- `paper02/supplement.tex` — online-only supplement (Supplementary Tables S1–S8:
-  rule specification, per-feature metrics, extraction prompt, historical-context
-  probe + v2c, exact CIs, rule ablation, failure modes, illustrative prevalence
-  arithmetic).
-- `paper02/cover_letter.md` / `.pdf`, `paper02/title_page.pdf`,
-  `paper02/graphical_abstract.png` / `.pdf`, `paper02/highlights.txt`,
-  `paper02/SUBMISSION_CHECKLIST.md`, `paper02/JOURNAL_SELECTION.md`,
+- `paper02/main.tex` — full paper: 5,510-word body (Introduction–Conclusion;
+  BSPC normally about 5,000), **7 tables + 2 figures**, abstract of 244 words,
+  6 keywords, 33 numbered references with DOIs in first-citation order, and an
+  Elsevier generative-AI declaration section (see
+  `paper02/BSPC_SUBMISSION_CHECKLIST.md`).
+- `paper02/supplement.tex` — online-only supplement (`supplement.pdf`,
+  Supplementary Tables S1–S14).
+- BSPC-specific files: `paper02/cover_letter_BSPC.*`, `paper02/abstract_BSPC.*`,
+  `paper02/highlights_BSPC.*` (5 bullets), `paper02/figures/fig_robustness.*`.
+- Shared files: `paper02/title_page.pdf`, `paper02/graphical_abstract.png` / `.pdf`,
+  `paper02/declaration_of_competing_interest.docx`,
   `paper02/checklists/TRIPOD-AI_checklist.md` and
-  `paper02/checklists/TRIPOD-LLM_checklist.md`, and
-  `paper02/CONTRIBUTION_AUDIT.md` (claim boundary: what is and is not supported).
-- 29 references, each verified against Crossref (DOI) or its source page, and each
-  cited in the text.
+  `paper02/checklists/TRIPOD-LLM_checklist.md`, `paper02/JOURNAL_SELECTION.md`,
+  and `paper02/CONTRIBUTION_AUDIT.md` (claim boundary: what is and is not supported).
+- Earlier-venue records: `paper02/SUBMISSION_CHECKLIST.md` (JBI),
+  `paper02/JAMIA_DESK_REJECT_ANALYSIS.md`, `paper02/response_to_prior_review.tex`,
+  `paper02/statement_of_significance.tex` and `paper02/submission_evidence/`.
 
-> **JAMIA desk rejection (2026-12-22).** The previous submission
-> (`amiajnl-2026-021972`) was declined without external review on 2026-12-21
-> 18:49 UTC. The paper is now re-targeted to JBI (Elsevier; SCIE; hybrid with a
-> ₩0 subscription route; single anonymized review) with substantial new analyses
-> and JBI formatting. See `paper02/JOURNAL_SELECTION.md` and
-> `paper02/SUBMISSION_CHECKLIST.md`.
+> **Submission history.** JAMIA (`amiajnl-2026-021972`) declined the paper
+> without external review; it was then submitted to JBI as `JBI-26-4966`
+> (2026-12-22), which declined it without external review on 2026-12-23. The
+> manuscript was transferred via Elsevier's Transfer Your Manuscript service to
+> BSPC as `BSPC-S-26-28109` (Incomplete Submissions; **not yet submitted** as of
+> 2026-12-23). See `paper02/README.md`, `paper02/BSPC_SUBMISSION_CHECKLIST.md`
+> and `paper02/JOURNAL_SELECTION.md`.
 
 ---
 
@@ -151,7 +153,7 @@ recall depends on the _extraction_ step rather than the rule layer**.
 | **Headline result** | Stress → **tinnitus OR 1.42** vs. **better-ear hearing loss OR 1.18**: a contrast of degree, with the threshold result sensitive to middle-ear exclusion | Structured rule coverage 19/19 (spec. 15/15); end-to-end recall **naive 56% → MedGemma 78% → in-sample tuned 100%** → **residual risk sits in extraction** |
 | **Role of AI** | None in the empirical result; prospective cross-national validation is separated from completed analyses | AI/LLM extraction **is the subject**; a real MedGemma eval is executed as an **authorship-independent stress test** (not external validation) |
 | **Claim discipline** | Association, **not** causation or prevention | Benchmark 100% is in-sample, **not** a deployment guarantee; 18 urgent notes support no model ranking |
-| **Target venue** | *Annals of Epidemiology* (SCIE; Elsevier; ₩0 subscription route) | *Journal of Biomedical Informatics*, JBI (SCIE; Elsevier, ₩0 subscription route) |
+| **Target venue** | *Annals of Epidemiology* (SCIE; Elsevier; ₩0 subscription route) | *Biomedical Signal Processing and Control*, BSPC (Elsevier; ₩0 subscription route), after JAMIA and JBI desk rejections |
 
 **In one line:** *Paper A* reports that perceived stress is associated more
 strongly with the tinnitus **symptom** than with better-ear hearing loss, without
@@ -189,19 +191,39 @@ is *how to make it safe*.
 
 ## Building the manuscripts
 
-Requires a TeX Live installation (`pdflatex`, `bibtex`). Each folder has a
-`build.sh`; to build by hand:
+Requires a TeX Live/TinyTeX installation (`pdflatex`; `paper02/build.sh` falls back
+to `tectonic` for `main.pdf` only).
 
 ```bash
-cd paper   && pdflatex main.tex && pdflatex main.tex && pdflatex main.tex   # Paper A (+ supplement.tex, title_page.tex)
-cd paper02 && pdflatex main.tex && pdflatex main.tex && pdflatex main.tex   # Paper B (+ supplement.tex)
-# Masked-review build of Paper A (suppresses author/affiliation/repository):
-cd paper && pdflatex "\def\BLIND{}\input{main.tex}"
+bash paper/build_all.sh     # Paper A: main.pdf, main_blinded.pdf, supplement.pdf, title_page.pdf
+(cd paper && bash build.sh) # Paper A: main.pdf only
+bash paper02/build.sh       # Paper B: main.pdf, supplement.pdf, main_blinded.pdf + overfull/undefined-ref check
+# Masked build by hand (\BLIND toggle), e.g. for Paper A:
+cd paper && pdflatex -jobname=main_blinded "\def\BLIND{}\input{main.tex}"
 ```
 
-**Pre-submission status (last full rebuild, 2026-12-23):** all PDFs compile with no
-overfull boxes and no undefined references; Paper A 18 pp (~2,680-word main text;
-Annals of Epidemiology Original Article limit 3,000 words, 199-word abstract),
-Paper B 25 pp (JBI body limit 6,000 words). Journal limits are taken from the
-Annals of Epidemiology Guide for Authors (checked 2026-12-23) and the JBI Guide for
-Authors (checked 2026-12-22); re-check both at submission time.
+Paper A main text is ~2,680 words (Annals limit 3,000; 199-word abstract).
+Paper B limits are tracked in `paper02/BSPC_SUBMISSION_CHECKLIST.md`. Re-check
+each journal's Guide for Authors at submission time.
+
+## Running the code
+
+Python ≥ 3.10; dependencies are in `code/requirements.txt` (`transformers`,
+`accelerate` and `torch` are only needed to run MedGemma). Raw KNHANES/NHANES
+files are never committed (`code/data/` is git-ignored); everything else runs on
+synthetic data or the archived JSONs. Full instructions, including how to obtain
+the survey data, are in [`code/README.md`](code/README.md).
+
+```bash
+cd code
+pip install -r requirements.txt
+python src/run_pipeline.py --config config/study_config.yaml   # synthetic smoke test
+python src/run_redflag_eval.py --out ../paper02/outputs/redflag_eval.json --latex-dir ../paper02/tables
+python src/run_supplementary_analysis.py                       # Paper B supplementary analyses
+python -m pytest -q src                                        # unit tests
+```
+
+Configuration lives in `code/config/` (`study_config.yaml`, `knhanes_mapping.yaml`,
+`contract_extension_spec.yaml`). `run_llm_eval.py` accepts a Hugging Face token
+via `--hf-token` for the gated MedGemma checkpoint; the free-GPU reproduction is
+`code/notebooks/medgemma_eval_colab.ipynb`.
