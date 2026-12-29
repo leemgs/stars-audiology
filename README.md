@@ -217,7 +217,7 @@ the survey data, are in [`code/README.md`](code/README.md).
 ```bash
 cd code
 pip install -r requirements.txt
-python src/run_pipeline.py --config config/study_config.yaml   # synthetic smoke test
+python src/run_pipeline.py --config config/study_config.yaml   # synthetic smoke test; temporary output only
 python src/run_redflag_eval.py --out ../paper02/outputs/redflag_eval.json --latex-dir ../paper02/tables
 python src/run_supplementary_analysis.py                       # Paper B supplementary analyses
 python -m pytest -q src                                        # unit tests

@@ -202,7 +202,7 @@ misses.
 python src/test_safety.py        # sensitivity/specificity/over-referral + caveat
 python src/test_contract.py      # exhaustive monotone-override + ablation tests
 python src/llm_eval.py           # per-field extraction-metric self-check
-python src/run_pipeline.py --config config/study_config.yaml   # synthetic smoke test
+python src/run_pipeline.py --config config/study_config.yaml   # synthetic smoke test; temporary output only
 ```
 
 ### Reproducing the Paper B (SAFE-EAR) tables and supplementary analyses

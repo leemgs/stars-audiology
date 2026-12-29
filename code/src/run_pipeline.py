@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import yaml
 import numpy as np
 import pandas as pd
@@ -38,15 +39,17 @@ def main() -> None:
     ap.add_argument("--config", default="config/study_config.yaml")
     args = ap.parse_args()
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
-    out_dir = Path(cfg["paths"]["outputs"])
-    out_dir.mkdir(parents=True, exist_ok=True)
+    # Validate the configured output path but never write smoke-test metrics there.
+    Path(cfg["paths"]["outputs"])
 
     # Replace this smoke-test section with actual KNHANES/NHANES harmonized data.
     train, test = make_synthetic_smoke_data()
     numeric = ["age", "perceived_stress", "occupational_noise"]
     categorical = ["sex"]
-    metrics_tinnitus = train_and_evaluate(train, test, "tinnitus_status", numeric, categorical, out_dir)
-    metrics_hearing = train_and_evaluate(train, test, "hearing_loss_pta", numeric, categorical, out_dir)
+    with TemporaryDirectory(prefix="stars-smoke-") as scratch:
+        out_dir = Path(scratch)
+        metrics_tinnitus = train_and_evaluate(train, test, "tinnitus_status", numeric, categorical, out_dir)
+        metrics_hearing = train_and_evaluate(train, test, "hearing_loss_pta", numeric, categorical, out_dir)
     print("Smoke-test metrics. Do not report as scientific results.")
     print(metrics_tinnitus)
     print(metrics_hearing)
