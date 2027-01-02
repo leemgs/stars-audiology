@@ -2,6 +2,10 @@
 
 > Supporting documentation for the two STARS manuscripts in this repository. Today it holds one reference audit that tells authors and reviewers whether every citation in Paper A (`paper/`) and Paper B (`paper02/`) is real, correct and in sync.
 
+![STARS reference audit dashboard: 51 entries checked, 49 verified unchanged, 2 fixed, 0 fabricated or retracted](figures/reference-audit-dashboard.svg)
+
+<sub>📊 Reference-audit dashboard (<a href="figures/make_figures.py"><code>figures/make_figures.py</code></a>): KPIs quoted from the audit §1; breakdowns 산출 from its §3 rows. Per-entry status: <a href="reference_audit_2026-12-31.md#status-board--every-entry-grouped-by-outcome">status board</a>.</sub>
+
 ## At a glance
 
 | Item | Value | Source |
@@ -29,6 +33,7 @@ flowchart LR
 | Document | What it contains | Date | Read it when |
 |---|---|---|---|
 | [reference_audit_2026-12-31.md](reference_audit_2026-12-31.md) | Live Crossref / OpenAlex / doi.org / PubMed check of all 51 entries, before/after table for the 2 fixes, citation-sync and build verification, open author notes | 2026-12-31 | before submission or revision, or when a reviewer questions a citation |
+| [figures/reference-audit-dashboard.svg](figures/reference-audit-dashboard.svg) | One-picture dashboard of the audit (KPI cards, outcome donut, per-paper bars, identifier and live-check counts); regenerate with [`make_figures.py`](figures/make_figures.py) | 2027-01-02 | for a 10-second status check, or to reuse in slides |
 
 ## Where to start
 
