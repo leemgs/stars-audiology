@@ -1,5 +1,60 @@
 # Reference audit — 2026-12-31
 
+> **What this page gives you:** a live, field-by-field check of all 51 reference entries in the two STARS manuscripts (Paper A `paper/`, Paper B `paper02/`) — what was verified, what was fixed, and what still needs an author decision.
+
+## At a glance
+
+| Metric | Value | Source |
+|---|---|---|
+| 📚 Reference entries checked | **51** (Paper A 18 + Paper B 33) · 49 unique works | §1 Audit summary |
+| ✅ Verified, no change | **46** (산출) | counted from §3 rows |
+| 🟦 Verified, with a note (online-first / volume note) | **3** (산출) | counted from §3 rows |
+| 🛠️ Fixed | **2** entries → 4 line edits | §1, §2 |
+| ❌ Fabricated / retracted | **0 / 0** | §1 |
+| 🔗 DOIs found in Crossref · resolved via doi.org | **46 / 46** · **46 / 46** | §1 |
+| ⚠️ Author-decision notes (no action taken) | **6** (산출) | counted from §5 list |
+
+> [!NOTE]
+> Values marked (산출) were counted directly from this file's own rows (§3 table, §5 list); every other value is quoted from §1. The audit ran live on 2026-12-31 (KST).
+
+### Verification outcome by category
+
+```mermaid
+pie showData title Outcome of the 51 entries (counted from §3 rows)
+    "Verified - no change" : 46
+    "Verified - online-first (Epub ahead of print)" : 2
+    "Verified - volume note" : 1
+    "Fixed" : 2
+```
+
+| Paper | Entries | ✅ Verified | 🛠️ Fixed | Source |
+|---|---:|---:|---:|---|
+| Paper A — STARS (`paper/`) | 18 | 16 (산출) | 2 | §3 Paper A table |
+| Paper B — SAFE-EAR (`paper02/`) | 33 | 33 (산출) | 0 | §3 Paper B table |
+| **Total** | **51** | **49** (산출) | **2** | — |
+
+### How the audit was run
+
+```mermaid
+flowchart LR
+    A["51 bibliography entries<br/>Paper A 18 + Paper B 33"] --> B{"Has a DOI?"}
+    B -- "48 entries / 46 DOIs" --> C["1 Crossref REST API<br/>field-by-field compare"]
+    C --> D["2 OpenAlex<br/>is_retracted check"]
+    D --> E["3 doi.org redirect test"]
+    E --> F["4 PubMed E-utilities<br/>PMID cross-check"]
+    B -- "3 entries without DOI" --> G["5 arXiv API<br/>6 direct page fetch"]
+    F --> H["7 Citation-sync script<br/>cited keys vs bibitems"]
+    G --> H
+    H --> I["8 Rebuild with build.sh<br/>+ PDF text diff"]
+    I --> J["2 fixes applied<br/>6 author-decision notes"]
+```
+
+> [!TIP]
+> Need a specific entry? The full per-reference tables in §3 are folded — expand them, or use your browser's find for the bib key.
+
+---
+
+
 **Repository:** `leemgs/stars-audiology` (`(submitted)paper-00-15-ear-p01-stars`)
 **Scope:** every reference in both companion manuscripts in this repository —
 
@@ -59,6 +114,10 @@ No other field of any of the 51 entries was changed. In particular: no author or
 ---
 
 ## 3. Complete verification table — every reference
+
+<details>
+<summary>Full verification tables — Paper A (18) and Paper B (33), one row per reference</summary>
+
 
 Legend — *Live verification* column: **Crossref ✓** = `api.crossref.org/works/{DOI}` returned a record whose title/journal/volume/issue/pages/year were compared field by field with the manuscript entry; **OpenAlex is_retracted=false** = `api.openalex.org/works/https://doi.org/{DOI}` exists and is not flagged retracted; **doi.org redirect ✓** = `https://doi.org/{DOI}` resolved to the publisher landing page (publisher HTTP status after redirect in parentheses — 403 is publisher bot protection on the correct article page, not a dead DOI); **PMID** = PubMed ID (title/journal/volume/issue/pages cross-checked via E-utilities). Verification URLs follow the patterns `https://api.crossref.org/works/{DOI}`, `https://api.openalex.org/works/https://doi.org/{DOI}`, `https://doi.org/{DOI}`, `https://pubmed.ncbi.nlm.nih.gov/{PMID}/`.
 
@@ -127,6 +186,9 @@ Notes on specific rows:
 | 31 | `norgeot2020miclaim` | Norgeot et al. (2020). Minimum information about clinical artificial intelligence modeling… | [10.1038/s41591-020-1041-y](https://doi.org/10.1038/s41591-020-1041-y) | Crossref ✓; OpenAlex is_retracted=false; doi.org redirect ✓ (publisher HTTP 200); PMID 32908275 | Verified — no change |
 | 32 | `vasey2022decideai` | Vasey et al. (2022). Reporting guideline for the early stage clinical evaluation of deci… | [10.1136/bmj-2022-070904](https://doi.org/10.1136/bmj-2022-070904) | Crossref ✓; OpenAlex is_retracted=false; doi.org redirect ✓ (publisher HTTP 403); PMID 35584845 | Verified — no change |
 | 33 | `tunkel2014cpg` | Tunkel et al. (2014). Clinical Practice Guideline: Tinnitus | [10.1177/0194599814545325](https://doi.org/10.1177/0194599814545325) | Crossref ✓; OpenAlex is_retracted=false; doi.org redirect ✓ (publisher HTTP 403); PMID 25273878 | Verified — no change |
+
+</details>
+
 
 
 ---
